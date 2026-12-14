@@ -5,4 +5,4 @@ export interface User {
   pictureUrl?: string | null
 }
 
-export type OAuthProvider = 'google'
+export type OAuthProvider = 'github'
