@@ -1,0 +1,35 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
+import type { User } from '../domain/user'
+import type { AuthGateway } from './authGateway'
+
+interface AuthState {
+  user: User | null
+  loading: boolean
+  gateway: AuthGateway
+  logout: () => Promise<void>
+}
+
+const AuthContext = createContext<AuthState | null>(null)
+
+export function AuthProvider({ gateway, children }: { gateway: AuthGateway; children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    gateway.getCurrentUser().then(setUser).catch(() => setUser(null)).finally(() => setLoading(false))
+  }, [gateway])
+
+  const logout = useCallback(async () => {
+    await gateway.logout()
+    setUser(null)
+  }, [gateway])
+
+  const value = useMemo(() => ({ user, loading, gateway, logout }), [user, loading, gateway, logout])
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+}
+
+export function useAuth() {
+  const ctx = useContext(AuthContext)
+  if (!ctx) throw new Error('useAuth fora do AuthProvider')
+  return ctx
+}
