@@ -3,6 +3,7 @@ export interface User {
   name: string
   email: string
   pictureUrl?: string | null
+  registered: boolean
 }
 
 export type OAuthProvider = 'github'

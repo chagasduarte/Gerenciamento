@@ -1,12 +1,13 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { User } from '../domain/user'
-import type { AuthGateway } from './authGateway'
+import type { AuthGateway, RegistrationData } from './authGateway'
 
 interface AuthState {
   user: User | null
   loading: boolean
   gateway: AuthGateway
   logout: () => Promise<void>
+  register: (data: RegistrationData) => Promise<void>
 }
 
 const AuthContext = createContext<AuthState | null>(null)
@@ -24,7 +25,15 @@ export function AuthProvider({ gateway, children }: { gateway: AuthGateway; chil
     setUser(null)
   }, [gateway])
 
-  const value = useMemo(() => ({ user, loading, gateway, logout }), [user, loading, gateway, logout])
+  const register = useCallback(
+    async (data: RegistrationData) => setUser(await gateway.register(data)),
+    [gateway],
+  )
+
+  const value = useMemo(
+    () => ({ user, loading, gateway, logout, register }),
+    [user, loading, gateway, logout, register],
+  )
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 

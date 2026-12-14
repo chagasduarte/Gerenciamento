@@ -14,7 +14,7 @@ export function LoginPage() {
   const error = ERRORS[params.get('error') ?? '']
 
   if (loading) return null
-  if (user) return <Navigate to="/" replace />
+  if (user) return <Navigate to={user.registered ? "/" : "/cadastro"} replace />
 
   return (
     <main className="login">
