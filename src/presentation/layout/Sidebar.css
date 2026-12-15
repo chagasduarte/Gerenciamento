@@ -42,3 +42,4 @@
   .sidebar__link:hover { background: none; color: #6da76f; }
   .sidebar__link.active { background: none; color: #6da76f; font-weight: 500; }
 }
+.nav-ion { font-size: 20px; }

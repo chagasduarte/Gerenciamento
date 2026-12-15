@@ -14,6 +14,9 @@ import { httpTransactionGateway } from './infrastructure/httpTransactionGateway'
 import { TransactionsPage } from './presentation/transactions/TransactionsPage'
 import { httpBudgetGateway } from './infrastructure/httpBudgetGateway'
 import { PlanningPage } from './presentation/planning/PlanningPage'
+import { httpLoanGateway } from './infrastructure/httpLoanGateway'
+import { LoanDetailPage } from './presentation/loans/LoanDetailPage'
+import { LoansPage } from './presentation/loans/LoansPage'
 import { RegisterPage } from './presentation/pages/RegisterPage'
 import { LoginPage } from './presentation/pages/LoginPage'
 
@@ -31,6 +34,8 @@ export default function App() {
               <Route path="/cartoes" element={<CardsPage gateway={httpCardGateway} />} />
               <Route path="/lancamentos" element={<TransactionsPage gateway={httpTransactionGateway} categoryGateway={httpCategoryGateway} cardGateway={httpCardGateway} budgetGateway={httpBudgetGateway} />} />
               <Route path="/planejamento" element={<PlanningPage gateway={httpBudgetGateway} categoryGateway={httpCategoryGateway} />} />
+              <Route path="/emprestimos" element={<LoansPage gateway={httpLoanGateway} />} />
+              <Route path="/emprestimos/:id" element={<LoanDetailPage gateway={httpLoanGateway} />} />
               <Route path="/categorias" element={<CategoriesPage gateway={httpCategoryGateway} />} />
             </Route>
           </Route>

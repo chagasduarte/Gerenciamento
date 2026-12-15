@@ -69,6 +69,11 @@ import {
   checkmarkCircleOutline,
   layersOutline,
   refreshOutline,
+  chevronForwardOutline,
+  timeOutline,
+  sparklesOutline,
+  checkmarkCircle,
+  arrowBackOutline,
   createOutline,
   ellipsisVertical,
 } from 'ionicons/icons'
@@ -145,6 +150,11 @@ const ICONS: Record<string, string> = {
   'checkmark-circle-outline': checkmarkCircleOutline,
   'layers-outline': layersOutline,
   'refresh-outline': refreshOutline,
+  'chevron-forward-outline': chevronForwardOutline,
+  'time-outline': timeOutline,
+  'sparkles-outline': sparklesOutline,
+  'checkmark-circle': checkmarkCircle,
+  'arrow-back-outline': arrowBackOutline,
   'create-outline': createOutline,
   'ellipsis-vertical': ellipsisVertical,
 }

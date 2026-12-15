@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { IonIcon } from '../components/IonIcon'
 
 export interface NavItem {
   to: string
@@ -70,5 +71,6 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/cartoes', label: 'Cartões', icon: CARD_ICON },
   { to: '/lancamentos', label: 'Lançamentos', icon: LIST_ICON, primary: true },
   { to: '/planejamento', label: 'Planejamento', icon: PIE_ICON, primary: true },
+  { to: '/emprestimos', label: 'Empréstimos', icon: <IonIcon name="business-outline" className="nav-ion" /> },
   { to: '/categorias', label: 'Categorias', icon: TAG_ICON },
 ]
