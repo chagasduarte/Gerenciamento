@@ -1,0 +1,36 @@
+.sidebar { width: 260px; flex: none; height: 100vh; position: sticky; top: 0; display: flex; flex-direction: column; background: linear-gradient(180deg, #021c22, #011418); color: #fff; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 20%); transition: width .3s ease; overflow: hidden; }
+.sidebar--collapsed { width: 80px; }
+
+.sidebar__top { display: flex; align-items: center; justify-content: space-between; padding: 20px; min-height: 96px; }
+.sidebar--collapsed .sidebar__top { justify-content: center; padding: 20px 0; }
+.sidebar__logo { display: flex; gap: 8px; align-items: center; font-size: 30px; font-weight: 700; }
+.sidebar__toggle { background: #0b2e36; border: 0; color: #fff; width: 28px; height: 28px; border-radius: 6px; cursor: pointer; }
+.sidebar__toggle:hover { background: #1f434b; }
+
+.sidebar__nav ul { list-style: none; margin: 0; padding: 0 8px; display: flex; flex-direction: column; gap: 4px; }
+.sidebar__link { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 15px; border: 0; border-radius: 12px; background: none; color: #d1e8ec; font: inherit; text-decoration: none; cursor: pointer; }
+.sidebar__link:hover { background: #0b2e36; color: #fff; }
+.sidebar__link.active { background: #1f434b; color: #fff; }
+.sidebar__link:focus-visible, .sidebar__toggle:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+.sidebar__text { font-size: 18px; line-height: 1; white-space: nowrap; }
+.sidebar--collapsed .sidebar__text { display: none; }
+.sidebar--collapsed .sidebar__link { justify-content: center; padding: 12px 0; }
+
+.sidebar__footer { margin-top: auto; padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+.sidebar__user { display: flex; align-items: center; gap: 10px; padding: 8px 15px; color: #94a3b8; font-size: .9rem; min-width: 0; }
+.sidebar__user img { border-radius: 50%; }
+.sidebar__user span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar__logout-mobile { display: none; }
+
+/* Mobile: barra de navegação fixa na parte inferior. */
+@media (max-width: 768px) {
+  .sidebar { position: fixed; inset: auto 0 0 0; z-index: 1000; width: 100%; height: auto; flex-direction: row; background: #011418; border-top: 1px solid #0b2e36; box-shadow: none; padding-bottom: env(safe-area-inset-bottom); transition: none; }
+  .sidebar--collapsed { width: 100%; }
+  .sidebar__top, .sidebar__footer { display: none; }
+  .sidebar__nav { width: 100%; }
+  .sidebar__nav ul { flex-direction: row; justify-content: space-around; padding: 4px; gap: 0; }
+  .sidebar__nav li { flex: 1; min-width: 0; }
+  .sidebar__logout-mobile { display: block; }
+  .sidebar__link, .sidebar--collapsed .sidebar__link { flex-direction: column; justify-content: center; gap: 4px; padding: 8px 0; min-height: 56px; text-align: center; border-radius: 10px; }
+  .sidebar__text, .sidebar--collapsed .sidebar__text { display: block; font-size: 11px; }
+}

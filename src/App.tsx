@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './application/AuthContext'
 import { httpAuthGateway } from './infrastructure/httpAuthGateway'
+import { AppLayout } from './presentation/layout/AppLayout'
 import { RequireAuth } from './presentation/components/RequireAuth'
 import { HomePage } from './presentation/pages/HomePage'
 import { httpCardGateway } from './infrastructure/httpCardGateway'
@@ -16,8 +17,10 @@ export default function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/cadastro" element={<RegisterPage />} />
           <Route element={<RequireAuth />}>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/cartoes" element={<CardsPage gateway={httpCardGateway} />} />
+            <Route element={<AppLayout />}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/cartoes" element={<CardsPage gateway={httpCardGateway} />} />
+            </Route>
           </Route>
         </Routes>
       </BrowserRouter>

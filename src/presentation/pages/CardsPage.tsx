@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
 import type { CardGateway } from '../../application/cardGateway'
 import { dayInCurrentMonth, isPastDay, validateCard, type Card } from '../../domain/card'
 import './CardsPage.css'
@@ -83,7 +82,6 @@ export function CardsPage({ gateway }: { gateway: CardGateway }) {
   return (
     <main className="cards">
       <div className="cards__list">
-        <Link to="/" className="cards__back">← Início</Link>
         <h1 className="cards__title">Meus Cartões</h1>
         {loadError && <div role="alert" className="cards__alert cards__alert--error">{loadError}</div>}
 

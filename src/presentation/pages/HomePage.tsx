@@ -1,14 +1,11 @@
-import { Link } from 'react-router-dom'
 import { useAuth } from '../../application/AuthContext'
 
 export function HomePage() {
-  const { user, logout } = useAuth()
+  const { user } = useAuth()
   return (
-    <main style={{ padding: '2rem' }}>
-      <h1>Olá, {user?.name}</h1>
-      <p>{user?.email}</p>
-      <p><Link to="/cartoes">Meus Cartões</Link></p>
-      <button type="button" onClick={logout}>Sair</button>
+    <main style={{ padding: '24px' }}>
+      <h1 style={{ margin: '0 0 8px' }}>Olá, {user?.name}</h1>
+      <p style={{ margin: 0, color: '#94a3b8' }}>{user?.email}</p>
     </main>
   )
 }

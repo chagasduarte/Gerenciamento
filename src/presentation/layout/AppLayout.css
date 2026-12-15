@@ -1,0 +1,7 @@
+.app { display: flex; min-height: 100vh; background: #011418; color: #d1e8ec; }
+.app__content { flex: 1; min-width: 0; }
+
+@media (max-width: 768px) {
+  /* Espaço para a barra inferior fixa (+ área segura do iOS). */
+  .app__content { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+}
