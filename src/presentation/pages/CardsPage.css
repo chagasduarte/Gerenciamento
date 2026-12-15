@@ -34,9 +34,15 @@
 .cards__alert--error { background: rgb(248 113 113 / 12%); color: #fca5a5; border: 1px solid rgb(248 113 113 / 35%); }
 .cards__alert--ok { background: rgb(45 212 191 / 12%); color: #5eead4; border: 1px solid rgb(45 212 191 / 35%); }
 
+/* Com o menu lateral ocupando espaço, empilha o formulário já em telas médias. */
+@media (max-width: 1100px) {
+  .cards { grid-template-columns: 1fr; }
+  .cards__form { position: static; order: -1; }
+}
+
 @media (max-width: 768px) {
-  .cards { grid-template-columns: 1fr; padding: 16px; }
-  .cards__form { position: static; order: -1; border-radius: 20px; }
+  .cards { padding: 16px; }
+  .cards__form { border-radius: 20px; }
   .cards__grid { grid-template-columns: 1fr; }
   .cards__title { text-align: center; font-size: 1.75rem; }
   .card-item { border-radius: 20px; }
