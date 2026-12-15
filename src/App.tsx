@@ -8,6 +8,8 @@ import { httpDashboardGateway } from './infrastructure/httpDashboardGateway'
 import { DashboardPage } from './presentation/dashboard/DashboardPage'
 import { httpCardGateway } from './infrastructure/httpCardGateway'
 import { CardsPage } from './presentation/pages/CardsPage'
+import { httpCategoryGateway } from './infrastructure/httpCategoryGateway'
+import { CategoriesPage } from './presentation/categories/CategoriesPage'
 import { RegisterPage } from './presentation/pages/RegisterPage'
 import { LoginPage } from './presentation/pages/LoginPage'
 
@@ -23,6 +25,7 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/dashboard" element={<DashboardPage gateway={httpDashboardGateway} />} />
               <Route path="/cartoes" element={<CardsPage gateway={httpCardGateway} />} />
+              <Route path="/categorias" element={<CategoriesPage gateway={httpCategoryGateway} />} />
             </Route>
           </Route>
         </Routes>

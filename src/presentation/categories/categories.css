@@ -1,0 +1,72 @@
+/* Portado de categorias.page.scss do app Ionic. */
+.categorias-page { min-height: 100vh; background: #12161c; color: #f5f6f8; }
+.page-toolbar { padding: 12px 16px; background: #222428; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.page-toolbar h1 { margin: 0; font-size: 1.1rem; font-weight: 600; }
+.categorias-container { max-width: 900px; margin: 0 auto; padding: 32px 12px 110px; }
+
+/* Segmento de filtro */
+.segment { display: flex; margin-bottom: 20px; padding: 4px; background: #1b2028; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; }
+.segment__button { flex: 1; min-height: 38px; border: 0; border-radius: 8px; background: none; color: #8fa0b1; font: inherit; font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: background-color 0.15s, color 0.15s; }
+.segment__button--active { background: #2c3545; color: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+.segment__button:focus-visible { outline: 2px solid #3880ff; outline-offset: 1px; }
+
+/* Estados */
+.state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 48px 16px; color: #8fa0b1; text-align: center; }
+.state--card { padding: 48px 24px; gap: 0; background: #1b2028; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; }
+.state__icon { font-size: 54px; color: #4a5568; margin-bottom: 12px; }
+.state--error .state__icon { color: #eb445a; }
+.state h3 { margin: 0 0 6px; font-size: 1.15rem; font-weight: 600; color: #f5f6f8; }
+.state p { margin: 0 0 4px; font-size: 0.88rem; max-width: 320px; }
+.state .btn { margin-top: 12px; }
+.spinner { width: 36px; height: 36px; border: 3px solid rgba(56, 128, 255, 0.25); border-top-color: #3880ff; border-radius: 50%; animation: cat-spin 0.8s linear infinite; }
+@keyframes cat-spin { to { transform: rotate(360deg); } }
+
+/* Acordeão de categorias */
+.category-list { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.category { overflow: hidden; background: #1b2028; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 14px; transition: all 0.2s ease; }
+.category--expanded { border-color: rgba(56, 128, 255, 0.35); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
+.category__header { display: flex; align-items: center; width: 100%; min-height: 64px; padding: 0 14px 0 16px; border: 0; background: #1b2028; color: #f5f6f8; font: inherit; text-align: left; cursor: pointer; }
+.category__header:hover { background: #20262f; }
+.category__header:focus-visible { outline: 2px solid #3880ff; outline-offset: -2px; }
+.category__strip { width: 6px; height: 38px; margin-right: 12px; border-radius: 3px; flex-shrink: 0; }
+.category__icon { font-size: 22px; margin-right: 12px; }
+.category__label { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.category__label strong { font-size: 1rem; font-weight: 600; margin-bottom: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.category__label small { font-size: 0.8rem; color: #8fa0b1; }
+.category__chevron { margin-left: 10px; color: #8fa0b1; transition: transform 0.2s; }
+.category--expanded .category__chevron { transform: rotate(180deg); }
+.badge { padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; }
+.badge--success { background: #2dd36f; color: #000; }
+.badge--danger { background: #eb445a; color: #fff; }
+
+.category__content { padding: 12px 14px; background: #151a21; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+.category__actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; margin-bottom: 8px; border-bottom: 1px dashed rgba(255, 255, 255, 0.08); }
+.section-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: #8fa0b1; font-weight: 600; }
+.btn-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.subcategories { margin: 0; padding: 0; list-style: none; }
+.subcategory { display: flex; align-items: center; gap: 10px; min-height: 48px; margin-bottom: 6px; padding: 0 12px; background: #1c222b; border-radius: 8px; color: #e2e8f0; }
+.subcategory__icon { font-size: 18px; }
+.subcategory__name { flex: 1; min-width: 0; font-size: 0.92rem; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.subcategory--empty { background: transparent; }
+.note { font-size: 0.82rem; color: #64748b; }
+.subcategory__buttons { display: flex; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; border-radius: 8px; background: none; color: #3880ff; font-size: 1.1rem; cursor: pointer; }
+.icon-btn:hover { background: rgba(255, 255, 255, 0.06); }
+.icon-btn--danger { color: #eb445a; }
+
+/* Seletor de ícones */
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; max-height: 220px; overflow-y: auto; padding: 10px; background: #1b2028; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; }
+.icon-option { display: inline-flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; min-height: 42px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; background: #141920; color: #94a3b8; font-size: 20px; cursor: pointer; transition: all 0.15s ease; }
+.icon-option:hover { background: rgba(255, 255, 255, 0.06); color: #f8fafc; border-color: rgba(255, 255, 255, 0.18); }
+.icon-option--selected { background: rgba(56, 128, 255, 0.15); border-color: var(--selected-color, #3880ff); color: var(--selected-color, #3880ff); box-shadow: 0 0 0 2px rgba(56, 128, 255, 0.25); }
+
+/* Botão flutuante */
+.fab { position: fixed; right: 24px; bottom: 24px; z-index: 100; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border: 0; border-radius: 50%; background: #3880ff; color: #fff; font-size: 28px; box-shadow: 0 6px 20px rgba(56, 128, 255, 0.45); cursor: pointer; transition: transform 0.2s; }
+.fab:hover { transform: scale(1.06); }
+.fab:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 768px) {
+  .fab { right: 16px; bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .categorias-container { padding-bottom: 150px; }
+}

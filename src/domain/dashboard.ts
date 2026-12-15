@@ -16,6 +16,7 @@ export interface ExpenseItem {
   originLabel: string
   installmentNumber: number | null
   installmentTotal: number | null
+  category: string | null
 }
 
 export interface MonthSummary {

@@ -48,7 +48,7 @@ export function ExpensesCard({ items, period, loading }: { items: ExpenseItem[];
                       {item.originLabel}
                     </span>
                   </td>
-                  <td><span className="category-badge">Geral</span></td>
+                  <td><span className="category-badge">{item.category ?? 'Geral'}</span></td>
                   <td>
                     <span className={`status-badge status-badge--${item.status === 'Paid' ? 'paid' : 'pending'}`}>
                       {item.status === 'Paid' ? 'Pago' : 'Pendente'}

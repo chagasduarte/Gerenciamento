@@ -31,6 +31,13 @@ export const CARD_ICON = (
   ]} />
 )
 
+export const TAG_ICON = (
+  <Icon d={[
+    'M6 4.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm-1 0a.5.5 0 1 0-1 0 .5.5 0 0 0 1 0z',
+    'M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1H2zm0 1h4.586L13.586 9 9 13.586 2 6.586V2z',
+  ]} />
+)
+
 export const LOGOUT_ICON = (
   <Icon d={[
     'M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0v2z',
@@ -43,4 +50,5 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Home', icon: HOME_ICON },
   { to: '/dashboard', label: 'Dashboard', icon: DASH_ICON },
   { to: '/cartoes', label: 'Cartões', icon: CARD_ICON },
+  { to: '/categorias', label: 'Categorias', icon: TAG_ICON },
 ]
