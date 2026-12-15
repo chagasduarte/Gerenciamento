@@ -1,4 +1,4 @@
-.app { display: flex; min-height: 100vh; background: #011418; color: #d1e8ec; }
+.app { display: flex; min-height: 100vh; background: #171d23; color: #f5f6f8; }
 .app__content { flex: 1; min-width: 0; }
 
 @media (max-width: 768px) {

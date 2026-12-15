@@ -53,7 +53,7 @@ export function FluxoCaixaChart({ projection }: { projection: MonthProjection[] 
           x: { grid: { display: false }, border: { color: 'rgba(255, 255, 255, 0.12)' },
             ticks: { color: '#aeb4c0', maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } },
           y: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.09)' }, border: { display: false },
-            ticks: { color: '#aeb4c0', callback: (v) => brl0.format(Number(v)) } },
+            ticks: { color: '#aeb4c0', precision: 0, callback: (v) => brl0.format(Number(v)) } },
         },
       },
     })
