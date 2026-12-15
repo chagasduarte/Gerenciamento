@@ -1,0 +1,73 @@
+/* Tokens do gráfico (passo escuro validado) sobre as superfícies do app. */
+.dash { --surface-1: #021c22; --surface-2: #011418; --border: #0b2e36; --text-primary: #d1e8ec; --text-secondary: #94a3b8; --grid: #0b2e36; padding: 24px; max-width: 1200px; }
+.dash__filters { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.dash__filters h1 { margin: 0; font-size: 1.75rem; }
+.year-picker { display: inline-flex; align-items: center; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.year-picker span { min-width: 72px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
+.year-picker button { background: none; border: 0; color: var(--text-primary); width: 44px; height: 44px; font-size: 1.4rem; cursor: pointer; }
+.year-picker button:hover:not(:disabled) { background: var(--border); }
+.year-picker button:disabled { color: var(--text-secondary); opacity: .4; cursor: default; }
+.year-picker button:focus-visible { outline: 2px solid #2dd4bf; outline-offset: -2px; }
+
+.dash__error { background: rgb(248 113 113 / 12%); color: #fca5a5; border: 1px solid rgb(248 113 113 / 35%); border-radius: 8px; padding: .6rem .8rem; margin-bottom: 16px; }
+.dash__loading { color: var(--text-secondary); }
+.dash__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; transition: opacity .15s; }
+.dash__grid--loading { opacity: .55; }
+.dash__grid > .chart-card:last-child { grid-column: 1 / -1; }
+
+.chart-card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 16px; padding: 20px; min-width: 0; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 20%); }
+.chart-card h2 { margin: 0 0 4px; font-size: 1.15rem; font-weight: 600; }
+.chart-card header p { margin: 0 0 12px; color: var(--text-secondary); font-size: .85rem; }
+
+.legend { list-style: none; display: flex; gap: 16px; flex-wrap: wrap; margin: 0 0 8px; padding: 0; font-size: .85rem; color: var(--text-primary); }
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+.legend__key--line { width: 16px; height: 2px; border-radius: 1px; }
+.legend__key--bar { width: 10px; height: 10px; border-radius: 3px; }
+.legend__key--paid, .legend__key--pending { width: 14px; height: 10px; border-radius: 3px; box-sizing: border-box; }
+.legend__key--paid { background: #338ced; }
+.legend__key--pending { border: 1.5px solid #338ced; background: rgb(51 140 237 / 14%); }
+
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; touch-action: pan-y; }
+.chart svg:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; border-radius: 8px; }
+.chart .grid { stroke: var(--grid); stroke-width: 1; }
+.chart .tick { fill: var(--text-secondary); font-size: 11px; }
+.chart .crosshair { stroke: var(--text-secondary); stroke-width: 1; opacity: .6; }
+.chart .dot { stroke: var(--surface-1); stroke-width: 2; }
+.chart .end-label { fill: var(--text-primary); font-size: 11px; font-weight: 600; }
+.chart .col-group--active path { filter: brightness(1.2); }
+
+.tooltip { position: absolute; z-index: 2; width: 160px; pointer-events: none; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; box-shadow: 0 6px 16px rgb(0 0 0 / 45%); font-size: .8rem; }
+.tooltip__title { color: var(--text-secondary); margin-bottom: 4px; }
+.tooltip__row { display: grid; grid-template-columns: 14px 1fr; column-gap: 6px; align-items: baseline; }
+.tooltip__row strong { grid-column: 2; font-size: .95rem; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+.tooltip__row span:last-child { grid-column: 2; color: var(--text-secondary); margin-bottom: 4px; }
+.tooltip__key { width: 12px; height: 2px; border-radius: 1px; align-self: center; grid-row: 1; }
+
+.chart-card__table { margin-top: 12px; font-size: .85rem; }
+.chart-card__table summary { cursor: pointer; color: var(--text-secondary); padding: 6px 0; }
+.chart-card__table summary:focus-visible { outline: 2px solid #2dd4bf; outline-offset: 2px; }
+.table-scroll { overflow-x: auto; }
+.chart-card__table table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.chart-card__table th, .chart-card__table td { padding: 6px 10px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.chart-card__table th:first-child, .chart-card__table thead th { text-align: left; font-weight: 600; color: var(--text-secondary); }
+
+.empty { text-align: center; padding: 32px 12px; color: var(--text-secondary); }
+
+/* Calendário de parcelamentos */
+.timeline { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 960px; }
+.timeline th, .timeline td { padding: 8px 4px; text-align: center; border-bottom: 1px solid var(--border); font-weight: 500; font-size: .8rem; }
+.timeline thead th { color: var(--text-secondary); }
+.timeline .timeline__desc { position: sticky; left: 0; z-index: 1; background: var(--surface-1); text-align: left; min-width: 150px; padding-left: 8px; }
+.timeline__name { display: block; color: var(--text-primary); font-size: .9rem; }
+.timeline__badge { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 999px; background: var(--border); color: var(--text-secondary); font-size: .7rem; }
+.timeline__bar { margin: 0 2px; padding: 5px 2px; border-radius: 4px; box-sizing: border-box; border: 1.5px solid #338ced; background: rgb(51 140 237 / 14%); color: var(--text-primary); font-size: .72rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.timeline__bar--paid { background: #338ced; color: #fff; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 768px) {
+  .dash { padding: 16px; }
+  .dash__grid { grid-template-columns: minmax(0, 1fr); }
+  .chart-card { padding: 16px; border-radius: 20px; }
+  .timeline .timeline__desc { min-width: 120px; }
+}

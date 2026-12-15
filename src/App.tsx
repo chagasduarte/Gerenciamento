@@ -4,6 +4,8 @@ import { httpAuthGateway } from './infrastructure/httpAuthGateway'
 import { AppLayout } from './presentation/layout/AppLayout'
 import { RequireAuth } from './presentation/components/RequireAuth'
 import { HomePage } from './presentation/pages/HomePage'
+import { httpDashboardGateway } from './infrastructure/httpDashboardGateway'
+import { DashboardPage } from './presentation/pages/DashboardPage'
 import { httpCardGateway } from './infrastructure/httpCardGateway'
 import { CardsPage } from './presentation/pages/CardsPage'
 import { RegisterPage } from './presentation/pages/RegisterPage'
@@ -19,6 +21,7 @@ export default function App() {
           <Route element={<RequireAuth />}>
             <Route element={<AppLayout />}>
               <Route path="/" element={<HomePage />} />
+              <Route path="/dashboard" element={<DashboardPage gateway={httpDashboardGateway} />} />
               <Route path="/cartoes" element={<CardsPage gateway={httpCardGateway} />} />
             </Route>
           </Route>
