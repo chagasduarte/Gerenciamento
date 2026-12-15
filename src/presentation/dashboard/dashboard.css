@@ -45,7 +45,7 @@
 .monthly-balance { display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
 .monthly-balance header { margin-bottom: 8px; }
 .monthly-balance h2, .cash-flow h2 { margin: 0; font-size: 1.1rem; font-weight: 650; line-height: 1.35; }
-.monthly-balance__overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 240px) minmax(0, 1fr); align-items: center; gap: 8px; flex: 1; min-height: 220px; }
+.monthly-balance__overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 200px) minmax(0, 1fr); align-items: center; gap: 8px; flex: 1; min-height: 220px; }
 .monthly-balance__summary { display: flex; flex-direction: column; gap: 2px; }
 .monthly-balance__summary strong { font-size: 1.25rem; font-weight: 400; white-space: nowrap; }
 .monthly-balance__summary span { color: #aeb4c0; font-size: 0.9rem; }
