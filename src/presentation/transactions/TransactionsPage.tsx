@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
+import type { BudgetGateway } from '../../application/budgetGateway'
 import type { CardGateway } from '../../application/cardGateway'
 import type { CategoryGateway } from '../../application/categoryGateway'
 import type { TransactionGateway } from '../../application/transactionGateway'
@@ -30,9 +32,10 @@ interface Props {
   gateway: TransactionGateway
   categoryGateway: CategoryGateway
   cardGateway: CardGateway
+  budgetGateway: BudgetGateway
 }
 
-export function TransactionsPage({ gateway, categoryGateway, cardGateway }: Props) {
+export function TransactionsPage({ gateway, categoryGateway, cardGateway, budgetGateway }: Props) {
   const [period, setPeriod] = useState(() => {
     const now = new Date()
     return { month: now.getMonth() + 1, year: now.getFullYear() }
@@ -43,6 +46,8 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway }: Prop
   const [result, setResult] = useState<{ key: string; data: MonthTransactions | null; error: string | null } | null>(null)
   const [categories, setCategories] = useState<Category[]>([])
   const [cards, setCards] = useState<Card[]>([])
+  // Teto de gastos do mês (Planejamento); o resultado guarda o mês de origem para não mostrar o de outro mês.
+  const [budget, setBudget] = useState<{ month: string; planned: number } | null>(null)
 
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all')
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
@@ -61,6 +66,14 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway }: Prop
       .catch((e: unknown) => !cancelled && setResult({ key, data: null, error: e instanceof Error ? e.message : 'Erro inesperado.' }))
     return () => { cancelled = true }
   }, [gateway, key, period.year, period.month])
+
+  useEffect(() => {
+    let cancelled = false
+    budgetGateway.summary(period.year, period.month, 'Expense')
+      .then((b) => !cancelled && setBudget({ month: `${period.year}-${period.month}`, planned: b.totals.planned }))
+      .catch(() => !cancelled && setBudget(null))
+    return () => { cancelled = true }
+  }, [budgetGateway, period.year, period.month, reload])
 
   useEffect(() => {
     void categoryGateway.list().then(setCategories).catch(() => setCategories([]))
@@ -130,6 +143,9 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway }: Prop
 
   const openForm = (editing: Transaction | null) => { setFormError(null); setForm({ editing }) }
   const t = data?.totals
+  const planned = budget?.month === `${period.year}-${period.month}` ? budget.planned : 0
+  const executed = t?.expensePaid ?? 0
+  const budgetPercent = planned > 0 ? Math.min(100, (executed / planned) * 100) : null
 
   return (
     <section className="transactions-page" aria-labelledby="transactions-title">
@@ -190,6 +206,26 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway }: Prop
           <strong>{t?.pendingCount ?? 0}</strong>
           <small className="transactions-summary__sub">Itens aguardando baixa no mês</small>
         </article>
+      </div>
+
+      <div className="transactions-budget" aria-label="Orçamento planejado x executado">
+        <div className="transactions-budget__top">
+          <div className="transactions-budget__info">
+            <IonIcon name="pie-chart-outline" />
+            <span>
+              Executado (saídas pagas): <strong>{brl2.format(executed)}</strong>
+              {planned > 0
+                ? <> de <strong>{brl2.format(planned)}</strong> planejados ({Math.round(budgetPercent ?? 0)}%)</>
+                : <> — sem orçamento definido para o mês</>}
+            </span>
+          </div>
+          <Link to="/planejamento" className="transactions-budget__link">Ajustar orçamento</Link>
+        </div>
+        {budgetPercent !== null && (
+          <div className="transactions-budget__bar" role="progressbar" aria-valuenow={Math.round(budgetPercent)} aria-valuemin={0} aria-valuemax={100}>
+            <div className={`transactions-budget__fill${executed > planned ? ' transactions-budget__fill--danger' : ''}`} style={{ width: `${budgetPercent}%` }} />
+          </div>
+        )}
       </div>
 
       <section className="transactions-list" aria-labelledby="transactions-list-title">

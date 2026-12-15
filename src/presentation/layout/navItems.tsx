@@ -4,6 +4,8 @@ export interface NavItem {
   to: string
   label: string
   icon: ReactNode
+  /** Aba fixa da barra inferior no mobile; as demais ficam no "Mais" (como no app original). */
+  primary?: boolean
 }
 
 // Ícones do Bootstrap Icons (mesmos do menu do app antigo).
@@ -44,6 +46,16 @@ export const LIST_ICON = (
   ]} />
 )
 
+export const PIE_ICON = (
+  <Icon d={[
+    'M7.5 1.018a7 7 0 0 0-4.79 11.566L7.5 7.793V1.018zm1 0V7.5h6.482A7.001 7.001 0 0 0 8.5 1.018zM14.982 8.5H8.207l-4.79 4.79A7 7 0 0 0 14.982 8.5zM0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8z',
+  ]} />
+)
+
+export const MORE_ICON = (
+  <Icon d={['M3 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z']} />
+)
+
 export const LOGOUT_ICON = (
   <Icon d={[
     'M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0v2z',
@@ -54,8 +66,9 @@ export const LOGOUT_ICON = (
 /** Itens do menu. Novas telas migradas entram aqui. */
 export const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Home', icon: HOME_ICON },
-  { to: '/dashboard', label: 'Dashboard', icon: DASH_ICON },
+  { to: '/dashboard', label: 'Dashboard', icon: DASH_ICON, primary: true },
   { to: '/cartoes', label: 'Cartões', icon: CARD_ICON },
-  { to: '/lancamentos', label: 'Lançamentos', icon: LIST_ICON },
+  { to: '/lancamentos', label: 'Lançamentos', icon: LIST_ICON, primary: true },
+  { to: '/planejamento', label: 'Planejamento', icon: PIE_ICON, primary: true },
   { to: '/categorias', label: 'Categorias', icon: TAG_ICON },
 ]

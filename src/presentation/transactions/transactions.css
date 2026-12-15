@@ -27,6 +27,16 @@
 .transactions-summary__card--pending strong { color: #f0c477; }
 .transactions-summary__sub { color: #8fa0b1; font-size: 0.76rem; }
 
+.transactions-budget { display: flex; flex-direction: column; gap: 8px; padding: 13px 18px; margin-bottom: 18px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 14px; background: #1d242e; }
+.transactions-budget__top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 0.84rem; color: #cfd6e4; }
+.transactions-budget__info { display: inline-flex; align-items: center; gap: 8px; }
+.transactions-budget__info .ion-icon { color: #00ff88; font-size: 1.05rem; }
+.transactions-budget__link { color: #00ff88; font-size: 0.8rem; font-weight: 600; text-decoration: none; }
+.transactions-budget__link:hover { text-decoration: underline; }
+.transactions-budget__bar { height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+.transactions-budget__fill { height: 100%; border-radius: 999px; background: #00ff88; transition: width 0.25s ease; }
+.transactions-budget__fill--danger { background: #f08072; }
+
 .transactions-list { overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 18px; background: #222933; }
 .transactions-list__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
 .transactions-list__header h2 { margin: 0; font-size: 1.05rem; }

@@ -51,9 +51,6 @@
 .subcategory--empty { background: transparent; }
 .note { font-size: 0.82rem; color: #64748b; }
 .subcategory__buttons { display: flex; }
-.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; border-radius: 8px; background: none; color: #3880ff; font-size: 1.1rem; cursor: pointer; }
-.icon-btn:hover { background: rgba(255, 255, 255, 0.06); }
-.icon-btn--danger { color: #eb445a; }
 
 /* Seletor de ícones */
 .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 8px; max-height: 220px; overflow-y: auto; padding: 10px; background: #1b2028; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; }

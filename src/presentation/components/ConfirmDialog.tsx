@@ -5,12 +5,13 @@ interface Props {
   title: string
   message: string
   confirmLabel?: string
+  cancelLabel?: string
   onConfirm(): void
   onCancel(): void
 }
 
 /** Confirmação destrutiva (equivale ao ion-alert do original). */
-export function ConfirmDialog({ open, title, message, confirmLabel = 'Excluir', onConfirm, onCancel }: Props) {
+export function ConfirmDialog({ open, title, message, confirmLabel = 'Excluir', cancelLabel = 'Cancelar', onConfirm, onCancel }: Props) {
   const ref = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -27,7 +28,7 @@ export function ConfirmDialog({ open, title, message, confirmLabel = 'Excluir', 
           <h2 id="confirm-title">{title}</h2>
           <p>{message}</p>
           <div className="confirm__actions">
-            <button type="button" className="btn btn--text" onClick={onCancel}>Cancelar</button>
+            <button type="button" className="btn btn--text" onClick={onCancel}>{cancelLabel}</button>
             <button type="button" className="btn btn--text btn--danger" onClick={onConfirm}>{confirmLabel}</button>
           </div>
         </>

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { createPortal } from 'react-dom'
 
 export interface SheetAction { label: string; destructive?: boolean; onSelect(): void }
 
@@ -14,7 +15,8 @@ export function ActionSheet({ open, title, actions, onClose }: {
     if (!open && dialog.open) dialog.close()
   }, [open])
 
-  return (
+  // No body: fora do contêiner de quem abre (ex.: o menu), para não herdar o estilo dele.
+  return createPortal(
     <dialog ref={ref} className="sheet" aria-label={title} onClose={onClose}
       onClick={(e) => { if (e.target === ref.current) onClose() }}>
       {open && (
@@ -29,6 +31,7 @@ export function ActionSheet({ open, title, actions, onClose }: {
           <button type="button" className="sheet__action sheet__action--cancel" onClick={onClose}>Fechar</button>
         </>
       )}
-    </dialog>
+    </dialog>,
+    document.body,
   )
 }

@@ -59,3 +59,10 @@
 .sheet__action:hover { background: rgba(255, 255, 255, 0.04); }
 .sheet__action--danger { color: #eb445a; }
 .sheet__action--cancel { color: #cfd6e4; }
+
+/* Botão de ícone (editar/excluir em linhas de lista) */
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 0; border-radius: 8px; background: none; color: #3880ff; font-size: 1.1rem; cursor: pointer; }
+.icon-btn:hover { background: rgba(255, 255, 255, 0.06); }
+.icon-btn--danger { color: #eb445a; }
+
+.sheet__action:focus-visible { outline: 2px solid #3880ff; outline-offset: -2px; }

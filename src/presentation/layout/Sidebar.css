@@ -23,7 +23,7 @@
 .sidebar__footer .sidebar__link { justify-content: center; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.2); color: #f87171; font-size: 0.88rem; padding: 9px 14px; border-radius: 10px; }
 .sidebar__footer .sidebar__link:hover { background: rgba(239, 68, 68, 0.16); border-color: rgba(239, 68, 68, 0.4); color: #ef4444; }
 .sidebar__footer .sidebar__text { font-size: 0.88rem; }
-.sidebar__logout-mobile { display: none; }
+.sidebar__more-mobile { display: none; }
 
 /* Mobile: barra de navegação fixa na parte inferior. */
 @media (max-width: 768px) {
@@ -33,10 +33,11 @@
   .sidebar__nav { width: 100%; }
   .sidebar__nav ul { flex-direction: row; justify-content: space-around; padding: 4px 2px; gap: 0; }
   .sidebar__nav li { flex: 1 1 0; min-width: 0; }
-  .sidebar__nav li { flex: 1; min-width: 0; }
-  .sidebar__logout-mobile { display: block; }
+  .sidebar__item--secondary { display: none; }
+  .sidebar__more-mobile { display: block; }
+  .sidebar__more-mobile .sidebar__link { width: 100%; background: none; border: 0; cursor: pointer; font: inherit; }
   .sidebar__link, .sidebar--collapsed .sidebar__link { flex-direction: column; justify-content: center; gap: 4px; padding: 8px 0; min-height: 56px; text-align: center; min-width: 0; border-radius: 10px; }
-  .sidebar__text, .sidebar--collapsed .sidebar__text { display: block; font-size: 0.64rem; font-weight: 500; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar__text, .sidebar--collapsed .sidebar__text { display: block; font-size: 0.72rem; font-weight: 500; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .sidebar__link { color: #697a89; }
   .sidebar__link:hover { background: none; color: #6da76f; }
   .sidebar__link.active { background: none; color: #6da76f; font-weight: 500; }
