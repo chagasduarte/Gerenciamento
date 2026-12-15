@@ -1,0 +1,243 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { CardGateway } from '../../application/cardGateway'
+import type { CategoryGateway } from '../../application/categoryGateway'
+import type { TransactionGateway } from '../../application/transactionGateway'
+import type { Card } from '../../domain/card'
+import type { Category } from '../../domain/category'
+import { MONTH_NAMES } from '../../domain/dashboard'
+import type { CreateTransactionInput, MonthTransactions, Transaction } from '../../domain/transaction'
+import { ActionSheet } from '../components/ActionSheet'
+import { ConfirmDialog } from '../components/ConfirmDialog'
+import { IonIcon } from '../components/IonIcon'
+import { Toast, type ToastMessage } from '../components/Toast'
+import { brl2 } from '../dashboard/format'
+import { MonthSelector } from '../dashboard/MonthSelector'
+import { TransactionFormModal } from './TransactionFormModal'
+import { TransactionRow } from './TransactionRow'
+import './transactions.css'
+
+type TypeFilter = 'all' | 'Income' | 'Expense'
+type StatusFilter = 'all' | 'Pending' | 'Paid'
+
+const TYPE_CHIPS: { value: TypeFilter; label: string }[] = [
+  { value: 'all', label: 'Todos' }, { value: 'Income', label: 'Entradas' }, { value: 'Expense', label: 'Saídas' },
+]
+const STATUS_CHIPS: { value: StatusFilter; label: string }[] = [
+  { value: 'all', label: 'Todas situações' }, { value: 'Pending', label: 'Pendentes' }, { value: 'Paid', label: 'Pagos / Recebidos' },
+]
+
+interface Props {
+  gateway: TransactionGateway
+  categoryGateway: CategoryGateway
+  cardGateway: CardGateway
+}
+
+export function TransactionsPage({ gateway, categoryGateway, cardGateway }: Props) {
+  const [period, setPeriod] = useState(() => {
+    const now = new Date()
+    return { month: now.getMonth() + 1, year: now.getFullYear() }
+  })
+  const [reload, setReload] = useState(0)
+  const key = `${period.year}-${period.month}-${reload}`
+  // O resultado guarda a chave de origem: "carregando" é derivado (chave pedida ≠ chave carregada).
+  const [result, setResult] = useState<{ key: string; data: MonthTransactions | null; error: string | null } | null>(null)
+  const [categories, setCategories] = useState<Category[]>([])
+  const [cards, setCards] = useState<Card[]>([])
+
+  const [typeFilter, setTypeFilter] = useState<TypeFilter>('all')
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
+  const [toast, setToast] = useState<ToastMessage | null>(null)
+
+  const [form, setForm] = useState<{ editing: Transaction | null } | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [formError, setFormError] = useState<string | null>(null)
+  const [pendingDelete, setPendingDelete] = useState<Transaction | null>(null)
+  const [sheetFor, setSheetFor] = useState<Transaction | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    gateway.listMonth(period.year, period.month)
+      .then((data) => !cancelled && setResult({ key, data, error: null }))
+      .catch((e: unknown) => !cancelled && setResult({ key, data: null, error: e instanceof Error ? e.message : 'Erro inesperado.' }))
+    return () => { cancelled = true }
+  }, [gateway, key, period.year, period.month])
+
+  useEffect(() => {
+    void categoryGateway.list().then(setCategories).catch(() => setCategories([]))
+    void cardGateway.list().then(setCards).catch(() => setCards([]))
+  }, [categoryGateway, cardGateway])
+
+  const refresh = useCallback(() => setReload((n) => n + 1), [])
+  const loading = result?.key !== key
+  const data = result?.key === key ? result.data : null
+  const error = result?.key === key ? result.error : null
+  const periodLabel = `${MONTH_NAMES[period.month - 1]} ${period.year}`
+
+  const items = useMemo(() => (data?.items ?? []).filter((t) =>
+    (typeFilter === 'all' || t.type === typeFilter) && (statusFilter === 'all' || t.status === statusFilter),
+  ), [data, typeFilter, statusFilter])
+
+  const shift = (delta: number) => setPeriod((p) => {
+    const d = new Date(p.year, p.month - 1 + delta, 1)
+    return { month: d.getMonth() + 1, year: d.getFullYear() }
+  })
+
+  const message = (e: unknown, fallback: string) => (e instanceof Error ? e.message : fallback)
+
+  async function save(input: CreateTransactionInput) {
+    setSaving(true)
+    setFormError(null)
+    try {
+      const editing = form?.editing
+      if (editing) {
+        await gateway.update(editing.id, input)
+        setToast({ text: 'Transação atualizada com sucesso!', tone: 'success' })
+      } else {
+        const created = await gateway.create(input)
+        setToast({ text: created.length > 1 ? `${created.length} parcelas registradas com sucesso!` : 'Transação criada com sucesso!', tone: 'success' })
+      }
+      setForm(null)
+      refresh()
+    } catch (e) {
+      setFormError(message(e, 'Erro ao salvar transação. Verifique os campos.'))
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function settle(tx: Transaction) {
+    try {
+      await gateway.settle(tx.id)
+      setToast({ text: 'Lançamento marcado como pago!', tone: 'success' })
+      refresh()
+    } catch (e) {
+      setToast({ text: message(e, 'Erro ao efetivar lançamento.'), tone: 'danger' })
+    }
+  }
+
+  async function confirmDelete() {
+    const tx = pendingDelete
+    setPendingDelete(null)
+    if (!tx) return
+    try {
+      await gateway.remove(tx.id)
+      setToast({ text: 'Lançamento excluído.', tone: 'success' })
+      refresh()
+    } catch (e) {
+      setToast({ text: message(e, 'Erro ao excluir lançamento.'), tone: 'danger' })
+    }
+  }
+
+  const openForm = (editing: Transaction | null) => { setFormError(null); setForm({ editing }) }
+  const t = data?.totals
+
+  return (
+    <section className="transactions-page" aria-labelledby="transactions-title">
+      <header className="transactions-page__header">
+        <div>
+          <p className="transactions-page__eyebrow">{periodLabel}</p>
+          <h1 id="transactions-title">Lançamentos</h1>
+          <p className="transactions-page__intro">Central de entradas, saídas, cartões e parcelas do mês.</p>
+        </div>
+        <div className="transactions-page__controls">
+          <button type="button" className="transactions-page__add-btn" onClick={() => openForm(null)} aria-label="Nova Transação">
+            <IonIcon name="add-outline" /><span>Nova Transação</span>
+          </button>
+          <MonthSelector month={period.month} year={period.year}
+            onMonth={(month) => setPeriod((p) => ({ ...p, month }))} onPrev={() => shift(-1)} onNext={() => shift(1)} />
+          <button type="button" className="transactions-page__refresh" onClick={refresh} aria-label="Atualizar lançamentos">
+            <IonIcon name="refresh-outline" />
+          </button>
+        </div>
+      </header>
+
+      <div className="transactions-filters" role="region" aria-label="Filtros de lançamentos">
+        <div className="transactions-filters__group" role="group" aria-label="Filtrar por tipo">
+          {TYPE_CHIPS.map((c) => (
+            <button key={c.value} type="button" aria-pressed={typeFilter === c.value}
+              className={`transactions-filters__chip${typeFilter === c.value ? ' transactions-filters__chip--active' : ''}`}
+              onClick={() => setTypeFilter(c.value)}>{c.label}</button>
+          ))}
+        </div>
+        <div className="transactions-filters__group" role="group" aria-label="Filtrar por situação">
+          {STATUS_CHIPS.map((c) => (
+            <button key={c.value} type="button" aria-pressed={statusFilter === c.value}
+              className={`transactions-filters__chip${statusFilter === c.value ? ' transactions-filters__chip--active' : ''}`}
+              onClick={() => setStatusFilter(c.value)}>{c.label}</button>
+          ))}
+        </div>
+      </div>
+
+      <div className="transactions-summary" aria-label="Resumo do mês">
+        <article className="transactions-summary__card transactions-summary__card--income">
+          <span>Entradas no mês</span>
+          <strong>{brl2.format(t?.income ?? 0)}</strong>
+          <small className="transactions-summary__sub">Recebido: {brl2.format(t?.incomePaid ?? 0)} · A receber: {brl2.format(t?.incomePending ?? 0)}</small>
+        </article>
+        <article className="transactions-summary__card transactions-summary__card--expense">
+          <span>Saídas no mês (inclui cartão)</span>
+          <strong>{brl2.format(t?.expense ?? 0)}</strong>
+          <small className="transactions-summary__sub">Pago: {brl2.format(t?.expensePaid ?? 0)} · A pagar: {brl2.format(t?.expensePending ?? 0)}</small>
+        </article>
+        <article className="transactions-summary__card transactions-summary__card--expense">
+          <span>Cartão no mês</span>
+          <strong>{brl2.format(t?.card ?? 0)}</strong>
+          <small className="transactions-summary__sub">Pago: {brl2.format(t?.cardPaid ?? 0)} · A pagar: {brl2.format(t?.cardPending ?? 0)}</small>
+          <small className="transactions-summary__sub">Já incluído nas saídas do mês</small>
+        </article>
+        <article className="transactions-summary__card transactions-summary__card--pending">
+          <span>Lançamentos pendentes</span>
+          <strong>{t?.pendingCount ?? 0}</strong>
+          <small className="transactions-summary__sub">Itens aguardando baixa no mês</small>
+        </article>
+      </div>
+
+      <section className="transactions-list" aria-labelledby="transactions-list-title">
+        <div className="transactions-list__header">
+          <h2 id="transactions-list-title">Movimentações recentes</h2>
+          <span>{items.length} lançamentos</span>
+        </div>
+
+        {loading && <div className="transactions-list__state" role="status"><span className="spinner" /><span>Carregando lançamentos...</span></div>}
+
+        {error && (
+          <div className="transactions-list__state transactions-list__state--error" role="alert">
+            <span>Não foi possível carregar os lançamentos. {error}</span>
+            <button type="button" className="btn btn--outline" onClick={refresh}><IonIcon name="refresh-outline" /> Tentar novamente</button>
+          </div>
+        )}
+
+        {data && items.length === 0 && (
+          <div className="transactions-list__state"><span>Nenhum lançamento encontrado para {periodLabel}.</span></div>
+        )}
+
+        {data && items.length > 0 && (
+          <div className="transactions-list__items">
+            {items.map((tx) => (
+              <TransactionRow key={tx.id} tx={tx}
+                onOpen={() => openForm(tx)} onEdit={() => openForm(tx)} onSettle={() => void settle(tx)}
+                onDelete={() => setPendingDelete(tx)} onMore={() => setSheetFor(tx)} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <button type="button" className="transactions-page__fab" onClick={() => openForm(null)} aria-label="Adicionar Nova Transação">
+        <IonIcon name="add-outline" />
+      </button>
+
+      <TransactionFormModal open={form !== null} editing={form?.editing ?? null} categories={categories} cards={cards}
+        saving={saving} error={formError} onSave={(input) => void save(input)} onClose={() => setForm(null)} />
+      <ConfirmDialog open={pendingDelete !== null} title="Excluir lançamento?"
+        message={pendingDelete ? `Deseja realmente excluir "${pendingDelete.description}"?` : ''}
+        onConfirm={() => void confirmDelete()} onCancel={() => setPendingDelete(null)} />
+      <ActionSheet open={sheetFor !== null} title={sheetFor?.description ?? ''} onClose={() => setSheetFor(null)}
+        actions={sheetFor ? [
+          ...(sheetFor.status === 'Pending' ? [{ label: sheetFor.type === 'Income' ? 'Receber' : 'Pagar', onSelect: () => void settle(sheetFor) }] : []),
+          { label: 'Editar', onSelect: () => openForm(sheetFor) },
+          { label: 'Excluir', destructive: true, onSelect: () => setPendingDelete(sheetFor) },
+        ] : []} />
+      <Toast toast={toast} onDone={() => setToast(null)} />
+    </section>
+  )
+}

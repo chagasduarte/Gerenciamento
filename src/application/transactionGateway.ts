@@ -1,0 +1,9 @@
+import type { CreateTransactionInput, MonthTransactions, Transaction, UpdateTransactionInput } from '../domain/transaction'
+
+export interface TransactionGateway {
+  listMonth(year: number, month: number): Promise<MonthTransactions>
+  create(input: CreateTransactionInput): Promise<Transaction[]>
+  update(id: string, input: UpdateTransactionInput): Promise<void>
+  settle(id: string): Promise<void>
+  remove(id: string): Promise<void>
+}

@@ -63,6 +63,14 @@ import {
   folderOpenOutline,
   alertCircleOutline,
   chevronDownOutline,
+  arrowUpCircleOutline,
+  arrowDownCircleOutline,
+  calendarOutline,
+  checkmarkCircleOutline,
+  layersOutline,
+  refreshOutline,
+  createOutline,
+  ellipsisVertical,
 } from 'ionicons/icons'
 
 /** Só os ícones usados (o pacote tem mais de mil): evita carregar todos no bundle. */
@@ -131,6 +139,14 @@ const ICONS: Record<string, string> = {
   'folder-open-outline': folderOpenOutline,
   'alert-circle-outline': alertCircleOutline,
   'chevron-down-outline': chevronDownOutline,
+  'arrow-up-circle-outline': arrowUpCircleOutline,
+  'arrow-down-circle-outline': arrowDownCircleOutline,
+  'calendar-outline': calendarOutline,
+  'checkmark-circle-outline': checkmarkCircleOutline,
+  'layers-outline': layersOutline,
+  'refresh-outline': refreshOutline,
+  'create-outline': createOutline,
+  'ellipsis-vertical': ellipsisVertical,
 }
 
 /** Ícones que o usuário pode escolher para categorias e subcategorias (mesma grade do app Ionic). */
