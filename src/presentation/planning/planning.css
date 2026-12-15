@@ -24,9 +24,6 @@
 .plan-segment__button--active { color: #8fb6ff; border-bottom-color: #8fb6ff; background: rgba(143, 182, 255, 0.08); }
 .plan-segment__button:focus-visible { outline: 2px solid #8fb6ff; outline-offset: 1px; }
 
-.barra { height: 8px; margin: 10px 0 6px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, 0.08); }
-.barra span { display: block; height: 100%; border-radius: inherit; background: #73c99f; transition: width 0.3s ease; }
-.barra--over span { background: #f08072; }
 
 .plan-total { margin-bottom: 16px; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; background: #222933; }
 .plan-total__row { display: flex; justify-content: space-between; gap: 12px; }
@@ -64,8 +61,3 @@
 .cat__pendente { color: #8fa0b1; font-weight: 400; }
 
 .link { padding: 4px 0; border: none; background: none; color: #8fb6ff; font: inherit; font-size: inherit; text-decoration: underline; cursor: pointer; }
-.hint { margin: 0 0 14px; color: #8fa0b1; font-size: 0.85rem; }
-.field-error { display: block; margin-top: 4px; color: #f08072; font-size: 0.78rem; }
-.form-group select[aria-invalid='true'], .form-group input[aria-invalid='true'] { border-color: #f08072; }
-.form-group select:disabled { opacity: 0.6; }
-.btn--small { height: 32px; padding: 0 12px; font-size: 0.85rem; }

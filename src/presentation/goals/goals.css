@@ -1,0 +1,48 @@
+/* Portado de objetivos.page.scss do app Ionic. */
+.goals-wrap { min-height: 100%; color: #f5f6f8; }
+.goals__top-bar { position: sticky; top: 0; z-index: 20; background: #171d23; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.goals__header { max-width: 900px; margin: 0 auto; padding: 18px 14px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.goals__header h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; }
+.goals__intro { margin: 6px 0 0; color: #8fa0b1; font-size: 0.95rem; }
+.goals__add-btn { display: none; }
+.goals__fab { display: flex; align-items: center; justify-content: center; position: fixed; bottom: calc(5.25rem + env(safe-area-inset-bottom)); right: 1.25rem; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: none; background: #00ff88; color: #0c1218; font-size: 1.6rem; box-shadow: 0 8px 24px rgba(0, 255, 136, 0.45); z-index: 10; cursor: pointer; }
+.goals { max-width: 900px; margin: 0 auto; padding: 16px 14px 28px; }
+@media (min-width: 701px) { .goals { padding: 20px 28px 28px; } .goals__header { padding: 22px 28px; } }
+@media (min-width: 769px) {
+  .goals__add-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: none; border-radius: 999px; background: #00ff88; color: #0c1218; font: inherit; font-weight: 700; cursor: pointer; }
+  .goals__fab { display: none; }
+}
+@media (max-width: 768px) { .goals { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); } }
+
+.goals-total { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; background: #222933; }
+.goals-total span { display: block; color: #8fa0b1; font-size: 0.85rem; }
+.goals-total strong { font-size: clamp(1.15rem, 3.5vw, 1.5rem); color: #73c99f; }
+.goals-total__right { text-align: right; }
+.goals-total__right strong { color: #b6c0cb; }
+
+.goals__state { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 36px 20px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 18px; background: #222933; color: #8fa0b1; text-align: center; }
+.goals__state .ion-icon { font-size: 2rem; }
+.goals__state--error { color: #fca5a5; }
+
+.goals__list { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 701px) { .goals__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.goal { display: flex; flex-direction: column; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; background: #222933; }
+.goal__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.goal__title { min-width: 0; }
+.goal__title h2 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; overflow-wrap: anywhere; }
+.goal__type { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(56, 128, 255, 0.15); color: #8fb6ff; font-size: 0.72rem; }
+.goal__actions { display: flex; flex-shrink: 0; margin: -6px -8px 0 0; }
+.goal__values { margin: 12px 0 0; color: #8fa0b1; font-size: 0.9rem; }
+.goal__values strong { color: #f5f6f8; font-size: 1.2rem; }
+.goal__status { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; color: #8fa0b1; font-size: 0.82rem; }
+.goal__pace { margin: 0 0 6px; color: #8fa0b1; font-size: 0.82rem; line-height: 1.4; }
+.goal__pace strong { color: #f5f6f8; }
+.goal__save { align-self: flex-start; margin-top: 6px; }
+.goal[data-status='done'] .barra span { background: #f0c477; }
+.goal[data-status='done'] .goal__status { color: #f0c477; font-weight: 600; }
+.goal[data-status='below'] .goal__pace { color: #f0c477; }
+.goal[data-status='overdue'] .goal__status { color: #f08072; }
+
+.goal-form__row { display: flex; gap: 1rem; }
+.goal-form__row .form-group { flex: 1; min-width: 0; }
+@media (max-width: 576px) { .goal-form__row { flex-direction: column; gap: 0; } }

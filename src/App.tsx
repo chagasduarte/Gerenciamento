@@ -17,6 +17,8 @@ import { PlanningPage } from './presentation/planning/PlanningPage'
 import { httpLoanGateway } from './infrastructure/httpLoanGateway'
 import { LoanDetailPage } from './presentation/loans/LoanDetailPage'
 import { LoansPage } from './presentation/loans/LoansPage'
+import { httpGoalGateway } from './infrastructure/httpGoalGateway'
+import { GoalsPage } from './presentation/goals/GoalsPage'
 import { RegisterPage } from './presentation/pages/RegisterPage'
 import { LoginPage } from './presentation/pages/LoginPage'
 
@@ -36,6 +38,7 @@ export default function App() {
               <Route path="/planejamento" element={<PlanningPage gateway={httpBudgetGateway} categoryGateway={httpCategoryGateway} />} />
               <Route path="/emprestimos" element={<LoansPage gateway={httpLoanGateway} />} />
               <Route path="/emprestimos/:id" element={<LoanDetailPage gateway={httpLoanGateway} />} />
+              <Route path="/objetivos" element={<GoalsPage gateway={httpGoalGateway} />} />
               <Route path="/categorias" element={<CategoriesPage gateway={httpCategoryGateway} />} />
             </Route>
           </Route>

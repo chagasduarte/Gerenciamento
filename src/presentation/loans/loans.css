@@ -114,4 +114,3 @@
 .installment__total strong { font-size: 1.2rem; font-weight: 800; }
 .installment__done { display: inline-flex; align-items: center; gap: 6px; color: #2dd36f; font-weight: 600; font-size: 0.9rem; }
 .installment__done .ion-icon { font-size: 20px; }
-.btn--small { height: 36px; padding: 0 12px; font-size: 0.85rem; }
