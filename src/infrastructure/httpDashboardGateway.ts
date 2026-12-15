@@ -11,5 +11,5 @@ async function get<T>(url: string): Promise<T> {
 
 export const httpDashboardGateway: DashboardGateway = {
   projection: (year) => get(`/api/dashboard/projection?year=${year}`),
-  installments: (year) => get(`/api/dashboard/installments?year=${year}`),
+  summary: (year, month) => get(`/api/dashboard/summary?year=${year}&month=${month}`),
 }

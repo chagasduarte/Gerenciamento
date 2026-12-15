@@ -1,0 +1,132 @@
+/* Portado do Dashboard do app Ionic (dashboard.scss + componentes), com os mesmos valores. */
+.dashboard-grid { padding: 5px; color: #f5f6f8; max-width: 1400px; margin: 0 auto; }
+.dashboard-grid h1, .dashboard-grid h2, .dashboard-grid h3, .dashboard-grid p { font-family: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Toolbar */
+.dashboard-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 0.25rem; padding: 0 0.25rem; }
+.dashboard-status { display: inline-flex; align-items: center; gap: 0.5rem; color: #9aa3b2; font-size: 0.85rem; }
+.dashboard-status .spinner { width: 16px; height: 16px; border: 2px solid rgba(112, 147, 102, 0.3); border-top-color: #709366; border-radius: 50%; animation: dash-spin 0.8s linear infinite; }
+@keyframes dash-spin { to { transform: rotate(360deg); } }
+.dashboard-refresh { background: none; border: none; color: #9aa3b2; font-size: 0.82rem; cursor: pointer; padding: 6px 10px; }
+.dashboard-refresh:hover { color: #fff; }
+.dashboard-error { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 8px 0; padding: 0.75rem 1rem; border-radius: 10px; background: rgba(203, 90, 78, 0.14); border: 1px solid rgba(203, 90, 78, 0.35); color: #f5b5ab; font-size: 0.9rem; }
+.dashboard-error button { background: none; border: none; color: #f5b5ab; text-decoration: underline; cursor: pointer; }
+
+/* Month selector */
+.month-selector { display: inline-flex; align-items: center; gap: 0.25rem; background: #1b2028; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 0.2rem 0.35rem; }
+.month-selector__nav { background: none; border: none; color: #cfd6e4; font-size: 1.5rem; line-height: 1; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; }
+.month-selector__nav:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+.month-selector__label { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0 4px; font-size: 0.95rem; font-weight: 600; color: #f4f6fa; }
+.month-selector__cal { color: #709366; flex-shrink: 0; }
+.month-selector select { appearance: none; -webkit-appearance: none; background: transparent; border: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; outline: none; padding: 2px 4px; border-radius: 6px; }
+.month-selector select:hover { background: rgba(255, 255, 255, 0.06); }
+.month-selector select option { background: #1a202c; color: #fff; }
+.month-selector__year { color: #8fa0b1; font-size: 0.9rem; font-weight: 500; }
+
+/* Metric cards (ion-col size=6 / size-lg=3) */
+.metric-row { display: grid; grid-template-columns: repeat(2, 1fr); }
+.metric-card { margin: 8px; padding: 8px 12px; border-radius: 18px; color: #fff; height: calc(100% - 16px); }
+.metric-card__header { display: flex; align-items: center; gap: 8px; padding: 16px 16px 25px; }
+.metric-card__icon { display: inline-flex; }
+.metric-card__title { margin: 0; font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.metric-card__content { display: flex; flex-direction: column; gap: 3px; padding: 0 16px 16px; }
+.metric-card__values { display: flex; flex-direction: column; gap: 25px; }
+.metric-card__amount { margin: 0; font-size: 2.35rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.metric-card__target { margin: 0; font-size: 1rem; font-weight: 400; opacity: 0.9; }
+.metric-card__progress { height: 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.2); overflow: hidden; margin-top: 10px; }
+.metric-card__progress > div { height: 100%; border-radius: 999px; }
+
+/* Charts row (size=12 / size-lg=6) */
+.chart-row { display: grid; grid-template-columns: 1fr; align-items: stretch; }
+
+/* Pizza: Receitas vs Despesas */
+.monthly-balance, .cash-flow, .expenses-card { margin: 8px 0; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 20px; background: linear-gradient(145deg, #292e3a, #222731); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); color: #f5f6f8; }
+.monthly-balance { display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.monthly-balance header { margin-bottom: 8px; }
+.monthly-balance h2, .cash-flow h2 { margin: 0; font-size: 1.1rem; font-weight: 650; line-height: 1.35; }
+.monthly-balance__overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 240px) minmax(0, 1fr); align-items: center; gap: 8px; flex: 1; min-height: 220px; }
+.monthly-balance__summary { display: flex; flex-direction: column; gap: 2px; }
+.monthly-balance__summary strong { font-size: 1.25rem; font-weight: 400; white-space: nowrap; }
+.monthly-balance__summary span { color: #aeb4c0; font-size: 0.9rem; }
+.monthly-balance__summary--surplus span { color: #83bd78; }
+.monthly-balance__summary--expenses { justify-self: end; grid-column: 3; grid-row: 1; }
+.monthly-balance__summary--expenses span { color: #6caab0; }
+.monthly-balance__chart { position: relative; grid-column: 2; grid-row: 1; width: 100%; aspect-ratio: 1; }
+.monthly-balance__commitment { position: absolute; top: 34%; left: 67%; display: flex; flex-direction: column; align-items: center; transform: translate(-50%, -50%); text-align: center; pointer-events: none; }
+.monthly-balance__commitment strong { font-size: 1.15rem; font-weight: 400; white-space: nowrap; }
+.monthly-balance__commitment span { font-size: 0.9rem; white-space: nowrap; }
+.monthly-balance__previous { display: flex; align-items: center; justify-content: center; gap: 6px; margin: -2px 0 18px; font-size: 0.9rem; }
+.monthly-balance__previous > span:first-child { display: inline-grid; width: 18px; height: 18px; place-items: center; border: 2px solid #56b68b; border-radius: 50%; color: #56b68b; font-size: 0.7rem; font-weight: 700; }
+.monthly-balance__previous strong { font-size: 1.4rem; }
+.monthly-balance__footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; color: #aeb4c0; font-size: 0.9rem; }
+.monthly-balance__footer strong:first-of-type { color: #83bd78; font-weight: 400; }
+
+/* Fluxo de caixa */
+.cash-flow { display: flex; flex-direction: column; overflow: hidden; }
+.cash-flow__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.cash-flow__legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; color: #c0c4ce; font-size: 0.78rem; }
+.cash-flow__legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.cash-flow__marker { display: inline-block; width: 9px; height: 9px; border-radius: 2px; }
+.cash-flow__marker--income { background: #56b68b; }
+.cash-flow__marker--expense { background: #f06a5b; }
+.cash-flow__marker--progress { width: 16px; height: 2px; border-radius: 0; background: #9fd2ff; }
+.cash-flow__chart { position: relative; width: 100%; flex: 1; min-height: 280px; }
+
+/* Despesas e obrigações */
+.expenses-card { margin-top: 0.5rem; padding: 20px 24px; }
+.expenses-card__header { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.expenses-card__header h2 { margin: 0; font-size: 1.15rem; font-weight: 650; }
+.expenses-card__header p { margin: 2px 0 0; color: #9aa3b2; font-size: 0.85rem; }
+.expenses-card__icon { width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; background: rgba(203, 90, 78, 0.18); color: #f06a5b; display: flex; align-items: center; justify-content: center; }
+.expenses-card__empty { display: flex; align-items: center; justify-content: center; padding: 36px 16px; color: #8c95a5; font-size: 0.9rem; }
+.expenses-card__table-wrap { margin-top: 12px; overflow-x: auto; }
+.expenses-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.expenses-table thead tr { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.expenses-table th { padding: 10px 14px; color: #8c95a5; font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; text-align: left; }
+.expenses-table tbody tr { border-bottom: 1px solid rgba(255, 255, 255, 0.04); transition: background-color 0.15s; }
+.expenses-table tbody tr:hover { background-color: rgba(255, 255, 255, 0.02); }
+.expenses-table tbody tr:last-child { border-bottom: none; }
+.expenses-table td { padding: 12px 14px; vertical-align: middle; }
+.expenses-table .right { text-align: right; }
+.date-cell { color: #9aa3b2; font-size: 0.85rem; white-space: nowrap; }
+.desc-cell strong { color: #f5f6f8; font-weight: 500; }
+.installment-pill { margin-left: 8px; padding: 2px 8px; border-radius: 10px; font-size: 0.72rem; font-weight: 600; color: #a6b0c2; background: rgba(255, 255, 255, 0.06); }
+.origin-badge { display: inline-flex; padding: 3px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.3px; white-space: nowrap; }
+.origin-badge--account { background: rgba(80, 100, 119, 0.22); color: #9aa3b2; border: 1px solid rgba(80, 100, 119, 0.35); }
+.origin-badge--card { background: rgba(255, 179, 0, 0.16); color: #ffb74d; border: 1px solid rgba(255, 179, 0, 0.35); }
+.category-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.06); color: #cfd6e4; font-size: 0.78rem; font-weight: 500; }
+.status-badge { display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; }
+.status-badge--paid { background: rgba(86, 182, 139, 0.16); color: #56b68b; border: 1px solid rgba(86, 182, 139, 0.3); }
+.status-badge--pending { background: rgba(203, 90, 78, 0.16); color: #f06a5b; border: 1px solid rgba(203, 90, 78, 0.3); }
+.amount-cell { color: #f06a5b; font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
+
+@media (min-width: 992px) {
+  .metric-row { grid-template-columns: repeat(4, 1fr); }
+  .chart-row { grid-template-columns: 1fr 1fr; gap: 0 10px; }
+}
+
+@media (max-width: 640px) {
+  .metric-card { margin: 4px; padding: 4px 6px; height: calc(100% - 8px); }
+  .metric-card__header { align-items: flex-start; gap: 6px; padding: 12px 10px 8px; }
+  .metric-card__title { font-size: 0.7rem; line-height: 1.25; letter-spacing: 0.02em; }
+  .metric-card__content { gap: 10px; padding: 0 10px 12px; }
+  .metric-card__values { gap: 12px; }
+  .metric-card__amount { font-size: clamp(1.2rem, 5vw, 1.55rem); overflow-wrap: anywhere; }
+  .metric-card__target { font-size: 0.72rem; line-height: 1.35; overflow-wrap: anywhere; }
+  .metric-card__progress { height: 8px; }
+}
+
+@media (max-width: 600px) {
+  .monthly-balance, .cash-flow { padding: 14px 12px; }
+  .monthly-balance__overview { grid-template-columns: 1fr 1fr; gap: 4px 12px; min-height: 0; padding: 12px 0 4px; }
+  .monthly-balance__summary { grid-row: 1; }
+  .monthly-balance__summary strong { font-size: 1rem; }
+  .monthly-balance__summary--expenses { grid-column: 2; }
+  .monthly-balance__chart { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: min(100%, 250px); }
+  .monthly-balance__previous { flex-wrap: wrap; margin: 0 0 14px; }
+  .cash-flow__header { flex-direction: column; gap: 8px; }
+  .cash-flow__legend { justify-content: flex-start; gap: 10px; }
+  .cash-flow__chart { height: 260px; flex: none; }
+  .expenses-card { padding: 16px 14px; }
+}

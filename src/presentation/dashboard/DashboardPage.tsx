@@ -1,0 +1,113 @@
+import { useCallback, useEffect, useState } from 'react'
+import type { DashboardGateway } from '../../application/dashboardGateway'
+import { MONTH_NAMES, type MonthProjection, type MonthSummary } from '../../domain/dashboard'
+import { ExpensesCard } from './ExpensesCard'
+import { FluxoCaixaChart } from './FluxoCaixaChart'
+import { MetricCard } from './MetricCard'
+import { MonthSelector } from './MonthSelector'
+import { ReceitasDespesasChart } from './ReceitasDespesasChart'
+import './dashboard.css'
+
+const ArrowUp = (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 19V5M5 12l7-7 7 7" />
+  </svg>
+)
+const Wallet = (
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zm0 0V6a2 2 0 0 1 2-2h12M16 13.5h2" />
+  </svg>
+)
+
+export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
+  const [period, setPeriod] = useState(() => {
+    const now = new Date()
+    return { month: now.getMonth() + 1, year: now.getFullYear() }
+  })
+  const [reload, setReload] = useState(0)
+  const key = `${period.year}-${period.month}-${reload}`
+  // O resultado guarda a chave que o originou: "carregando" é derivado (chave pedida ≠ chave carregada).
+  const [result, setResult] = useState<{
+    key: string
+    summary: MonthSummary | null
+    projection: MonthProjection[]
+    error: string | null
+  } | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    Promise.all([gateway.summary(period.year, period.month), gateway.projection(period.year)])
+      .then(([summary, projection]) => !cancelled && setResult({ key, summary, projection, error: null }))
+      .catch((e) => !cancelled && setResult((r) => ({
+        key, summary: r?.summary ?? null, projection: r?.projection ?? [],
+        error: e instanceof Error ? e.message : 'Erro ao carregar dados do dashboard.',
+      })))
+    return () => { cancelled = true }
+  }, [gateway, period, key])
+
+  const loading = result?.key !== key
+  const summary = result?.summary ?? null
+  const projection = result?.projection ?? []
+  const error = loading ? null : result?.error ?? null
+
+  const step = useCallback((delta: number) => {
+    setPeriod(({ month, year }) => {
+      const index = year * 12 + (month - 1) + delta
+      return { year: Math.floor(index / 12), month: (index % 12) + 1 }
+    })
+  }, [])
+
+  const revenueTotal = summary?.monthIncome ?? 0
+  const revenueReceived = (() => {
+    const received = Math.max(0, revenueTotal - (summary?.pendingIncome ?? 0))
+    return received > 0 ? received : revenueTotal
+  })()
+  const expenseTotal = summary?.monthExpenses ?? 0
+  const projected = summary?.projectedBalance ?? 0
+
+  return (
+    <main className="dashboard-grid">
+      <h1 className="sr-only">Dashboard</h1>
+
+      <div className="dashboard-toolbar">
+        <MonthSelector
+          month={period.month}
+          year={period.year}
+          onMonth={(month) => setPeriod((p) => ({ ...p, month }))}
+          onPrev={() => step(-1)}
+          onNext={() => step(1)}
+        />
+        {loading ? (
+          <div className="dashboard-status" role="status"><span className="spinner" />Sincronizando dados...</div>
+        ) : (
+          <button type="button" className="dashboard-refresh" onClick={() => setReload((n) => n + 1)}
+            aria-label="Atualizar dados do dashboard">↻ Atualizar</button>
+        )}
+      </div>
+
+      {error && (
+        <div className="dashboard-error" role="alert">
+          <span>{error}</span>
+          <button type="button" onClick={() => setReload((n) => n + 1)}>Tentar novamente</button>
+        </div>
+      )}
+
+      <div className="metric-row">
+        <MetricCard title="RECEBIMENTOS" icon={ArrowUp} currentAmount={revenueReceived} targetAmount={revenueTotal}
+          descriptionLabel="recebidos de" backgroundColor="#709366" progressFillColor="#d1e2cb" />
+        <MetricCard title="PROGRESSO DE DESPESAS" icon={Wallet} currentAmount={summary?.pendingExpenses ?? 0}
+          targetAmount={expenseTotal} descriptionLabel="pendente de (inclui cartão)"
+          backgroundColor="#506477" progressFillColor="#f5b5ab" />
+        <MetricCard title="SALDO PROJETADO" icon={Wallet} currentAmount={projected} targetAmount={revenueTotal}
+          descriptionLabel="projetado de" backgroundColor="#C69B5C" progressFillColor="#1A1A1A" />
+      </div>
+
+      <div className="chart-row">
+        <ReceitasDespesasChart revenues={revenueTotal} expenses={expenseTotal} accumulatedBalance={projected} />
+        <FluxoCaixaChart projection={projection} />
+      </div>
+
+      <ExpensesCard items={summary?.expenses ?? []} period={`${MONTH_NAMES[period.month - 1]} ${period.year}`} loading={loading} />
+    </main>
+  )
+}

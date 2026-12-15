@@ -1,6 +1,6 @@
-import type { InstallmentPlan, MonthProjection } from '../domain/dashboard'
+import type { MonthProjection, MonthSummary } from '../domain/dashboard'
 
 export interface DashboardGateway {
   projection(year: number): Promise<MonthProjection[]>
-  installments(year: number): Promise<InstallmentPlan[]>
+  summary(year: number, month: number): Promise<MonthSummary>
 }

@@ -6,18 +6,30 @@ export interface MonthProjection {
   accumulated: number
 }
 
-export interface InstallmentPayment {
-  number: number
-  month: number // 1..12
-  amount: number
-  paid: boolean
-}
-
-export interface InstallmentPlan {
-  groupId: string
+export interface ExpenseItem {
+  id: string
   description: string
-  totalInstallments: number
-  payments: InstallmentPayment[]
+  amount: number
+  date: string // YYYY-MM-DD
+  status: 'Paid' | 'Pending'
+  origin: 'Account' | 'Card'
+  originLabel: string
+  installmentNumber: number | null
+  installmentTotal: number | null
 }
 
+export interface MonthSummary {
+  currentBalance: number
+  monthIncome: number
+  pendingIncome: number
+  monthExpenses: number
+  pendingExpenses: number
+  projectedBalance: number
+  expenses: ExpenseItem[]
+}
+
+export const MONTH_NAMES = [
+  'Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho',
+  'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro',
+]
 export const MONTH_LABELS = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez']
