@@ -3,6 +3,8 @@ import { AuthProvider } from './application/AuthContext'
 import { httpAuthGateway } from './infrastructure/httpAuthGateway'
 import { RequireAuth } from './presentation/components/RequireAuth'
 import { HomePage } from './presentation/pages/HomePage'
+import { httpCardGateway } from './infrastructure/httpCardGateway'
+import { CardsPage } from './presentation/pages/CardsPage'
 import { RegisterPage } from './presentation/pages/RegisterPage'
 import { LoginPage } from './presentation/pages/LoginPage'
 
@@ -15,6 +17,7 @@ export default function App() {
           <Route path="/cadastro" element={<RegisterPage />} />
           <Route element={<RequireAuth />}>
             <Route path="/" element={<HomePage />} />
+            <Route path="/cartoes" element={<CardsPage gateway={httpCardGateway} />} />
           </Route>
         </Routes>
       </BrowserRouter>
