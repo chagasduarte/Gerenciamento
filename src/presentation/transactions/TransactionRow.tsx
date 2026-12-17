@@ -8,12 +8,13 @@ interface Props {
   onSettle(): void
   onEdit(): void
   onDelete(): void
+  onSkip(): void
   onMore(): void
 }
 
 const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
 
-export function TransactionRow({ tx, onOpen, onSettle, onEdit, onDelete, onMore }: Props) {
+export function TransactionRow({ tx, onOpen, onSettle, onEdit, onDelete, onSkip, onMore }: Props) {
   const income = tx.type === 'Income'
   const pending = tx.status === 'Pending'
   const [, m, d] = tx.date.split('-')
@@ -43,6 +44,9 @@ export function TransactionRow({ tx, onOpen, onSettle, onEdit, onDelete, onMore 
         <strong>{tx.description}{installment}</strong>
         <div className="transaction__meta">
           <span>{tx.category ?? 'Geral'}</span>
+          {!tx.cardId && tx.isRecurring && (
+            <span className="transaction__origin-badge"><IonIcon name="repeat-outline" /> Recorrente</span>
+          )}
           {tx.cardId && (
             <span className="transaction__card-badge">
               <IonIcon name="card-outline" /> {tx.cardName ?? 'Cartão'}
@@ -65,11 +69,16 @@ export function TransactionRow({ tx, onOpen, onSettle, onEdit, onDelete, onMore 
                 <IonIcon name="checkmark-circle-outline" /><span>{income ? 'Receber' : 'Pagar'}</span>
               </button>
             )}
+            {pending && tx.isRecurring && (
+              <button type="button" className="transaction__icon-btn" onClick={stop(onSkip)} aria-label={`Pular ${tx.description} neste mês`} title="Pular este mês">
+                <IonIcon name="play-skip-forward-outline" />
+              </button>
+            )}
             <button type="button" className="transaction__icon-btn" onClick={stop(onEdit)} aria-label={`Editar ${tx.description}`}>
               <IonIcon name="create-outline" />
             </button>
             <button type="button" className="transaction__icon-btn transaction__icon-btn--danger" onClick={stop(onDelete)}
-              aria-label={`Excluir ${tx.description}`}>
+              aria-label={`${tx.isRecurring ? 'Cancelar' : 'Excluir'} ${tx.description}`}>
               <IonIcon name="trash-outline" />
             </button>
             <button type="button" className="transaction__more-btn" onClick={stop(onMore)} aria-label={`Mais ações para ${tx.description}`}>

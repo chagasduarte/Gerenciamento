@@ -57,6 +57,7 @@
 .transaction__details strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .transaction__details span { color: #8fa0b1; font-size: 0.8rem; }
 .transaction__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.transaction__origin-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: rgba(56, 189, 248, 0.15); font-size: 0.72rem !important; font-weight: 600; color: #7dd3fc !important; }
 .transaction__card-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: rgba(168, 85, 247, 0.18); font-size: 0.72rem !important; font-weight: 600; color: #d8b4fe !important; }
 .transaction__type, .transaction__status { width: fit-content; padding: 5px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.07); color: #bdc7d1; font-size: 0.75rem; }
 .transaction__type--income, .transaction__amount--income { color: #73c99f; }

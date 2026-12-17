@@ -21,5 +21,6 @@ export const httpTransactionGateway: TransactionGateway = {
   create: (input) => send<Transaction[]>('/api/transactions', json('POST', input)),
   update: (id, input) => send<void>(`/api/transactions/${id}`, json('PUT', input)),
   settle: (id) => send<void>(`/api/transactions/${id}/settle`, { method: 'POST' }),
+  skip: (id) => send<void>(`/api/transactions/${id}/skip`, { method: 'POST' }),
   remove: (id) => send<void>(`/api/transactions/${id}`, { method: 'DELETE' }),
 }

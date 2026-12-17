@@ -5,5 +5,7 @@ export interface TransactionGateway {
   create(input: CreateTransactionInput): Promise<Transaction[]>
   update(id: string, input: UpdateTransactionInput): Promise<void>
   settle(id: string): Promise<void>
+  /** Pula esta ocorrência de uma série mensal; as próximas continuam. */
+  skip(id: string): Promise<void>
   remove(id: string): Promise<void>
 }

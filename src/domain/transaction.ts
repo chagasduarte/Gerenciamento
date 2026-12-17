@@ -19,6 +19,10 @@ export interface Transaction {
   category: string | null
   /** Compras no cartão são alteradas pela fatura. */
   isReadOnly: boolean
+  /** Ocorrência de um lançamento mensal recorrente. */
+  isRecurring: boolean
+  recurrenceId: string | null
+  recurrenceEnd: string | null
 }
 
 export interface TransactionTotals {
@@ -50,11 +54,16 @@ export interface CreateTransactionInput {
   cardId: string | null
   installments: number | null
   installmentAmount: number | null
+  /** Só na criação: repete todo mês, até a data limite (opcional). */
+  recurrence?: 'monthly' | null
+  recurrenceEnd?: string | null
+  /** Só na edição de recorrente: 'allfuture' vale também para as próximas ocorrências pendentes. */
+  updateMode?: 'single' | 'allfuture'
 }
 
 export type UpdateTransactionInput = Pick<
   CreateTransactionInput,
-  'type' | 'description' | 'amount' | 'date' | 'status' | 'categoryId' | 'subcategoryId'
+  'type' | 'description' | 'amount' | 'date' | 'status' | 'categoryId' | 'subcategoryId' | 'updateMode'
 >
 
 /** Valor de cada parcela: o total dividido, com 2 casas (a API confere com tolerância de R$ 0,05). */

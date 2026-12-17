@@ -1,4 +1,6 @@
 import {
+  repeatOutline,
+  playSkipForwardOutline,
   pricetagOutline,
   cartOutline,
   bagHandleOutline,
@@ -163,6 +165,8 @@ const ICONS: Record<string, string> = {
   'arrow-back-outline': arrowBackOutline,
   'create-outline': createOutline,
   'ellipsis-vertical': ellipsisVertical,
+  'repeat-outline': repeatOutline,
+  'play-skip-forward-outline': playSkipForwardOutline,
 }
 
 /** Ícones que o usuário pode escolher para categorias e subcategorias (mesma grade do app Ionic). */

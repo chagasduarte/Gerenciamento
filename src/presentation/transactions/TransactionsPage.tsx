@@ -128,13 +128,28 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
     }
   }
 
+  const [pendingSkip, setPendingSkip] = useState<Transaction | null>(null)
+
+  async function confirmSkip() {
+    const tx = pendingSkip
+    setPendingSkip(null)
+    if (!tx) return
+    try {
+      await gateway.skip(tx.id)
+      setToast({ text: 'Ocorrência pulada neste mês.', tone: 'success' })
+      refresh()
+    } catch (e) {
+      setToast({ text: message(e, 'Erro ao pular ocorrência.'), tone: 'danger' })
+    }
+  }
+
   async function confirmDelete() {
     const tx = pendingDelete
     setPendingDelete(null)
     if (!tx) return
     try {
       await gateway.remove(tx.id)
-      setToast({ text: 'Lançamento excluído.', tone: 'success' })
+      setToast({ text: tx.isRecurring ? 'Conta recorrente cancelada.' : 'Lançamento excluído.', tone: 'success' })
       refresh()
     } catch (e) {
       setToast({ text: message(e, 'Erro ao excluir lançamento.'), tone: 'danger' })
@@ -252,7 +267,7 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
             {items.map((tx) => (
               <TransactionRow key={tx.id} tx={tx}
                 onOpen={() => openForm(tx)} onEdit={() => openForm(tx)} onSettle={() => void settle(tx)}
-                onDelete={() => setPendingDelete(tx)} onMore={() => setSheetFor(tx)} />
+                onDelete={() => setPendingDelete(tx)} onSkip={() => setPendingSkip(tx)} onMore={() => setSheetFor(tx)} />
             ))}
           </div>
         )}
@@ -264,14 +279,22 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
 
       <TransactionFormModal open={form !== null} editing={form?.editing ?? null} categories={categories} cards={cards}
         saving={saving} error={formError} onSave={(input) => void save(input)} onClose={() => setForm(null)} />
-      <ConfirmDialog open={pendingDelete !== null} title="Excluir lançamento?"
-        message={pendingDelete ? `Deseja realmente excluir "${pendingDelete.description}"?` : ''}
+      <ConfirmDialog open={pendingDelete !== null} title={pendingDelete?.isRecurring ? 'Cancelar conta?' : 'Excluir lançamento?'}
+        message={pendingDelete ? (pendingDelete.isRecurring
+          ? `"${pendingDelete.description}" deixará de aparecer neste mês. As próximas ocorrências continuam.`
+          : `Deseja realmente excluir "${pendingDelete.description}"?`) : ''}
+        confirmLabel={pendingDelete?.isRecurring ? 'Cancelar conta' : 'Excluir'} cancelLabel={pendingDelete?.isRecurring ? 'Voltar' : 'Cancelar'}
         onConfirm={() => void confirmDelete()} onCancel={() => setPendingDelete(null)} />
+      <ConfirmDialog open={pendingSkip !== null} title="Pular este mês?"
+        message={pendingSkip ? `"${pendingSkip.description}" não será considerada neste mês. As próximas ocorrências continuam.` : ''}
+        confirmLabel="Pular" cancelLabel="Voltar"
+        onConfirm={() => void confirmSkip()} onCancel={() => setPendingSkip(null)} />
       <ActionSheet open={sheetFor !== null} title={sheetFor?.description ?? ''} onClose={() => setSheetFor(null)}
         actions={sheetFor ? [
           ...(sheetFor.status === 'Pending' ? [{ label: sheetFor.type === 'Income' ? 'Receber' : 'Pagar', onSelect: () => void settle(sheetFor) }] : []),
+          ...(sheetFor.status === 'Pending' && sheetFor.isRecurring ? [{ label: 'Pular este mês', onSelect: () => setPendingSkip(sheetFor) }] : []),
           { label: 'Editar', onSelect: () => openForm(sheetFor) },
-          { label: 'Excluir', destructive: true, onSelect: () => setPendingDelete(sheetFor) },
+          { label: sheetFor.isRecurring ? 'Cancelar conta' : 'Excluir', destructive: true, onSelect: () => setPendingDelete(sheetFor) },
         ] : []} />
       <Toast toast={toast} onDone={() => setToast(null)} />
     </section>

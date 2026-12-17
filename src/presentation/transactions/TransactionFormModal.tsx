@@ -52,6 +52,9 @@ function Form({ editing, categories, cards, saving, error, onSave, onClose }: Pr
   const [isInstallment, setIsInstallment] = useState(false)
   const [count, setCount] = useState('2')
   const [eachOverride, setEachOverride] = useState<string | null>(null)
+  const [repeat, setRepeat] = useState<'NONE' | 'MENSAL'>('NONE')
+  const [repeatEnd, setRepeatEnd] = useState('')
+  const [updateMode, setUpdateMode] = useState<'single' | 'allfuture'>('single')
 
   const isIncome = type === 'Income'
   const available = useMemo(() => {
@@ -69,7 +72,8 @@ function Form({ editing, categories, cards, saving, error, onSave, onClose }: Pr
   const parts = Number(count)
   const calculated = installmentValue(total, parts)
   const each = eachOverride ?? (calculated > 0 ? String(calculated) : '')
-  const effectiveCardId = isCard ? (cardId ?? cards[0]?.id ?? null) : null
+  const monthly = !editing && repeat === 'MENSAL'
+  const effectiveCardId = isCard && !monthly ? (cardId ?? cards[0]?.id ?? null) : null
   const canSubmit = description.trim().length >= 2 && total > 0 && !!date && !saving
 
   function changeType(next: TransactionType) {
@@ -80,17 +84,20 @@ function Form({ editing, categories, cards, saving, error, onSave, onClose }: Pr
 
   function submit(e: React.FormEvent) {
     e.preventDefault()
-    const installments = !editing && !isIncome && isInstallment ? parts : null
+    const installments = !editing && !isIncome && isInstallment && !monthly ? parts : null
     onSave({
-      type, description: description.trim(), amount: total, date, status,
+      type, description: description.trim(), amount: total, date, status: monthly ? 'Pending' : status,
       categoryId: effectiveCategoryId, subcategoryId: effectiveSubId,
       cardId: !editing && !isIncome ? effectiveCardId : null,
       installments,
       installmentAmount: installments ? Number(each) || calculated : null,
+      recurrence: monthly ? 'monthly' : null,
+      recurrenceEnd: monthly && repeatEnd ? repeatEnd : null,
+      updateMode: editing?.isRecurring ? updateMode : undefined,
     })
   }
 
-  const showAdvanced = isIncome === false && !editing
+  const showAdvanced = isIncome === false && !editing && !monthly
 
   return (
     <>
@@ -100,7 +107,7 @@ function Form({ editing, categories, cards, saving, error, onSave, onClose }: Pr
             className={isIncome ? 'tx-modal__icon--income' : 'tx-modal__icon--expense'} />
           <div>
             <h2 id="modal-title">{editing ? 'Editar Lançamento' : 'Nova Transação'}</h2>
-            <p>{editing ? 'Atualize os dados do lançamento selecionado' : 'Adicione receita, despesa à vista ou parcelada'}</p>
+            <p>{editing ? 'Atualize os dados do lançamento selecionado' : 'Adicione receita, despesa à vista, parcelada ou recorrente'}</p>
           </div>
         </div>
         <button type="button" className="tx-modal__close" onClick={onClose} aria-label="Fechar modal">
@@ -174,7 +181,7 @@ function Form({ editing, categories, cards, saving, error, onSave, onClose }: Pr
           </div>
 
           <div className="tx-row">
-            {!(isCard || isInstallment) && (
+            {!(isCard || isInstallment || monthly) && (
               <div className="tx-field">
                 <label htmlFor="modal-tx-status">Situação</label>
                 <div className="tx-input">
@@ -186,7 +193,42 @@ function Form({ editing, categories, cards, saving, error, onSave, onClose }: Pr
                 </div>
               </div>
             )}
+            {!editing && (
+              <div className="tx-field">
+                <label htmlFor="modal-tx-recorrencia">Repetição</label>
+                <div className="tx-input">
+                  <IonIcon name="repeat-outline" />
+                  <select id="modal-tx-recorrencia" value={repeat} onChange={(e) => setRepeat(e.target.value as 'NONE' | 'MENSAL')}>
+                    <option value="NONE">Não repete</option>
+                    <option value="MENSAL">Mensal (fixo)</option>
+                  </select>
+                </div>
+              </div>
+            )}
           </div>
+
+          {monthly && (
+            <div className="tx-field">
+              <label htmlFor="modal-tx-limite-recorrencia">Repetir até (opcional)</label>
+              <div className="tx-input">
+                <IonIcon name="calendar-outline" />
+                <input id="modal-tx-limite-recorrencia" type="date" min={date} value={repeatEnd} onChange={(e) => setRepeatEnd(e.target.value)} />
+              </div>
+            </div>
+          )}
+
+          {editing?.isRecurring && (
+            <div className="tx-field">
+              <label htmlFor="modal-tx-update-mode">Aplicar alteração em</label>
+              <div className="tx-input">
+                <IonIcon name="repeat-outline" />
+                <select id="modal-tx-update-mode" value={updateMode} onChange={(e) => setUpdateMode(e.target.value as 'single' | 'allfuture')}>
+                  <option value="single">Somente esta ocorrência</option>
+                  <option value="allfuture">Esta e todas as próximas</option>
+                </select>
+              </div>
+            </div>
+          )}
 
           {showAdvanced && (
             <div className="tx-advanced">
