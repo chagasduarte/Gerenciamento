@@ -66,5 +66,6 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/emprestimos', label: 'Empréstimos', icon: <IonIcon name="business-outline" className="nav-ion" /> },
   { to: '/categorias', label: 'Categorias', icon: TAG_ICON },
   { to: '/objetivos', label: 'Objetivos', icon: <IonIcon name="flag-outline" className="nav-ion" /> },
+  { to: '/assistente', label: 'Assistente', icon: <IonIcon name="sparkles-outline" className="nav-ion" /> },
   { to: '/relatorios', label: 'Relatórios', icon: <IonIcon name="bar-chart-outline" className="nav-ion" /> },
 ]

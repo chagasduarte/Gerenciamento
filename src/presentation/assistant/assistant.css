@@ -1,0 +1,62 @@
+/* Porte do assistente do app Ionic: chat com sugestão editável e composer fixo. */
+.assistant { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; color: #f5f6f8; }
+.assistant__chat { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 16px 14px 24px; box-sizing: border-box; }
+.assistant__header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.assistant__badge { display: flex; flex-shrink: 0; padding: 10px; border-radius: 14px; background: rgba(74, 222, 128, 0.12); color: #4ade80; font-size: 1.4rem; }
+.assistant__header h1 { margin: 0; font-size: 1.4rem; }
+.assistant__header p { margin: 2px 0 0; color: #8fa0b1; font-size: 0.85rem; }
+.assistant__list { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.msg { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; max-width: 92%; }
+.msg--user { align-self: flex-end; align-items: flex-end; }
+.msg__bubble { padding: 10px 14px; border-radius: 16px 16px 16px 4px; background: #222933; color: #e2e8f0; font-size: 0.95rem; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg--user .msg__bubble { border-radius: 16px 16px 4px 16px; background: #2f6fed; color: #fff; }
+.msg__bubble--loading { display: flex; align-items: center; gap: 8px; color: #8fa0b1; }
+.msg__bubble--error { background: rgba(240, 128, 114, 0.14); color: #fca5a5; }
+.msg__photo { max-width: 200px; max-height: 260px; border-radius: 12px; object-fit: cover; }
+.dots { width: 18px; height: 18px; border: 2px solid rgba(143, 160, 177, 0.35); border-top-color: #8fa0b1; border-radius: 50%; animation: assistant-spin 0.8s linear infinite; }
+@keyframes assistant-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .dots { animation-duration: 2.4s; } }
+
+.suggestion { width: min(100%, 460px); padding: 14px; border: 1px solid rgba(74, 222, 128, 0.25); border-radius: 16px; background: #1b2028; box-sizing: border-box; }
+.suggestion fieldset { min-width: 0; margin: 0; padding: 0; border: none; }
+.suggestion__type { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px !important; }
+.suggestion__type label { display: flex; align-items: center; justify-content: center; min-height: 40px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; color: #b6c0cb; cursor: pointer; position: relative; }
+.suggestion__type label.active { border-color: #3880ff; background: rgba(56, 128, 255, 0.12); color: #fff; }
+.suggestion__type label:focus-within { outline: 2px solid #3880ff; }
+.suggestion__type input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.sg-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+.sg-group { margin: 0 0 12px; min-width: 0; }
+.sg-group label { display: block; margin-bottom: 4px; color: #8fa0b1; font-size: 0.8rem; }
+.sg-group input:not([type='checkbox']), .sg-group select { width: 100%; box-sizing: border-box; min-height: 44px; padding: 0 10px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; background: #12161c; color: #fff; font: inherit; font-size: 1rem; color-scheme: dark; }
+.sg-group input:focus-visible, .sg-group select:focus-visible, .composer textarea:focus-visible { outline: 2px solid #3880ff; outline-offset: 1px; }
+.sg-group input[aria-invalid='true'] { border-color: #f08072; }
+.sg-group :disabled { opacity: 0.7; }
+.sg-group--check label { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 18px 0 0; color: #e2e8f0; font-size: 0.9rem; }
+.sg-group--check input { width: 20px; height: 20px; }
+.sg-hint { display: block; margin-top: 4px; color: #f0c477; font-size: 0.75rem; }
+.sg-error { margin: 0 0 10px; padding: 8px 10px; border-radius: 8px; background: rgba(235, 68, 90, 0.12); color: #f08072; font-size: 0.85rem; }
+.suggestion__actions { display: flex; gap: 8px; }
+.sg-btn { flex: 1; height: 44px; border: 0; border-radius: 10px; background: #3880ff; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.sg-btn--outline { background: transparent; border: 1px solid #92949c; color: #b6c0cb; }
+.sg-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.sg-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.suggestion__ok { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 0; color: #73c99f; font-size: 0.9rem; }
+.suggestion__ok a { color: #8fb6ff; }
+.suggestion__discarded { margin: 0; color: #8fa0b1; font-size: 0.85rem; }
+
+/* Composer fixo no rodapé da área de conteúdo (acima da barra inferior no mobile). */
+.composer { position: sticky; bottom: 0; z-index: 5; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(255, 255, 255, 0.06); background: #171d23; }
+@media (max-width: 768px) { .composer { bottom: calc(65px + env(safe-area-inset-bottom)); padding-bottom: 8px; } }
+.composer__row { display: flex; align-items: flex-end; gap: 8px; max-width: 720px; margin: 0 auto; }
+.composer textarea { flex: 1; min-width: 0; min-height: 44px; max-height: 140px; padding: 11px 14px; box-sizing: border-box; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 22px; background: #1b2028; color: #fff; font: inherit; font-size: 1rem; resize: none; field-sizing: content; }
+.composer__btn { display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: none; border-radius: 50%; background: #222933; color: #e2e8f0; font-size: 1.3rem; cursor: pointer; }
+.composer__btn--send { background: #00ff88; color: #0c1218; }
+.composer__btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.composer__btn:focus-visible, .composer__remove:focus-visible { outline: 2px solid #3880ff; outline-offset: 2px; }
+.composer__attachment { position: relative; width: 72px; max-width: 720px; margin: 0 auto 8px 0; }
+.composer__attachment img { display: block; width: 72px; height: 72px; border-radius: 10px; object-fit: cover; }
+.composer__remove { position: absolute; top: -10px; right: -10px; display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; padding: 0; border: none; background: none; color: #f08072; font-size: 1.5rem; cursor: pointer; }
+.composer__error { max-width: 720px; margin: 0 auto 6px; color: #f08072; font-size: 0.85rem; }
+@media (max-width: 768px) { .composer textarea { font-size: 0.9rem; padding: 12px 14px; line-height: 1.2; } .composer textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }

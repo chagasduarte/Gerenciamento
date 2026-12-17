@@ -1,4 +1,7 @@
 import {
+  sendOutline,
+  cameraOutline,
+  closeCircle,
   repeatOutline,
   playSkipForwardOutline,
   pricetagOutline,
@@ -166,6 +169,9 @@ const ICONS: Record<string, string> = {
   'create-outline': createOutline,
   'ellipsis-vertical': ellipsisVertical,
   'repeat-outline': repeatOutline,
+  'send-outline': sendOutline,
+  'camera-outline': cameraOutline,
+  'close-circle': closeCircle,
   'play-skip-forward-outline': playSkipForwardOutline,
 }
 
