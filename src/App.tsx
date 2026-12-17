@@ -21,6 +21,7 @@ import { httpGoalGateway } from './infrastructure/httpGoalGateway'
 import { GoalsPage } from './presentation/goals/GoalsPage'
 import { httpReportGateway } from './infrastructure/httpReportGateway'
 import { ReportsPage } from './presentation/reports/ReportsPage'
+import { ProfilePage } from './presentation/profile/ProfilePage'
 import { RegisterPage } from './presentation/pages/RegisterPage'
 import { LoginPage } from './presentation/pages/LoginPage'
 
@@ -42,6 +43,7 @@ export default function App() {
               <Route path="/emprestimos/:id" element={<LoanDetailPage gateway={httpLoanGateway} />} />
               <Route path="/objetivos" element={<GoalsPage gateway={httpGoalGateway} />} />
               <Route path="/relatorios" element={<ReportsPage gateway={httpReportGateway} categoryGateway={httpCategoryGateway} />} />
+              <Route path="/perfil" element={<ProfilePage />} />
               <Route path="/categorias" element={<CategoriesPage gateway={httpCategoryGateway} />} />
             </Route>
           </Route>

@@ -65,10 +65,10 @@ export function Sidebar() {
 
       <div className="sidebar__footer">
         {user && !collapsed && (
-          <div className="sidebar__user" title={user.email}>
+          <NavLink to="/perfil" className="sidebar__user" title={`Meu perfil · ${user.email}`}>
             {user.pictureUrl && <img src={user.pictureUrl} alt="" width="32" height="32" referrerPolicy="no-referrer" />}
             <span>{user.name}</span>
-          </div>
+          </NavLink>
         )}
         <button type="button" className="sidebar__link" onClick={logout} title="Sair">
           {LOGOUT_ICON}
