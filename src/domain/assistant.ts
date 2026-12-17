@@ -18,6 +18,18 @@ export interface AiRequest {
   base64Image?: string
 }
 
+/** Turno anterior da conversa, enviado ao agente para ele manter o contexto. */
+export interface AgentTurn {
+  role: 'user' | 'assistant'
+  text: string
+}
+
+/** Resposta do agente: texto e, quando o usuário quis registrar algo, uma proposta (nunca gravada sozinha). */
+export interface AgentReply {
+  answer: string
+  suggestion: SuggestedTransaction | null
+}
+
 export const MAX_MESSAGE = 2000
 
 /** Normaliza para comparar nomes sem acento/caixa. */

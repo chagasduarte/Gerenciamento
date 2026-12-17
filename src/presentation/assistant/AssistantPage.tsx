@@ -30,7 +30,7 @@ interface Props {
 
 const WELCOME: Message = {
   id: 0, author: 'assistant',
-  text: 'Olá! Descreva um gasto ou uma receita (ex.: "almoço 42,90 hoje no débito") ou envie a foto de um recibo. Eu preparo o lançamento e você confirma antes de salvar.',
+  text: 'Olá! Descreva um gasto ou uma receita (ex.: "almoço 42,90 hoje no débito"), pergunte sobre suas finanças (ex.: "quanto gastei este mês?") ou envie a foto de um recibo. Eu só consulto seus dados; qualquer lançamento fica para você confirmar antes de salvar.',
 }
 
 export function AssistantPage({ gateway, transactionGateway, categoryGateway, cardGateway }: Props) {
@@ -80,8 +80,17 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
       { id: replyId, author: 'assistant', loading: true }])
     setText(''); setPhoto(null); setComposerError(null); setSending(true)
     try {
-      const suggestion = await gateway.suggest({ message: message || undefined, base64Image: image ?? undefined })
-      patch(replyId, { loading: false, text: 'Encontrei este lançamento. Confira e ajuste antes de salvar:', suggestion })
+      if (image) {
+        // Foto de recibo: extração direta (o agente trabalha só com texto).
+        const suggestion = await gateway.suggest({ message: message || undefined, base64Image: image })
+        patch(replyId, { loading: false, text: 'Encontrei este lançamento. Confira e ajuste antes de salvar:', suggestion })
+      } else {
+        // Contexto: as últimas trocas da conversa (sem a boas-vindas, erros nem propostas).
+        const history = messages.filter((m) => m.id !== 0 && !m.loading && !m.error && m.text)
+          .map((m) => ({ role: m.author, text: m.text as string })).slice(-6)
+        const reply = await gateway.ask(message, history)
+        patch(replyId, { loading: false, text: reply.answer, suggestion: reply.suggestion ?? undefined })
+      }
     } catch (e) {
       patch(replyId, { loading: false, error: e instanceof Error ? e.message : 'O assistente não conseguiu responder agora.' })
     } finally {
