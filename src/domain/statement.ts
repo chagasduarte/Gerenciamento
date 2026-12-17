@@ -16,6 +16,8 @@ export interface StatementPreview {
   items: StatementItem[]
   skipped: number
   duplicates: number
+  /** Aviso do servidor (ex.: tipo entrada/saída deduzido pela descrição em PDF sem sinal). */
+  warning?: string | null
 }
 
 export interface StatementImportItem {
@@ -27,3 +29,7 @@ export interface StatementImportItem {
 }
 
 export const MAX_CSV_BYTES = 1_000_000
+export const MAX_PDF_BYTES = 10_000_000
+
+/** O arquivo enviado: CSV como texto ou PDF em base64. */
+export type StatementFile = { csv: string } | { pdfBase64: string }

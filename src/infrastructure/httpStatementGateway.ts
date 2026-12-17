@@ -13,6 +13,6 @@ async function post<T>(url: string, body: unknown): Promise<T> {
 }
 
 export const httpStatementGateway: StatementGateway = {
-  preview: (csv) => post<StatementPreview>('/api/imports/statement/preview', { csv }),
+  preview: (file) => post<StatementPreview>('/api/imports/statement/preview', file),
   import: async (items) => (await post<{ created: number }>('/api/imports/statement', { items })).created,
 }

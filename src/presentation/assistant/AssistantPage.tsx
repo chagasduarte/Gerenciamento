@@ -6,7 +6,7 @@ import type { StatementGateway } from '../../application/statementGateway'
 import type { TransactionGateway } from '../../application/transactionGateway'
 import { MAX_MESSAGE, type SuggestedTransaction } from '../../domain/assistant'
 import type { Card } from '../../domain/card'
-import { MAX_CSV_BYTES, type StatementPreview } from '../../domain/statement'
+import { MAX_CSV_BYTES, MAX_PDF_BYTES, type StatementPreview } from '../../domain/statement'
 import type { Category } from '../../domain/category'
 import type { ExpenseAdvice } from '../../domain/advice'
 import { AdviceCard } from '../components/AdviceCard'
@@ -38,7 +38,17 @@ interface Props {
 
 const WELCOME: Message = {
   id: 0, author: 'assistant',
-  text: 'Olá! Descreva um gasto ou uma receita (ex.: "almoço 42,90 hoje no débito"), pergunte sobre suas finanças (ex.: "quanto gastei este mês?") envie a foto de um recibo ou anexe o extrato do banco em CSV. Eu só consulto seus dados; qualquer lançamento fica para você confirmar antes de salvar.',
+  text: 'Olá! Descreva um gasto ou uma receita (ex.: "almoço 42,90 hoje no débito"), pergunte sobre suas finanças (ex.: "quanto gastei este mês?") envie a foto de um recibo ou anexe o extrato do banco em CSV ou PDF. Eu só consulto seus dados; qualquer lançamento fica para você confirmar antes de salvar.',
+}
+
+/** Lê o arquivo como base64 (sem o prefixo data:). */
+function toBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => resolve(String(reader.result).split(',')[1] ?? '')
+    reader.onerror = () => reject(new Error('Não foi possível ler o arquivo.'))
+    reader.readAsDataURL(file)
+  })
 }
 
 export function AssistantPage({ gateway, transactionGateway, categoryGateway, cardGateway, statementGateway }: Props) {
@@ -76,8 +86,8 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
     } catch { /* o parecer é um extra: se falhar, o lançamento já está salvo */ }
   }
 
-  /** Extrato em CSV: o servidor lê e sugere; o usuário confere e confirma antes de qualquer gravação. */
-  async function attachCsv(file: File) {
+  /** Extrato em CSV ou PDF: o servidor lê e sugere; o usuário confere e confirma antes de qualquer gravação. */
+  async function attachStatement(file: File, isPdf: boolean) {
     const userId = seq.current++
     const replyId = seq.current++
     setMessages((l) => [...l,
@@ -85,8 +95,9 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
       { id: replyId, author: 'assistant', loading: true }])
     setSending(true)
     try {
-      if (file.size > MAX_CSV_BYTES) throw new Error('O arquivo é grande demais (máximo 1 MB). Divida o extrato por período.')
-      const statement = await statementGateway.preview(await file.text())
+      if (isPdf ? file.size > MAX_PDF_BYTES : file.size > MAX_CSV_BYTES)
+        throw new Error(`O arquivo é grande demais (máximo ${isPdf ? '10' : '1'} MB). Divida o extrato por período.`)
+      const statement = await statementGateway.preview(isPdf ? { pdfBase64: await toBase64(file) } : { csv: await file.text() })
       patch(replyId, { loading: false, statement,
         text: 'Li o extrato. Confira as categorias e desmarque o que não quiser importar; nada é salvo até você confirmar:' })
     } catch (e) {
@@ -99,7 +110,9 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
 
   async function attach(file: File | undefined) {
     if (!file) return
-    if (file.name.toLowerCase().endsWith('.csv') || file.type === 'text/csv') { void attachCsv(file); return }
+    const name = file.name.toLowerCase()
+    if (name.endsWith('.pdf') || file.type === 'application/pdf') { void attachStatement(file, true); return }
+    if (name.endsWith('.csv') || file.type === 'text/csv') { void attachStatement(file, false); return }
     setComposerError(null)
     setPreparing(true)
     try { setPhoto(await shrinkImage(file)) }
@@ -143,7 +156,7 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
           <span className="assistant__badge"><IonIcon name="sparkles-outline" /></span>
           <div>
             <h1 id="assistant-title">Assistente</h1>
-            <p>Lançamentos por texto, foto de recibo ou extrato CSV</p>
+            <p>Lançamentos por texto, foto de recibo ou extrato (CSV/PDF)</p>
           </div>
         </header>
 
@@ -181,8 +194,8 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
         )}
         {composerError && <p className="composer__error" role="alert">{composerError}</p>}
         <div className="composer__row">
-          <input ref={fileInput} type="file" accept="image/*,.csv,text/csv" hidden onChange={(e) => void attach(e.target.files?.[0])} />
-          <button type="button" className="composer__btn" aria-label="Anexar foto do recibo ou extrato CSV" disabled={sending || preparing}
+          <input ref={fileInput} type="file" accept="image/*,.csv,text/csv,.pdf,application/pdf" hidden onChange={(e) => void attach(e.target.files?.[0])} />
+          <button type="button" className="composer__btn" aria-label="Anexar foto do recibo ou extrato (CSV ou PDF)" disabled={sending || preparing}
             onClick={() => fileInput.current?.click()}>
             <IonIcon name="document-text-outline" />
           </button>

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { StatementGateway } from '../../application/statementGateway'
 import type { Category } from '../../domain/category'
 import type { StatementPreview } from '../../domain/statement'
+import type { TransactionType } from '../../domain/transaction'
 import { IonIcon } from '../components/IonIcon'
 import { brl2 } from '../dashboard/format'
 
@@ -11,7 +12,7 @@ interface Props {
   gateway: StatementGateway
 }
 
-interface Row { include: boolean; categoryId: string }
+interface Row { include: boolean; categoryId: string; type: TransactionType }
 
 const dateBr = (iso: string) => iso.split('-').reverse().join('/')
 
@@ -19,12 +20,13 @@ const dateBr = (iso: string) => iso.split('-').reverse().join('/')
 export function StatementReview({ preview, categories, gateway }: Props) {
   // Duplicatas começam desmarcadas (provavelmente já foram lançadas à mão).
   const [rows, setRows] = useState<Row[]>(() =>
-    preview.items.map((i) => ({ include: !i.duplicate, categoryId: i.categoryId ?? '' })))
+    preview.items.map((i) => ({ include: !i.duplicate, categoryId: i.categoryId ?? '', type: i.type })))
   const [state, setState] = useState<{ kind: 'idle' | 'saving' | 'done' | 'error'; text?: string }>({ kind: 'idle' })
 
   const picked = preview.items.filter((_, i) => rows[i].include)
-  const income = picked.filter((i) => i.type === 'Income').reduce((s, i) => s + i.amount, 0)
-  const expense = picked.filter((i) => i.type === 'Expense').reduce((s, i) => s + i.amount, 0)
+  const typeOf = (item: StatementPreview['items'][number]) => rows[preview.items.indexOf(item)].type
+  const income = picked.filter((i) => typeOf(i) === 'Income').reduce((s, i) => s + i.amount, 0)
+  const expense = picked.filter((i) => typeOf(i) === 'Expense').reduce((s, i) => s + i.amount, 0)
   const locked = state.kind === 'saving' || state.kind === 'done'
 
   function update(index: number, partial: Partial<Row>) {
@@ -35,7 +37,7 @@ export function StatementReview({ preview, categories, gateway }: Props) {
     setState({ kind: 'saving' })
     try {
       const created = await gateway.import(picked.map((item) => ({
-        type: item.type, description: item.description, amount: item.amount, date: item.date,
+        type: typeOf(item), description: item.description, amount: item.amount, date: item.date,
         categoryId: rows[preview.items.indexOf(item)].categoryId || null,
       })))
       setState({ kind: 'done', text: `${created} ${created === 1 ? 'lançamento importado' : 'lançamentos importados'}.` })
@@ -52,9 +54,12 @@ export function StatementReview({ preview, categories, gateway }: Props) {
         {preview.skipped > 0 && <> · {preview.skipped} linha(s) ignorada(s)</>}
       </p>
 
+      {preview.warning && <p className="statement__warning" role="note"><IonIcon name="alert-circle-outline" /> {preview.warning}</p>}
+
       <ul className="statement__list">
         {preview.items.map((item, i) => {
-          const options = categories.filter((c) => c.type === item.type)
+          const row = rows[i]
+          const options = categories.filter((c) => c.type === row.type)
           return (
             <li key={`${item.date}-${i}`} className={`statement__item${rows[i].include ? '' : ' statement__item--off'}`}>
               <label className="statement__check">
@@ -66,14 +71,21 @@ export function StatementReview({ preview, categories, gateway }: Props) {
                 <span className="statement__meta">
                   {dateBr(item.date)}{item.duplicate && <em> · já lançado?</em>}
                 </span>
+                <div className="statement__controls">
+                <select aria-label={`Tipo de ${item.description}`} value={row.type} disabled={locked || !row.include}
+                  onChange={(e) => update(i, { type: e.target.value as TransactionType, categoryId: '' })}>
+                  <option value="Expense">Saída</option>
+                  <option value="Income">Entrada</option>
+                </select>
                 <select aria-label={`Categoria de ${item.description}`} value={rows[i].categoryId} disabled={locked || !rows[i].include}
                   onChange={(e) => update(i, { categoryId: e.target.value })}>
                   <option value="">Sem categoria</option>
                   {options.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                 </select>
+                </div>
               </div>
-              <strong className={item.type === 'Income' ? 'statement__in' : 'statement__out'}>
-                {item.type === 'Income' ? '+' : '−'}{brl2.format(item.amount)}
+              <strong className={row.type === 'Income' ? 'statement__in' : 'statement__out'}>
+                {row.type === 'Income' ? '+' : '−'}{brl2.format(item.amount)}
               </strong>
             </li>
           )

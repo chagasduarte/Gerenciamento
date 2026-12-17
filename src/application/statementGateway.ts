@@ -1,8 +1,8 @@
-import type { StatementImportItem, StatementPreview } from '../domain/statement'
+import type { StatementFile, StatementImportItem, StatementPreview } from '../domain/statement'
 
 export interface StatementGateway {
-  /** Lê o CSV no servidor e devolve a prévia. Não grava nada. */
-  preview(csv: string): Promise<StatementPreview>
+  /** Lê o CSV ou PDF no servidor e devolve a prévia. Não grava nada. */
+  preview(file: StatementFile): Promise<StatementPreview>
   /** Grava os itens confirmados (como já pagos). Devolve quantos foram criados. */
   import(items: StatementImportItem[]): Promise<number>
 }
