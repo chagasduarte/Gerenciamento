@@ -42,27 +42,3 @@
 .cards-fab { position: fixed; bottom: calc(5.25rem + env(safe-area-inset-bottom)); right: 1.25rem; z-index: 10; display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border: none; border-radius: 50%; background: #2dd36f; color: #000; font-size: 1.6rem; box-shadow: 0 8px 24px rgba(45, 211, 111, 0.4); cursor: pointer; }
 @media (min-width: 769px) { .cards-fab { bottom: 1.5rem; } }
 
-/* Modal Novo Cartão */
-.card-modal { width: 90%; max-width: 440px; padding: 1.5rem; border: none; border-radius: 20px; background: #fff; color: #0f172a; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); }
-.card-modal::backdrop { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); }
-.card-modal__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
-.card-modal__title { display: flex; align-items: center; gap: 0.5rem; }
-.card-modal__title .ion-icon { font-size: 1.4rem; color: #0284c7; }
-.card-modal__title h2 { font-size: 1.15rem; font-weight: 800; margin: 0; }
-.card-modal__close { display: grid; place-items: center; width: 32px; height: 32px; border: none; border-radius: 50%; background: #f1f5f9; color: #64748b; cursor: pointer; }
-.card-modal__form { display: flex; flex-direction: column; gap: 0.85rem; }
-.card-modal__error { padding: 10px 12px; border-radius: 8px; background: #fee2e2; color: #b91c1c; font-size: 0.85rem; }
-.cf-field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
-.cf-field label { font-size: 0.78rem; font-weight: 700; color: #334155; }
-.cf-field input, .cf-field select { box-sizing: border-box; width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.65rem 0.85rem; font: inherit; font-size: 0.9rem; outline: none; background: #fff; color: #0f172a; color-scheme: light; }
-.cf-field input:not([type='color']), .cf-field select { min-height: 44px; }
-.cf-field input:focus, .cf-field select:focus { border-color: #0284c7; box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15); }
-.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-.cf-color { display: flex; align-items: center; gap: 0.75rem; }
-.cf-color input[type='color'] { width: 44px; height: 44px; padding: 0; border-radius: 8px; cursor: pointer; }
-.cf-color span { font-size: 0.72rem; color: #64748b; }
-.card-modal__footer { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem; }
-.cf-btn { border: none; border-radius: 10px; font: inherit; cursor: pointer; }
-.cf-btn--secondary { padding: 0.65rem 1rem; background: #f1f5f9; font-weight: 600; color: #475569; }
-.cf-btn--primary { padding: 0.65rem 1.25rem; background: #0284c7; font-weight: 700; color: #fff; }
-.cf-btn:disabled { opacity: 0.45; cursor: not-allowed; }

@@ -52,3 +52,63 @@ export function dayInCurrentMonth(day: number, today = new Date()): Date {
 export function isPastDay(day: number, today = new Date()): boolean {
   return today.getDate() > dayInCurrentMonth(day, today).getDate()
 }
+
+export type InvoiceStatus = 'Open' | 'Closed' | 'Paid' | 'Overdue'
+
+export interface InvoiceItem {
+  id: string
+  description: string
+  /** Data da compra (yyyy-MM-dd). */
+  purchaseDate: string
+  installmentNumber: number | null
+  installmentTotal: number | null
+  amount: number
+  status: 'Paid' | 'Pending'
+  categoryId: string | null
+  subcategoryId: string | null
+  category: string | null
+  subcategory: string | null
+  categoryColor: string | null
+  categoryIcon: string | null
+}
+
+export interface Invoice {
+  year: number
+  month: number
+  status: InvoiceStatus
+  total: number
+  closingDate: string
+  dueDate: string
+  items: InvoiceItem[]
+}
+
+export interface CardInvoice {
+  card: Card
+  bestPurchaseDay: number
+  /** Nulo quando não há compras com fatura neste mês. */
+  invoice: Invoice | null
+}
+
+export interface PurchaseInput {
+  description: string
+  amount: number
+  /** Só na compra nova. */
+  date?: string
+  installments?: number
+  categoryId: string | null
+  subcategoryId: string | null
+}
+
+export const INVOICE_STATUS: Record<InvoiceStatus, { label: string; tone: 'success' | 'primary' | 'warning' | 'danger' }> = {
+  Paid: { label: 'Fatura Paga', tone: 'success' },
+  Open: { label: 'Fatura Aberta', tone: 'primary' },
+  Closed: { label: 'Fatura Fechada', tone: 'warning' },
+  Overdue: { label: 'Vencida', tone: 'danger' },
+}
+
+/** Mês (ano/mês) da fatura em que cai uma compra: a partir do dia de fechamento vai para o mês seguinte. */
+export function invoiceMonthOf(purchaseDate: string, invoiceDay: number): { year: number; month: number } {
+  const [y, m, d] = purchaseDate.split('-').map(Number)
+  const next = d >= invoiceDay ? new Date(y, m, 1) : new Date(y, m - 1, 1)
+  return { year: next.getFullYear(), month: next.getMonth() + 1 }
+}

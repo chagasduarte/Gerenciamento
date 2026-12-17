@@ -22,6 +22,7 @@ import { GoalsPage } from './presentation/goals/GoalsPage'
 import { httpReportGateway } from './infrastructure/httpReportGateway'
 import { ReportsPage } from './presentation/reports/ReportsPage'
 import { ProfilePage } from './presentation/profile/ProfilePage'
+import { CardDetailPage } from './presentation/cards/CardDetailPage'
 import { RegisterPage } from './presentation/pages/RegisterPage'
 import { LoginPage } from './presentation/pages/LoginPage'
 
@@ -37,6 +38,7 @@ export default function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/dashboard" element={<DashboardPage gateway={httpDashboardGateway} />} />
               <Route path="/cartoes" element={<CardsPage gateway={httpCardGateway} />} />
+              <Route path="/cartoes/:id" element={<CardDetailPage gateway={httpCardGateway} categoryGateway={httpCategoryGateway} />} />
               <Route path="/lancamentos" element={<TransactionsPage gateway={httpTransactionGateway} categoryGateway={httpCategoryGateway} cardGateway={httpCardGateway} budgetGateway={httpBudgetGateway} />} />
               <Route path="/planejamento" element={<PlanningPage gateway={httpBudgetGateway} categoryGateway={httpCategoryGateway} />} />
               <Route path="/emprestimos" element={<LoansPage gateway={httpLoanGateway} />} />

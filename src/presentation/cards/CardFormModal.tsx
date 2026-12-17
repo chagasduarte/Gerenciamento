@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { BRANDS, DEFAULT_COLOR, validateCard, type Card, type CardInput } from '../../domain/card'
 import { IonIcon } from '../components/IonIcon'
+import './cardModal.css'
 
 interface Props {
   open: boolean

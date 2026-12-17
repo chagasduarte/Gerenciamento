@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import type { CardGateway } from '../../application/cardGateway'
 import { usageRatio, type Card, type CardInput } from '../../domain/card'
 import { CardFormModal } from '../cards/CardFormModal'
@@ -11,6 +12,7 @@ export function CardsPage({ gateway }: { gateway: CardGateway }) {
   const [cards, setCards] = useState<Card[] | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [editing, setEditing] = useState<{ open: boolean; card: Card | null }>({ open: false, card: null })
+  const navigate = useNavigate()
   const [toast, setToast] = useState<ToastMessage | null>(null)
 
   const load = useCallback(() => {
@@ -63,10 +65,10 @@ export function CardsPage({ gateway }: { gateway: CardGateway }) {
             {cards.map((c) => {
               const ratio = usageRatio(c.committed, c.limit)
               return (
-                <div key={c.id} className="card-tile" role="button" tabIndex={0} aria-label={`Editar o cartão ${c.name}`}
+                <div key={c.id} className="card-tile" role="button" tabIndex={0} aria-label={`Abrir detalhes do cartão ${c.name}`}
                   style={{ background: `linear-gradient(135deg, ${c.color || '#1e293b'} 0%, #0f172a 100%)` }}
-                  onClick={() => open(c)}
-                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c) } }}>
+                  onClick={() => navigate(`/cartoes/${c.id}`)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); navigate(`/cartoes/${c.id}`) } }}>
                   <div className="card-tile__top">
                     <div className="card-tile__brand"><IonIcon name="card-outline" /><span>{c.brand || 'Crédito'}</span></div>
                     <IonIcon name="chevron-forward-outline" className="card-tile__arrow" />
