@@ -20,13 +20,6 @@ export const HOME_ICON = (
   <Icon d={['M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4H2.5z']} />
 )
 
-export const DASH_ICON = (
-  <Icon d={[
-    'M8 4a.5.5 0 0 1 .5.5V6a.5.5 0 0 1-1 0V4.5A.5.5 0 0 1 8 4zM3.732 5.732a.5.5 0 0 1 .707 0l.915.914a.5.5 0 1 1-.708.708l-.914-.915a.5.5 0 0 1 0-.707zM2 10a.5.5 0 0 1 .5-.5h1.586a.5.5 0 0 1 0 1H2.5A.5.5 0 0 1 2 10zm9.5 0a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 0 1H12a.5.5 0 0 1-.5-.5zm.754-4.246a.389.389 0 0 0-.527-.02L7.547 9.31a.91.91 0 1 0 1.302 1.258l3.434-4.297a.389.389 0 0 0-.029-.518z',
-    'M0 10a8 8 0 1 1 15.547 2.661c-.442 1.253-1.845 1.602-2.932 1.25C11.309 13.488 9.475 13 8 13c-1.474 0-3.31.488-4.615.911-1.087.352-2.49.003-2.932-1.25A7.988 7.988 0 0 1 0 10zm8-7a7 7 0 0 0-6.603 9.329c.203.575.923.876 1.68.63C4.397 12.533 6.358 12 8 12s3.604.532 4.923.96c.757.245 1.477-.056 1.68-.631A7 7 0 0 0 8 3z',
-  ]} />
-)
-
 export const CARD_ICON = (
   <Icon d={[
     'M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4zm2-1a1 1 0 0 0-1 1v1h14V4a1 1 0 0 0-1-1H2zm13 4H1v5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7z',
@@ -66,13 +59,12 @@ export const LOGOUT_ICON = (
 
 /** Itens do menu. Novas telas migradas entram aqui. */
 export const NAV_ITEMS: NavItem[] = [
-  { to: '/', label: 'Home', icon: HOME_ICON },
-  { to: '/dashboard', label: 'Dashboard', icon: DASH_ICON, primary: true },
-  { to: '/cartoes', label: 'Cartões', icon: CARD_ICON },
+  { to: '/dashboard', label: 'Início', icon: HOME_ICON, primary: true },
   { to: '/lancamentos', label: 'Lançamentos', icon: LIST_ICON, primary: true },
   { to: '/planejamento', label: 'Planejamento', icon: PIE_ICON, primary: true },
+  { to: '/cartoes', label: 'Cartões', icon: CARD_ICON },
   { to: '/emprestimos', label: 'Empréstimos', icon: <IonIcon name="business-outline" className="nav-ion" /> },
+  { to: '/categorias', label: 'Categorias', icon: TAG_ICON },
   { to: '/objetivos', label: 'Objetivos', icon: <IonIcon name="flag-outline" className="nav-ion" /> },
   { to: '/relatorios', label: 'Relatórios', icon: <IonIcon name="bar-chart-outline" className="nav-ion" /> },
-  { to: '/categorias', label: 'Categorias', icon: TAG_ICON },
 ]

@@ -1,9 +1,8 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './application/AuthContext'
 import { httpAuthGateway } from './infrastructure/httpAuthGateway'
 import { AppLayout } from './presentation/layout/AppLayout'
 import { RequireAuth } from './presentation/components/RequireAuth'
-import { HomePage } from './presentation/pages/HomePage'
 import { httpDashboardGateway } from './infrastructure/httpDashboardGateway'
 import { DashboardPage } from './presentation/dashboard/DashboardPage'
 import { httpCardGateway } from './infrastructure/httpCardGateway'
@@ -35,7 +34,7 @@ export default function App() {
           <Route path="/cadastro" element={<RegisterPage />} />
           <Route element={<RequireAuth />}>
             <Route element={<AppLayout />}>
-              <Route path="/" element={<HomePage />} />
+              <Route path="/" element={<Navigate to="/dashboard" replace />} />
               <Route path="/dashboard" element={<DashboardPage gateway={httpDashboardGateway} />} />
               <Route path="/cartoes" element={<CardsPage gateway={httpCardGateway} />} />
               <Route path="/cartoes/:id" element={<CardDetailPage gateway={httpCardGateway} categoryGateway={httpCategoryGateway} />} />
