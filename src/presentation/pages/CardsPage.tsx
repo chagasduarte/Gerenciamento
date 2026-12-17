@@ -1,148 +1,109 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { CardGateway } from '../../application/cardGateway'
-import { dayInCurrentMonth, isPastDay, validateCard, type Card } from '../../domain/card'
+import { usageRatio, type Card, type CardInput } from '../../domain/card'
+import { CardFormModal } from '../cards/CardFormModal'
+import { Toast, type ToastMessage } from '../components/Toast'
+import { IonIcon } from '../components/IonIcon'
+import { brl2 } from '../dashboard/format'
 import './CardsPage.css'
 
-interface FormState {
-  id: string | null
-  name: string
-  limit: string
-  invoiceDay: string
-  dueDay: string
-}
-
-const EMPTY: FormState = { id: null, name: '', limit: '', invoiceDay: '', dueDay: '' }
-const brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
-const ddmm = (d: Date) => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })
-const toNumber = (v: string) => (v.trim() === '' ? null : Number(v.replace(',', '.')))
-
 export function CardsPage({ gateway }: { gateway: CardGateway }) {
-  const [cards, setCards] = useState<Card[]>([])
+  const [cards, setCards] = useState<Card[] | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
-  const [form, setForm] = useState<FormState>(EMPTY)
-  const [error, setError] = useState<string | null>(null)
-  const [notice, setNotice] = useState<string | null>(null)
-  const [saving, setSaving] = useState(false)
+  const [editing, setEditing] = useState<{ open: boolean; card: Card | null }>({ open: false, card: null })
+  const [toast, setToast] = useState<ToastMessage | null>(null)
 
   const load = useCallback(() => {
+    setLoadError(null)
     gateway.list().then(setCards).catch(() => setLoadError('Erro ao carregar cartões.'))
   }, [gateway])
 
-  useEffect(load, [load])
+  useEffect(() => {
+    let cancelled = false
+    gateway.list().then((c) => !cancelled && setCards(c)).catch(() => !cancelled && setLoadError('Erro ao carregar cartões.'))
+    return () => { cancelled = true }
+  }, [gateway])
 
-  const set = (field: keyof FormState) => (e: React.ChangeEvent<HTMLInputElement>) =>
-    setForm((f) => ({ ...f, [field]: e.target.value }))
+  const open = (card: Card | null) => setEditing({ open: true, card })
+  const close = () => setEditing((e) => ({ ...e, open: false }))
 
-  function edit(card: Card) {
-    setNotice(null)
-    setError(null)
-    setForm({
-      id: card.id,
-      name: card.name,
-      limit: String(card.limit),
-      invoiceDay: String(card.invoiceDay),
-      dueDay: card.dueDay ? String(card.dueDay) : '',
-    })
+  async function save(input: CardInput, id: string | null) {
+    if (id) await gateway.update(id, input)
+    else await gateway.create(input)
+    close()
+    setToast({ text: id ? 'Cartão atualizado com sucesso!' : 'Cartão de crédito cadastrado com sucesso!', tone: 'success' })
+    load()
   }
 
-  function cancel() {
-    setForm(EMPTY)
-    setError(null)
-  }
-
-  async function onSubmit(e: FormEvent) {
-    e.preventDefault()
-    setError(null)
-    setNotice(null)
-
-    const input = {
-      name: form.name.trim(),
-      limit: toNumber(form.limit),
-      invoiceDay: toNumber(form.invoiceDay),
-      dueDay: toNumber(form.dueDay),
-    }
-    const invalid = validateCard(input)
-    if (invalid) return setError(invalid)
-
-    setSaving(true)
-    try {
-      const payload = { name: input.name, limit: input.limit!, invoiceDay: input.invoiceDay!, dueDay: input.dueDay }
-      if (form.id) await gateway.update(form.id, payload)
-      else await gateway.create(payload)
-      setNotice(form.id ? 'Cartão atualizado com sucesso.' : 'Cartão adicionado com sucesso.')
-      setForm(EMPTY)
-      load()
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erro ao salvar cartão.')
-    } finally {
-      setSaving(false)
-    }
-  }
+  const loading = cards === null && !loadError
 
   return (
-    <main className="cards">
-      <div className="cards__list">
-        <h1 className="cards__title">Meus Cartões</h1>
-        {loadError && <div role="alert" className="cards__alert cards__alert--error">{loadError}</div>}
+    <div className="cards-page">
+      <header className="cards-bar">
+        <h1>Cartões de Crédito</h1>
+        <button type="button" className="cards-bar__add" onClick={() => open(null)} aria-label="Novo Cartão"><IonIcon name="add-outline" /></button>
+      </header>
 
-        <div className="cards__grid">
-          {cards.map((card) => (
-            <article className="card-item" key={card.id}>
-              <div className="card-item__bar" />
-              <div className="card-item__body">
-                <div className="card-item__head">
-                  <h2>{card.name}</h2>
-                  <button type="button" className="card-item__edit" onClick={() => edit(card)} aria-label={`Editar ${card.name}`}>
-                    ✎
-                  </button>
+      <div className="cards-content">
+        {loading && (
+          <div className="cards__loading" role="status"><span className="cards__spinner" /><p>Carregando cartões...</p></div>
+        )}
+
+        {loadError && !cards && (
+          <div className="cards__error" role="alert">
+            <IonIcon name="alert-circle-outline" />
+            <h2>Erro ao carregar</h2>
+            <p>{loadError}</p>
+            <button type="button" className="cards__retry" onClick={load}>Tentar Novamente</button>
+          </div>
+        )}
+
+        {cards && cards.length > 0 && (
+          <div className="cards-list">
+            {cards.map((c) => {
+              const ratio = usageRatio(c.committed, c.limit)
+              return (
+                <div key={c.id} className="card-tile" role="button" tabIndex={0} aria-label={`Editar o cartão ${c.name}`}
+                  style={{ background: `linear-gradient(135deg, ${c.color || '#1e293b'} 0%, #0f172a 100%)` }}
+                  onClick={() => open(c)}
+                  onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c) } }}>
+                  <div className="card-tile__top">
+                    <div className="card-tile__brand"><IonIcon name="card-outline" /><span>{c.brand || 'Crédito'}</span></div>
+                    <IonIcon name="chevron-forward-outline" className="card-tile__arrow" />
+                  </div>
+                  <div className="card-tile__middle">
+                    <h3>{c.name}</h3>
+                    <span className="card-tile__dates">Fecha dia {c.invoiceDay} • Vence dia {c.dueDay ?? '—'}</span>
+                  </div>
+                  <div className="card-tile__bottom">
+                    <div className="card-tile__bar-header">
+                      <span>Disponível: <strong>{brl2.format(c.available)}</strong></span>
+                      <span className="card-tile__total">Total: {brl2.format(c.limit)}</span>
+                    </div>
+                    <div className="card-tile__progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(ratio * 100)} aria-label="Limite utilizado">
+                      <span style={{ width: `${ratio * 100}%`, background: ratio > 0.85 ? '#eb445a' : '#2dd36f' }} />
+                    </div>
+                  </div>
                 </div>
-                <p className="card-item__limit">Limite: {brl.format(card.limit)}</p>
-                <p className={`card-item__date${isPastDay(card.invoiceDay) ? ' card-item__date--past' : ''}`}>
-                  Dia Fatura: {ddmm(dayInCurrentMonth(card.invoiceDay))}
-                </p>
-                {card.dueDay ? (
-                  <p className="card-item__date">Vencimento: {ddmm(dayInCurrentMonth(card.dueDay))}</p>
-                ) : null}
-              </div>
-            </article>
-          ))}
-          {cards.length === 0 && !loadError && <div className="cards__empty">Nenhum cartão cadastrado.</div>}
-        </div>
+              )
+            })}
+          </div>
+        )}
+
+        {cards && cards.length === 0 && (
+          <div className="cards-empty">
+            <div className="cards-empty__icon"><IonIcon name="card-outline" /></div>
+            <h2>Nenhum cartão cadastrado</h2>
+            <p>Cadastre seus cartões de crédito para acompanhar faturas abertas, parcelamentos e limites em tempo real.</p>
+            <button type="button" className="cards-empty__btn" onClick={() => open(null)}><IonIcon name="add-outline" /> Novo Cartão</button>
+          </div>
+        )}
       </div>
 
-      <form className="cards__form" onSubmit={onSubmit} noValidate>
-        <h2>{form.id ? 'Editar Cartão' : 'Adicionar Cartão'}</h2>
-        {error && <div role="alert" className="cards__alert cards__alert--error">{error}</div>}
-        {notice && <div role="status" className="cards__alert cards__alert--ok">{notice}</div>}
+      <button type="button" className="cards-fab" onClick={() => open(null)} aria-label="Novo Cartão"><IonIcon name="add-outline" /></button>
 
-        <label>
-          Nome do Cartão
-          <input value={form.name} onChange={set('name')} placeholder="Ex: Nubank" maxLength={60} />
-        </label>
-        <label>
-          Limite (R$)
-          <input type="number" inputMode="decimal" min="0" step="0.01" value={form.limit} onChange={set('limit')} placeholder="0,00" />
-        </label>
-        <div className="cards__row">
-          <label>
-            Dia Fatura
-            <input type="number" inputMode="numeric" min="1" max="31" value={form.invoiceDay} onChange={set('invoiceDay')} placeholder="Dia" />
-          </label>
-          <label>
-            Dia Vencimento
-            <input type="number" inputMode="numeric" min="1" max="31" value={form.dueDay} onChange={set('dueDay')} placeholder="Dia" />
-          </label>
-        </div>
-
-        <div className="cards__actions">
-          {form.id && (
-            <button type="button" className="btn btn--outline" onClick={cancel}>Cancelar</button>
-          )}
-          <button type="submit" className="btn btn--primary" disabled={saving}>
-            {saving ? 'Salvando...' : form.id ? 'Atualizar' : 'Salvar'}
-          </button>
-        </div>
-      </form>
-    </main>
+      <CardFormModal open={editing.open} card={editing.card} onClose={close} onSave={save} />
+      <Toast toast={toast} onDone={() => setToast(null)} />
+    </div>
   )
 }
