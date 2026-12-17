@@ -8,7 +8,10 @@ import type { Card } from '../../domain/card'
 import type { Category } from '../../domain/category'
 import { MONTH_NAMES } from '../../domain/dashboard'
 import type { CreateTransactionInput, MonthTransactions, Transaction } from '../../domain/transaction'
+import type { ExpenseAdvice } from '../../domain/advice'
 import { ActionSheet } from '../components/ActionSheet'
+import { AdviceCard } from '../components/AdviceCard'
+import { Modal } from '../components/Modal'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { IonIcon } from '../components/IonIcon'
 import { Toast, type ToastMessage } from '../components/Toast'
@@ -58,6 +61,7 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
   const [formError, setFormError] = useState<string | null>(null)
   const [pendingDelete, setPendingDelete] = useState<Transaction | null>(null)
   const [sheetFor, setSheetFor] = useState<Transaction | null>(null)
+  const [advice, setAdvice] = useState<ExpenseAdvice | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -108,6 +112,10 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
       } else {
         const created = await gateway.create(input)
         setToast({ text: created.length > 1 ? `${created.length} parcelas registradas com sucesso!` : 'Transação criada com sucesso!', tone: 'success' })
+        // Parecer da despesa nova (só para um lançamento; falha do parecer nunca atrapalha o salvamento).
+        if (created.length === 1 && created[0].type === 'Expense') {
+          gateway.advice(created[0].id).then(setAdvice).catch(() => undefined)
+        }
       }
       setForm(null)
       refresh()
@@ -296,6 +304,12 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
           { label: 'Editar', onSelect: () => openForm(sheetFor) },
           { label: sheetFor.isRecurring ? 'Cancelar conta' : 'Excluir', destructive: true, onSelect: () => setPendingDelete(sheetFor) },
         ] : []} />
+      <Modal open={advice !== null} title="Parecer do gasto" onClose={() => setAdvice(null)}>
+        {advice && <>
+          <AdviceCard advice={advice} />
+          <div className="modal-buttons"><button type="button" className="btn btn--primary" onClick={() => setAdvice(null)}>Entendi</button></div>
+        </>}
+      </Modal>
       <Toast toast={toast} onDone={() => setToast(null)} />
     </section>
   )

@@ -1,5 +1,6 @@
 import { ApiError } from '../application/authGateway'
 import type { TransactionGateway } from '../application/transactionGateway'
+import type { ExpenseAdvice } from '../domain/advice'
 import type { MonthTransactions, Transaction } from '../domain/transaction'
 
 async function send<T>(url: string, init?: RequestInit): Promise<T> {
@@ -21,6 +22,7 @@ export const httpTransactionGateway: TransactionGateway = {
   create: (input) => send<Transaction[]>('/api/transactions', json('POST', input)),
   update: (id, input) => send<void>(`/api/transactions/${id}`, json('PUT', input)),
   settle: (id) => send<void>(`/api/transactions/${id}/settle`, { method: 'POST' }),
+  advice: (id) => send<ExpenseAdvice>(`/api/transactions/${id}/advice`),
   skip: (id) => send<void>(`/api/transactions/${id}/skip`, { method: 'POST' }),
   remove: (id) => send<void>(`/api/transactions/${id}`, { method: 'DELETE' }),
 }

@@ -76,3 +76,17 @@
 .form-group select[aria-invalid='true'], .form-group input[aria-invalid='true'] { border-color: #f08072; }
 .form-group select:disabled { opacity: 0.6; }
 .btn--small { height: 32px; padding: 0 12px; font-size: 0.85rem; }
+
+/* Parecer de gastos */
+.advice { padding: 14px; border: 1px solid rgba(255, 255, 255, 0.1); border-left-width: 4px; border-radius: 12px; background: #1b2028; color: #e2e8f0; }
+.advice__head { display: flex; align-items: center; gap: 8px; font-size: 1rem; }
+.advice__message { margin: 8px 0 0; line-height: 1.45; font-size: 0.92rem; }
+.advice__facts { display: grid; gap: 4px; margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.82rem; }
+.advice__facts div { display: flex; justify-content: space-between; gap: 12px; }
+.advice__facts dt { color: #8fa0b1; }
+.advice__facts dd { margin: 0; text-align: right; }
+.advice__hint { margin: 10px 0 0; color: #f0c477; font-size: 0.8rem; }
+.advice--ok { border-left-color: #2dd36f; } .advice--ok .advice__head { color: #2dd36f; }
+.advice--attention { border-left-color: #ffc409; } .advice--attention .advice__head { color: #ffc409; }
+.advice--avoid { border-left-color: #f08072; } .advice--avoid .advice__head { color: #f08072; }
+.advice--unknown { border-left-color: #8fa0b1; } .advice--unknown .advice__head { color: #8fa0b1; }

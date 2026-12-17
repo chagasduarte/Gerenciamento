@@ -9,6 +9,12 @@ export interface Subcategory {
   isSystem: boolean
 }
 
+export type CategoryPriority = 'Essential' | 'Important' | 'Superfluous'
+
+export const PRIORITY_LABEL: Record<CategoryPriority, string> = {
+  Essential: 'Essencial', Important: 'Importante', Superfluous: 'Supérflua',
+}
+
 export interface Category {
   id: string
   name: string
@@ -17,6 +23,8 @@ export interface Category {
   icon: string
   isSystem: boolean
   subcategories: Subcategory[]
+  /** Quão necessário é gastar aqui; base do parecer de gastos. Nula = não definida. */
+  priority?: CategoryPriority | null
 }
 
 export interface CategoryInput {
@@ -24,6 +32,7 @@ export interface CategoryInput {
   type: CategoryType
   color: string
   icon: string
+  priority?: CategoryPriority | null
 }
 
 export interface SubcategoryInput {

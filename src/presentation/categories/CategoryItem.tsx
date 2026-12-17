@@ -1,4 +1,4 @@
-import type { Category, Subcategory } from '../../domain/category'
+import { PRIORITY_LABEL, type Category, type Subcategory } from '../../domain/category'
 import { IonIcon } from '../components/IonIcon'
 
 interface Props {
@@ -21,7 +21,7 @@ export function CategoryItem({ category: cat, expanded, onToggle, onEdit, onDele
         <IonIcon name={cat.icon} className="category__icon" style={{ color: cat.color }} />
         <span className="category__label">
           <strong>{cat.name}</strong>
-          <small>{cat.isSystem ? 'Padrão do sistema' : 'Personalizada'}</small>
+          <small>{cat.isSystem ? 'Padrão do sistema' : 'Personalizada'}{cat.type === 'Expense' && cat.priority ? ` · ${PRIORITY_LABEL[cat.priority]}` : ''}</small>
         </span>
         <span className={`badge badge--${cat.type === 'Income' ? 'success' : 'danger'}`}>
           {cat.type === 'Income' ? 'Receita' : 'Despesa'}

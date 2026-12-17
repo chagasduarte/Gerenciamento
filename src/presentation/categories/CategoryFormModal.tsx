@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { DEFAULT_COLOR, INCOME_COLOR, type Category, type CategoryInput, type CategoryType } from '../../domain/category'
+import { DEFAULT_COLOR, INCOME_COLOR, type Category, type CategoryInput, type CategoryPriority, type CategoryType } from '../../domain/category'
 import { DEFAULT_ICON } from '../components/ionIcons'
 import { Modal } from '../components/Modal'
 import { IconPicker } from './IconPicker'
@@ -28,9 +28,10 @@ function Form({ editing, defaultType, saving, error, onSave, onClose }: Props) {
   const [type, setType] = useState<CategoryType>(editing?.type ?? defaultType)
   const [color, setColor] = useState(editing?.color ?? (defaultType === 'Income' ? INCOME_COLOR : DEFAULT_COLOR))
   const [icon, setIcon] = useState(editing?.icon ?? DEFAULT_ICON)
+  const [priority, setPriority] = useState<CategoryPriority | ''>(editing?.priority ?? '')
 
   return (
-    <form onSubmit={(e) => { e.preventDefault(); onSave({ name: name.trim(), type, color, icon }) }}>
+    <form onSubmit={(e) => { e.preventDefault(); onSave({ name: name.trim(), type, color, icon, priority: type === 'Expense' && priority ? priority : null }) }}>
       <div className="form-group">
         <label htmlFor="cat-nome">Nome da Categoria</label>
         <input id="cat-nome" value={name} maxLength={60} autoFocus placeholder="Ex: Alimentação, Transporte"
@@ -43,6 +44,18 @@ function Form({ editing, defaultType, saving, error, onSave, onClose }: Props) {
           <option value="Income">Receita</option>
         </select>
       </div>
+      {type === 'Expense' && (
+        <div className="form-group">
+          <label htmlFor="cat-prioridade">Prioridade do gasto</label>
+          <select id="cat-prioridade" value={priority} onChange={(e) => setPriority(e.target.value as CategoryPriority | '')}>
+            <option value="">Não definida</option>
+            <option value="Essential">Essencial (moradia, mercado, saúde)</option>
+            <option value="Important">Importante</option>
+            <option value="Superfluous">Supérflua (lazer, roupas, impulso)</option>
+          </select>
+          <small className="form-hint">Usada para avaliar se um gasto novo cabe no seu orçamento.</small>
+        </div>
+      )}
       <div className="form-group">
         <label htmlFor="cat-cor">Cor de Destaque</label>
         <input id="cat-cor" type="color" className="color-input" value={color} onChange={(e) => setColor(e.target.value)} />

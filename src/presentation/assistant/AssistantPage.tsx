@@ -6,6 +6,8 @@ import type { TransactionGateway } from '../../application/transactionGateway'
 import { MAX_MESSAGE, type SuggestedTransaction } from '../../domain/assistant'
 import type { Card } from '../../domain/card'
 import type { Category } from '../../domain/category'
+import type { ExpenseAdvice } from '../../domain/advice'
+import { AdviceCard } from '../components/AdviceCard'
 import { IonIcon } from '../components/IonIcon'
 import { shrinkImage } from './image'
 import { SuggestionForm } from './SuggestionForm'
@@ -19,6 +21,7 @@ interface Message {
   loading?: boolean
   error?: string
   suggestion?: SuggestedTransaction
+  advice?: ExpenseAdvice
 }
 
 interface Props {
@@ -58,6 +61,14 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
 
   function patch(id: number, partial: Partial<Message>) {
     setMessages((list) => list.map((m) => (m.id === id ? { ...m, ...partial } : m)))
+  }
+
+  /** Depois de salvar uma despesa, o assistente comenta se foi uma boa decisão. */
+  async function giveAdvice(transactionId: string) {
+    try {
+      const advice = await transactionGateway.advice(transactionId)
+      setMessages((l) => [...l, { id: seq.current++, author: 'assistant', advice }])
+    } catch { /* o parecer é um extra: se falhar, o lançamento já está salvo */ }
   }
 
   async function attach(file: File | undefined) {
@@ -119,8 +130,12 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
               {m.error && <div className="msg__bubble msg__bubble--error" role="alert">{m.error}</div>}
               {m.suggestion && (
                 <SuggestionForm suggestion={m.suggestion} categories={categories} cards={cards}
-                  onSave={async (input) => { await transactionGateway.create(input) }} />
+                  onSave={async (input) => {
+                    const created = await transactionGateway.create(input)
+                    if (created.length === 1 && created[0].type === 'Expense') void giveAdvice(created[0].id)
+                  }} />
               )}
+              {m.advice && <AdviceCard advice={m.advice} />}
             </li>
           ))}
         </ol>
