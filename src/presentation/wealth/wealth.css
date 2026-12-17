@@ -1,0 +1,39 @@
+/* Contas e Investimentos: mesmo visual das telas escuras do app (cards #222933, texto #f5f6f8). */
+.wealth-wrap { min-height: 100%; color: #f5f6f8; }
+.wealth__top-bar { position: sticky; top: 0; z-index: 20; background: #171d23; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.wealth__header { max-width: 900px; margin: 0 auto; padding: 18px 14px; }
+.wealth__header h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; }
+.wealth__intro { margin: 6px 0 0; color: #8fa0b1; font-size: 0.95rem; }
+.wealth { max-width: 900px; margin: 0 auto; padding: 16px 14px 28px; }
+@media (min-width: 701px) { .wealth { padding: 20px 28px 28px; } .wealth__header { padding: 22px 28px; } }
+@media (max-width: 768px) { .wealth { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); } }
+
+.net-worth { margin-bottom: 8px; padding: 18px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; background: #222933; }
+.net-worth__total span { display: block; color: #8fa0b1; font-size: 0.85rem; }
+.net-worth__total strong { font-size: clamp(1.6rem, 5vw, 2.2rem); color: #73c99f; }
+.net-worth__parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 0; padding: 14px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+@media (min-width: 701px) { .net-worth__parts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.net-worth__parts dt { color: #8fa0b1; font-size: 0.78rem; }
+.net-worth__parts dd { margin: 2px 0 0; font-weight: 600; }
+.neg { color: #f08072 !important; }
+.pos { color: #73c99f; }
+
+.wealth__section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 22px 0 10px; }
+.wealth__section-head h2 { margin: 0; font-size: 1.15rem; }
+.wealth__state { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 28px 20px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 18px; background: #222933; color: #8fa0b1; text-align: center; }
+.wealth__state .ion-icon { font-size: 2rem; }
+.wealth__state--error { color: #fca5a5; }
+
+.wealth__list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.wealth-item { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; background: #222933; }
+.wealth-item__main h3 { margin: 0 0 6px; font-size: 1rem; overflow-wrap: anywhere; }
+.wealth-item__chip { display: inline-block; padding: 2px 8px; border-radius: 999px; background: rgba(56, 128, 255, 0.15); color: #8fb6ff; font-size: 0.72rem; }
+.wealth-item__meta { margin: 6px 0 0; color: #8fa0b1; font-size: 0.8rem; }
+.wealth-item__value { font-size: 1.1rem; }
+.wealth-item__values { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 0.82rem; }
+.wealth-item__actions { display: flex; margin-right: -6px; }
+@media (max-width: 520px) { .wealth-item { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; align-items: start; } .wealth-item__actions { grid-column: 1 / -1; justify-content: flex-end; margin: -4px -6px 0 0; } }
+
+.wealth-form__row { display: flex; gap: 1rem; }
+.wealth-form__row .form-group { flex: 1; min-width: 0; }
+@media (max-width: 576px) { .wealth-form__row { flex-direction: column; gap: 0; } }

@@ -63,6 +63,7 @@ export const NAV_ITEMS: NavItem[] = [
   { to: '/lancamentos', label: 'Lançamentos', icon: LIST_ICON, primary: true },
   { to: '/planejamento', label: 'Planejamento', icon: PIE_ICON, primary: true },
   { to: '/cartoes', label: 'Cartões', icon: CARD_ICON },
+  { to: '/contas', label: 'Contas', icon: <IonIcon name="wallet-outline" className="nav-ion" /> },
   { to: '/emprestimos', label: 'Empréstimos', icon: <IonIcon name="business-outline" className="nav-ion" /> },
   { to: '/categorias', label: 'Categorias', icon: TAG_ICON },
   { to: '/objetivos', label: 'Objetivos', icon: <IonIcon name="flag-outline" className="nav-ion" /> },
