@@ -60,3 +60,19 @@
 .composer__remove { position: absolute; top: -10px; right: -10px; display: flex; width: 32px; height: 32px; align-items: center; justify-content: center; padding: 0; border: none; background: none; color: #f08072; font-size: 1.5rem; cursor: pointer; }
 .composer__error { max-width: 720px; margin: 0 auto 6px; color: #f08072; font-size: 0.85rem; }
 @media (max-width: 768px) { .composer textarea { font-size: 0.9rem; padding: 12px 14px; line-height: 1.2; } .composer textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } }
+
+/* Conferência de extrato CSV */
+.statement { width: min(100%, 560px); padding: 14px; border: 1px solid rgba(74, 222, 128, 0.25); border-radius: 16px; background: #1b2028; box-sizing: border-box; }
+.statement__summary { margin: 0 0 10px; color: #b6c0cb; font-size: 0.85rem; }
+.statement__list { display: flex; flex-direction: column; gap: 6px; max-height: 380px; margin: 0 0 12px; padding: 0; overflow-y: auto; list-style: none; }
+.statement__item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 10px; border-radius: 10px; background: #12161c; }
+.statement__item--off { opacity: 0.5; }
+.statement__check input { width: 20px; height: 20px; margin-top: 2px; }
+.statement__main { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.statement__desc { overflow-wrap: anywhere; font-size: 0.9rem; }
+.statement__meta { color: #8fa0b1; font-size: 0.75rem; }
+.statement__meta em { color: #f0c477; font-style: normal; }
+.statement__main select { width: 100%; min-height: 36px; padding: 0 8px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; background: #1b2028; color: #fff; font: inherit; font-size: 0.85rem; color-scheme: dark; }
+.statement__in { color: #73c99f; }
+.statement__out { color: #f08072; }
+.statement__footer { display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; color: #b6c0cb; }

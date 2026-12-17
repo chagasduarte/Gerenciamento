@@ -2,14 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import type { AiGateway } from '../../application/aiGateway'
 import type { CardGateway } from '../../application/cardGateway'
 import type { CategoryGateway } from '../../application/categoryGateway'
+import type { StatementGateway } from '../../application/statementGateway'
 import type { TransactionGateway } from '../../application/transactionGateway'
 import { MAX_MESSAGE, type SuggestedTransaction } from '../../domain/assistant'
 import type { Card } from '../../domain/card'
+import { MAX_CSV_BYTES, type StatementPreview } from '../../domain/statement'
 import type { Category } from '../../domain/category'
 import type { ExpenseAdvice } from '../../domain/advice'
 import { AdviceCard } from '../components/AdviceCard'
 import { IonIcon } from '../components/IonIcon'
 import { shrinkImage } from './image'
+import { StatementReview } from './StatementReview'
 import { SuggestionForm } from './SuggestionForm'
 import './assistant.css'
 
@@ -22,6 +25,7 @@ interface Message {
   error?: string
   suggestion?: SuggestedTransaction
   advice?: ExpenseAdvice
+  statement?: StatementPreview
 }
 
 interface Props {
@@ -29,14 +33,15 @@ interface Props {
   transactionGateway: TransactionGateway
   categoryGateway: CategoryGateway
   cardGateway: CardGateway
+  statementGateway: StatementGateway
 }
 
 const WELCOME: Message = {
   id: 0, author: 'assistant',
-  text: 'Olá! Descreva um gasto ou uma receita (ex.: "almoço 42,90 hoje no débito"), pergunte sobre suas finanças (ex.: "quanto gastei este mês?") ou envie a foto de um recibo. Eu só consulto seus dados; qualquer lançamento fica para você confirmar antes de salvar.',
+  text: 'Olá! Descreva um gasto ou uma receita (ex.: "almoço 42,90 hoje no débito"), pergunte sobre suas finanças (ex.: "quanto gastei este mês?") envie a foto de um recibo ou anexe o extrato do banco em CSV. Eu só consulto seus dados; qualquer lançamento fica para você confirmar antes de salvar.',
 }
 
-export function AssistantPage({ gateway, transactionGateway, categoryGateway, cardGateway }: Props) {
+export function AssistantPage({ gateway, transactionGateway, categoryGateway, cardGateway, statementGateway }: Props) {
   const [messages, setMessages] = useState<Message[]>([WELCOME])
   const [text, setText] = useState('')
   const [photo, setPhoto] = useState<string | null>(null)
@@ -71,8 +76,30 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
     } catch { /* o parecer é um extra: se falhar, o lançamento já está salvo */ }
   }
 
+  /** Extrato em CSV: o servidor lê e sugere; o usuário confere e confirma antes de qualquer gravação. */
+  async function attachCsv(file: File) {
+    const userId = seq.current++
+    const replyId = seq.current++
+    setMessages((l) => [...l,
+      { id: userId, author: 'user', text: `📄 ${file.name}` },
+      { id: replyId, author: 'assistant', loading: true }])
+    setSending(true)
+    try {
+      if (file.size > MAX_CSV_BYTES) throw new Error('O arquivo é grande demais (máximo 1 MB). Divida o extrato por período.')
+      const statement = await statementGateway.preview(await file.text())
+      patch(replyId, { loading: false, statement,
+        text: 'Li o extrato. Confira as categorias e desmarque o que não quiser importar; nada é salvo até você confirmar:' })
+    } catch (e) {
+      patch(replyId, { loading: false, error: e instanceof Error ? e.message : 'Não consegui ler o extrato.' })
+    } finally {
+      setSending(false)
+      if (fileInput.current) fileInput.current.value = ''
+    }
+  }
+
   async function attach(file: File | undefined) {
     if (!file) return
+    if (file.name.toLowerCase().endsWith('.csv') || file.type === 'text/csv') { void attachCsv(file); return }
     setComposerError(null)
     setPreparing(true)
     try { setPhoto(await shrinkImage(file)) }
@@ -116,7 +143,7 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
           <span className="assistant__badge"><IonIcon name="sparkles-outline" /></span>
           <div>
             <h1 id="assistant-title">Assistente</h1>
-            <p>Lançamentos por texto ou foto de recibo</p>
+            <p>Lançamentos por texto, foto de recibo ou extrato CSV</p>
           </div>
         </header>
 
@@ -136,6 +163,7 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
                   }} />
               )}
               {m.advice && <AdviceCard advice={m.advice} />}
+              {m.statement && <StatementReview preview={m.statement} categories={categories} gateway={statementGateway} />}
             </li>
           ))}
         </ol>
@@ -153,10 +181,10 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
         )}
         {composerError && <p className="composer__error" role="alert">{composerError}</p>}
         <div className="composer__row">
-          <input ref={fileInput} type="file" accept="image/*" hidden onChange={(e) => void attach(e.target.files?.[0])} />
-          <button type="button" className="composer__btn" aria-label="Anexar foto do recibo" disabled={sending || preparing}
+          <input ref={fileInput} type="file" accept="image/*,.csv,text/csv" hidden onChange={(e) => void attach(e.target.files?.[0])} />
+          <button type="button" className="composer__btn" aria-label="Anexar foto do recibo ou extrato CSV" disabled={sending || preparing}
             onClick={() => fileInput.current?.click()}>
-            <IonIcon name="camera-outline" />
+            <IonIcon name="document-text-outline" />
           </button>
           <label htmlFor="chat-text" className="sr-only">Mensagem para o assistente</label>
           <textarea id="chat-text" rows={1} value={text} maxLength={MAX_MESSAGE} placeholder="Ex.: mercado 230,50 ontem no cartão"

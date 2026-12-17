@@ -3,6 +3,7 @@ import {
   helpCircleOutline,
   sendOutline,
   cameraOutline,
+  documentTextOutline,
   closeCircle,
   repeatOutline,
   playSkipForwardOutline,
@@ -175,6 +176,7 @@ const ICONS: Record<string, string> = {
   'help-circle-outline': helpCircleOutline,
   'close-circle-outline': closeCircleOutline,
   'camera-outline': cameraOutline,
+  'document-text-outline': documentTextOutline,
   'close-circle': closeCircle,
   'play-skip-forward-outline': playSkipForwardOutline,
 }

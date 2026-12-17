@@ -23,6 +23,7 @@ import { ReportsPage } from './presentation/reports/ReportsPage'
 import { ProfilePage } from './presentation/profile/ProfilePage'
 import { CardDetailPage } from './presentation/cards/CardDetailPage'
 import { AssistantPage } from './presentation/assistant/AssistantPage'
+import { httpStatementGateway } from './infrastructure/httpStatementGateway'
 import { httpAiGateway } from './infrastructure/httpAiGateway'
 import { WealthPage } from './presentation/wealth/WealthPage'
 import { httpWealthGateway } from './infrastructure/httpWealthGateway'
@@ -48,7 +49,7 @@ export default function App() {
               <Route path="/emprestimos/:id" element={<LoanDetailPage gateway={httpLoanGateway} />} />
               <Route path="/objetivos" element={<GoalsPage gateway={httpGoalGateway} />} />
               <Route path="/relatorios" element={<ReportsPage gateway={httpReportGateway} categoryGateway={httpCategoryGateway} />} />
-              <Route path="/assistente" element={<AssistantPage gateway={httpAiGateway} transactionGateway={httpTransactionGateway} categoryGateway={httpCategoryGateway} cardGateway={httpCardGateway} />} />
+              <Route path="/assistente" element={<AssistantPage gateway={httpAiGateway} transactionGateway={httpTransactionGateway} categoryGateway={httpCategoryGateway} cardGateway={httpCardGateway} statementGateway={httpStatementGateway} />} />
               <Route path="/contas" element={<WealthPage gateway={httpWealthGateway} />} />
               <Route path="/perfil" element={<ProfilePage />} />
               <Route path="/categorias" element={<CategoriesPage gateway={httpCategoryGateway} />} />
