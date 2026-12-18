@@ -11,7 +11,12 @@ server {
   }
 
   # O service worker e o manifest nunca podem ficar em cache, senão o app não recebe atualizações.
-  location ~ ^/(sw\.js|registerSW\.js|manifest\.webmanifest|workbox-.*\.js)$ {
+  location = /manifest.webmanifest {
+    default_type application/manifest+json;
+    add_header Cache-Control "no-cache";
+  }
+
+  location ~ ^/(sw\.js|registerSW\.js|workbox-.*\.js)$ {
     add_header Cache-Control "no-cache";
   }
 
