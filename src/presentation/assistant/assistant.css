@@ -87,3 +87,9 @@
   .statement__main .statement__controls select { width: 100%; }
   .statement__controls select:first-child { flex: 0 0 auto; }
 }
+.statement__ai { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: #8fb6ff; font-size: 0.82rem; }
+.statement__ai .dots { width: 14px; height: 14px; }
+.statement__bulk { display: flex; gap: 8px; margin: 0 0 10px; }
+.statement__kind { color: #8fb6ff !important; }
+.statement__ai-chip { align-self: center; padding: 2px 6px; border-radius: 999px; background: rgba(56, 128, 255, 0.2); color: #8fb6ff; font-size: 0.7rem; font-weight: 700; }
+.statement__list { max-height: 460px; }

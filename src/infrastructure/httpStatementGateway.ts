@@ -1,6 +1,6 @@
 import { ApiError } from '../application/authGateway'
 import type { StatementGateway } from '../application/statementGateway'
-import type { StatementPreview } from '../domain/statement'
+import type { CategorizedItem, StatementPreview } from '../domain/statement'
 
 async function post<T>(url: string, body: unknown): Promise<T> {
   const res = await fetch(url, {
@@ -14,5 +14,6 @@ async function post<T>(url: string, body: unknown): Promise<T> {
 
 export const httpStatementGateway: StatementGateway = {
   preview: (file) => post<StatementPreview>('/api/imports/statement/preview', file),
+  categorize: (items) => post<CategorizedItem[]>('/api/imports/statement/categorize', { items }),
   import: async (items) => (await post<{ created: number }>('/api/imports/statement', { items })).created,
 }

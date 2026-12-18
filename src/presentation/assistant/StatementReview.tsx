@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { StatementGateway } from '../../application/statementGateway'
 import type { Category } from '../../domain/category'
-import type { StatementPreview } from '../../domain/statement'
+import {
+  STATEMENT_KINDS, descriptionKey, isExcludedKind, type StatementItem, type StatementPreview,
+} from '../../domain/statement'
 import type { TransactionType } from '../../domain/transaction'
 import { IonIcon } from '../components/IonIcon'
 import { brl2 } from '../dashboard/format'
@@ -12,26 +14,70 @@ interface Props {
   gateway: StatementGateway
 }
 
-interface Row { include: boolean; categoryId: string; type: TransactionType }
+interface Row { include: boolean; categoryId: string; type: TransactionType; byAi: boolean; touched: boolean }
 
+const BATCH = 20
 const dateBr = (iso: string) => iso.split('-').reverse().join('/')
 
 /** Conferência do extrato: o usuário escolhe o que importar e ajusta categorias antes de gravar. */
 export function StatementReview({ preview, categories, gateway }: Props) {
-  // Duplicatas começam desmarcadas (provavelmente já foram lançadas à mão).
+  // Duplicatas e movimentações que não são gasto/receita (transferência, fatura, aplicação) começam desmarcadas.
   const [rows, setRows] = useState<Row[]>(() =>
-    preview.items.map((i) => ({ include: !i.duplicate, categoryId: i.categoryId ?? '', type: i.type })))
+    preview.items.map((i) => ({
+      include: !i.duplicate && !isExcludedKind(i.kind), categoryId: i.categoryId ?? '', type: i.type, byAi: false, touched: false,
+    })))
   const [state, setState] = useState<{ kind: 'idle' | 'saving' | 'done' | 'error'; text?: string }>({ kind: 'idle' })
 
+  // Descrições sem categoria (uma por grupo parecido) que a IA local vai tentar categorizar.
+  const aiGroups = useMemo(() => {
+    const groups = new Map<string, { description: string; type: TransactionType }>()
+    for (const item of preview.items) {
+      if (!item.needsAi || item.categoryId) continue
+      const key = `${item.type}:${descriptionKey(item.description)}`
+      if (!groups.has(key)) groups.set(key, { description: item.description, type: item.type })
+    }
+    return [...groups.entries()]
+  }, [preview])
+  const [ai, setAi] = useState<{ done: number; failed: string | null; running: boolean }>({ done: 0, failed: null, running: aiGroups.length > 0 })
+
+  useEffect(() => {
+    if (aiGroups.length === 0) return
+    let cancelled = false
+    void (async () => {
+      for (let start = 0; start < aiGroups.length; start += BATCH) {
+        const slice = aiGroups.slice(start, start + BATCH)
+        try {
+          const result = await gateway.categorize(slice.map(([, g]) => ({ description: g.description, type: g.type })))
+          if (cancelled) return
+          const found = new Map<string, string>()
+          slice.forEach(([key], idx) => { if (result[idx]?.categoryId) found.set(key, result[idx].categoryId as string) })
+          setRows((list) => list.map((row, i) => {
+            const item = preview.items[i]
+            const id = found.get(`${item.type}:${descriptionKey(item.description)}`)
+            return id && !row.touched && row.categoryId === '' ? { ...row, categoryId: id, byAi: true } : row
+          }))
+          setAi((s) => ({ ...s, done: Math.min(aiGroups.length, start + BATCH) }))
+        } catch (e) {
+          if (!cancelled) setAi((s) => ({ ...s, running: false, failed: e instanceof Error ? e.message : 'A IA não respondeu.' }))
+          return
+        }
+      }
+      if (!cancelled) setAi((s) => ({ ...s, running: false }))
+    })()
+    return () => { cancelled = true }
+  }, [aiGroups, gateway, preview])
+
   const picked = preview.items.filter((_, i) => rows[i].include)
-  const typeOf = (item: StatementPreview['items'][number]) => rows[preview.items.indexOf(item)].type
+  const typeOf = (item: StatementItem) => rows[preview.items.indexOf(item)].type
   const income = picked.filter((i) => typeOf(i) === 'Income').reduce((s, i) => s + i.amount, 0)
   const expense = picked.filter((i) => typeOf(i) === 'Expense').reduce((s, i) => s + i.amount, 0)
   const locked = state.kind === 'saving' || state.kind === 'done'
+  const excluded = preview.items.filter((i) => isExcludedKind(i.kind)).length
 
   function update(index: number, partial: Partial<Row>) {
     setRows((list) => list.map((r, i) => (i === index ? { ...r, ...partial } : r)))
   }
+  const setAll = (include: boolean) => setRows((list) => list.map((r) => ({ ...r, include })))
 
   async function confirm() {
     setState({ kind: 'saving' })
@@ -50,38 +96,55 @@ export function StatementReview({ preview, categories, gateway }: Props) {
     <div className="statement" aria-label="Conferência do extrato">
       <p className="statement__summary">
         {preview.items.length} lançamentos lidos
-        {preview.duplicates > 0 && <> · <strong>{preview.duplicates} possível(is) duplicata(s)</strong> (desmarcadas)</>}
+        {excluded > 0 && <> · <strong>{excluded}</strong> transferências, faturas e aplicações (desmarcadas)</>}
+        {preview.duplicates > 0 && <> · <strong>{preview.duplicates}</strong> possível(is) duplicata(s) (desmarcadas)</>}
         {preview.skipped > 0 && <> · {preview.skipped} linha(s) ignorada(s)</>}
       </p>
 
       {preview.warning && <p className="statement__warning" role="note"><IonIcon name="alert-circle-outline" /> {preview.warning}</p>}
+      {aiGroups.length > 0 && (
+        <p className="statement__ai" role="status">
+          {ai.running && <><span className="dots" aria-hidden="true" /> Categorizando com a IA do servidor… {ai.done}/{aiGroups.length}</>}
+          {!ai.running && !ai.failed && <><IonIcon name="sparkles-outline" /> Categorias sugeridas pela IA estão marcadas com "IA". Confira antes de importar.</>}
+          {ai.failed && <><IonIcon name="alert-circle-outline" /> {ai.failed} As linhas sem categoria ficam assim; você pode escolher manualmente.</>}
+        </p>
+      )}
+
+      <div className="statement__bulk">
+        <button type="button" className="btn btn--outline btn--small" disabled={locked} onClick={() => setAll(true)}>Marcar todas</button>
+        <button type="button" className="btn btn--outline btn--small" disabled={locked} onClick={() => setAll(false)}>Desmarcar todas</button>
+      </div>
 
       <ul className="statement__list">
         {preview.items.map((item, i) => {
           const row = rows[i]
           const options = categories.filter((c) => c.type === row.type)
+          const kindLabel = item.kind ? STATEMENT_KINDS[item.kind].label : null
           return (
-            <li key={`${item.date}-${i}`} className={`statement__item${rows[i].include ? '' : ' statement__item--off'}`}>
+            <li key={`${item.date}-${i}`} className={`statement__item${row.include ? '' : ' statement__item--off'}`}>
               <label className="statement__check">
-                <input type="checkbox" checked={rows[i].include} disabled={locked}
+                <input type="checkbox" checked={row.include} disabled={locked}
                   aria-label={`Importar ${item.description}`} onChange={(e) => update(i, { include: e.target.checked })} />
               </label>
               <div className="statement__main">
                 <span className="statement__desc">{item.description}</span>
                 <span className="statement__meta">
-                  {dateBr(item.date)}{item.duplicate && <em> · já lançado?</em>}
+                  {dateBr(item.date)}
+                  {item.duplicate && <em> · já lançado?</em>}
+                  {kindLabel && <em className="statement__kind"> · {kindLabel}</em>}
                 </span>
                 <div className="statement__controls">
-                <select aria-label={`Tipo de ${item.description}`} value={row.type} disabled={locked || !row.include}
-                  onChange={(e) => update(i, { type: e.target.value as TransactionType, categoryId: '' })}>
-                  <option value="Expense">Saída</option>
-                  <option value="Income">Entrada</option>
-                </select>
-                <select aria-label={`Categoria de ${item.description}`} value={rows[i].categoryId} disabled={locked || !rows[i].include}
-                  onChange={(e) => update(i, { categoryId: e.target.value })}>
-                  <option value="">Sem categoria</option>
-                  {options.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-                </select>
+                  <select aria-label={`Tipo de ${item.description}`} value={row.type} disabled={locked || !row.include}
+                    onChange={(e) => update(i, { type: e.target.value as TransactionType, categoryId: '', touched: true, byAi: false })}>
+                    <option value="Expense">Saída</option>
+                    <option value="Income">Entrada</option>
+                  </select>
+                  <select aria-label={`Categoria de ${item.description}`} value={row.categoryId} disabled={locked || !row.include}
+                    onChange={(e) => update(i, { categoryId: e.target.value, touched: true, byAi: false })}>
+                    <option value="">Sem categoria</option>
+                    {options.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                  </select>
+                  {row.byAi && <span className="statement__ai-chip" title="Sugerida pela IA">IA</span>}
                 </div>
               </div>
               <strong className={row.type === 'Income' ? 'statement__in' : 'statement__out'}>
