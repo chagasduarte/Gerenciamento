@@ -1,0 +1,40 @@
+/* Dicas de economia: cards escuros (#222933) com borda e selo coloridos por gravidade (sempre com ícone e texto). */
+.savings-wrap { min-height: 100%; color: #f5f6f8; }
+.savings__top-bar { position: sticky; top: 0; z-index: 20; background: #171d23; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.savings__header { max-width: 900px; margin: 0 auto; padding: 18px 14px; }
+.savings__header h1 { margin: 0; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; }
+.savings__intro { margin: 6px 0 0; color: #8fa0b1; font-size: 0.95rem; }
+.savings { max-width: 900px; margin: 0 auto; padding: 16px 14px 28px; }
+@media (min-width: 701px) { .savings { padding: 20px 28px 28px; } .savings__header { padding: 22px 28px; } }
+@media (max-width: 768px) { .savings { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); } }
+
+.savings__state { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 32px 20px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 18px; background: #222933; color: #8fa0b1; text-align: center; }
+.savings__state .ion-icon { font-size: 2rem; }
+.savings__state--error { color: #fca5a5; }
+
+.savings-summary { margin-bottom: 14px; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; background: #222933; }
+.savings-summary__month { margin: 0 0 10px; color: #8fa0b1; font-size: 0.85rem; }
+.savings-summary__month strong { color: #f5f6f8; }
+.savings-summary dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.savings-summary dt { color: #8fa0b1; font-size: 0.78rem; }
+.savings-summary dd { margin: 2px 0 0; font-size: 1.1rem; font-weight: 700; }
+.savings-summary .pos { color: #73c99f; }
+.savings-summary .neg { color: #f08072; }
+
+.savings__list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.tip { padding: 16px; border: 1px solid rgba(255, 255, 255, 0.06); border-left: 4px solid #8fa0b1; border-radius: 14px; background: #222933; }
+.tip--alert { border-left-color: #f08072; }
+.tip--attention { border-left-color: #f0c477; }
+.tip--info { border-left-color: #3880ff; }
+.tip--good { border-left-color: #73c99f; }
+.tip__head { display: flex; align-items: center; gap: 8px; font-size: 1.2rem; }
+.tip--alert .tip__head { color: #f08072; } .tip--attention .tip__head { color: #f0c477; } .tip--info .tip__head { color: #8fb6ff; } .tip--good .tip__head { color: #73c99f; }
+.tip__badge { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+.tip h2 { margin: 8px 0 6px; font-size: 1.05rem; }
+.tip p { margin: 0 0 8px; color: #cbd5e1; font-size: 0.92rem; line-height: 1.45; }
+.tip__saving { color: #f5f6f8 !important; }
+.tip__saving strong { color: #73c99f; }
+.tip__facts { display: grid; gap: 4px; margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.82rem; }
+.tip__facts div { display: flex; justify-content: space-between; gap: 12px; }
+.tip__facts dt { min-width: 0; overflow-wrap: anywhere; color: #8fa0b1; }
+.tip__facts dd { margin: 0; flex-shrink: 0; text-align: right; }
