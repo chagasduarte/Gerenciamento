@@ -25,6 +25,8 @@ export interface Transaction {
   recurrenceEnd: string | null
   /** Valor reservado antes da baixa, guardado quando o valor pago foi diferente. */
   plannedAmount: number | null
+  /** Saída gerada pela arrecadação de um objetivo. */
+  goalId: string | null
 }
 
 export interface TransactionTotals {

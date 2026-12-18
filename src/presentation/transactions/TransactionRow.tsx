@@ -47,6 +47,7 @@ export function TransactionRow({ tx, onOpen, onSettle, onEdit, onDelete, onSkip,
           {!tx.cardId && tx.isRecurring && (
             <span className="transaction__origin-badge"><IonIcon name="repeat-outline" /> Recorrente</span>
           )}
+          {tx.goalId && <span className="transaction__origin-badge"><IonIcon name="flag-outline" /> Objetivo</span>}
           {!pending && tx.plannedAmount !== null && <PlannedNote tx={tx} />}
           {tx.cardId && (
             <span className="transaction__card-badge">
@@ -75,13 +76,17 @@ export function TransactionRow({ tx, onOpen, onSettle, onEdit, onDelete, onSkip,
                 <IonIcon name="play-skip-forward-outline" />
               </button>
             )}
-            <button type="button" className="transaction__icon-btn" onClick={stop(onEdit)} aria-label={`Editar ${tx.description}`}>
-              <IonIcon name="create-outline" />
-            </button>
-            <button type="button" className="transaction__icon-btn transaction__icon-btn--danger" onClick={stop(onDelete)}
-              aria-label={`${tx.isRecurring ? 'Cancelar' : 'Excluir'} ${tx.description}`}>
-              <IonIcon name="trash-outline" />
-            </button>
+            {!(tx.goalId && !pending) && (
+              <>
+                <button type="button" className="transaction__icon-btn" onClick={stop(onEdit)} aria-label={`Editar ${tx.description}`}>
+                  <IonIcon name="create-outline" />
+                </button>
+                <button type="button" className="transaction__icon-btn transaction__icon-btn--danger" onClick={stop(onDelete)}
+                  aria-label={`${tx.isRecurring ? 'Cancelar' : 'Excluir'} ${tx.description}`}>
+                  <IonIcon name="trash-outline" />
+                </button>
+              </>
+            )}
             <button type="button" className="transaction__more-btn" onClick={stop(onMore)} aria-label={`Mais ações para ${tx.description}`}>
               <IonIcon name="ellipsis-vertical" />
             </button>

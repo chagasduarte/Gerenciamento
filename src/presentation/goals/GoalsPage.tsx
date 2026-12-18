@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { GoalGateway } from '../../application/goalGateway'
-import { barWidth, goalStatus, monthYear, sortGoals, totals, type Goal, type SaveGoalInput } from '../../domain/goal'
+import { barWidth, dayMonth, goalStatus, monthYear, sortGoals, totals, type Goal, type SaveGoalInput } from '../../domain/goal'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { IonIcon } from '../components/IonIcon'
 import { Toast, type ToastMessage } from '../components/Toast'
 import { brl2 } from '../dashboard/format'
+import { CollectionModal } from './CollectionModal'
 import { ContributeModal } from './ContributeModal'
 import { GoalFormModal } from './GoalFormModal'
 import './goals.css'
@@ -19,6 +20,8 @@ export function GoalsPage({ gateway }: { gateway: GoalGateway }) {
   const [editing, setEditing] = useState<Goal | null>(null)
   const [contributing, setContributing] = useState<Goal | null>(null)
   const [deleting, setDeleting] = useState<Goal | null>(null)
+  const [collecting, setCollecting] = useState<Goal | null>(null)
+  const [pausing, setPausing] = useState<Goal | null>(null)
   const [saving, setSaving] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
   const [toast, setToast] = useState<ToastMessage | null>(null)
@@ -79,6 +82,35 @@ export function GoalsPage({ gateway }: { gateway: GoalGateway }) {
     }
   }
 
+  async function startCollecting(amount: number, day: number) {
+    if (!collecting) return
+    setSaving(true)
+    setFormError(null)
+    try {
+      const updated = await gateway.startCollecting(collecting.id, { amount, day })
+      setToast({ text: `Arrecadação iniciada: ${updated.pendingCount} saídas criadas em Lançamentos.`, tone: 'success' })
+      setCollecting(null)
+      refresh()
+    } catch (e) {
+      setFormError(message(e))
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function confirmPause() {
+    const goal = pausing
+    setPausing(null)
+    if (!goal) return
+    try {
+      await gateway.pauseCollecting(goal.id)
+      setToast({ text: 'Arrecadação pausada. As saídas pendentes foram removidas.', tone: 'success' })
+      refresh()
+    } catch (e) {
+      setToast({ text: message(e), tone: 'danger' })
+    }
+  }
+
   async function confirmDelete() {
     const goal = deleting
     setDeleting(null)
@@ -136,7 +168,8 @@ export function GoalsPage({ gateway }: { gateway: GoalGateway }) {
           <ul className="goals__list">
             {sorted.map((g) => (
               <GoalCard key={g.id} goal={g} onEdit={() => openEdit(g)} onDelete={() => setDeleting(g)}
-                onContribute={() => { setFormError(null); setContributing(g) }} />
+                onContribute={() => { setFormError(null); setContributing(g) }}
+                onCollect={() => { setFormError(null); setCollecting(g) }} onPause={() => setPausing(g)} />
             ))}
           </ul>
         )}
@@ -148,6 +181,10 @@ export function GoalsPage({ gateway }: { gateway: GoalGateway }) {
 
       <GoalFormModal open={formOpen} editing={editing} saving={saving} error={formError} onSave={(i) => void save(i)} onClose={closeForm} />
       <ContributeModal goal={contributing} saving={saving} error={formError} onConfirm={(a) => void contribute(a)} onClose={() => setContributing(null)} />
+      <CollectionModal goal={collecting} saving={saving} error={formError} onConfirm={(a, d) => void startCollecting(a, d)} onClose={() => setCollecting(null)} />
+      <ConfirmDialog open={pausing !== null} title="Pausar arrecadação?" cancelLabel="Voltar" confirmLabel="Pausar"
+        message={pausing ? `As ${pausing.pendingCount} saídas pendentes de "${pausing.name}" serão removidas de Lançamentos. O que já foi pago continua guardado.` : ''}
+        onConfirm={() => void confirmPause()} onCancel={() => setPausing(null)} />
       <ConfirmDialog open={deleting !== null} title="Excluir objetivo?" cancelLabel="Voltar"
         message={deleting ? `"${deleting.name}" e o histórico de quanto foi guardado serão removidos.` : ''}
         onConfirm={() => void confirmDelete()} onCancel={() => setDeleting(null)} />
@@ -156,7 +193,9 @@ export function GoalsPage({ gateway }: { gateway: GoalGateway }) {
   )
 }
 
-function GoalCard({ goal: g, onEdit, onDelete, onContribute }: { goal: Goal; onEdit(): void; onDelete(): void; onContribute(): void }) {
+function GoalCard({ goal: g, onEdit, onDelete, onContribute, onCollect, onPause }: {
+  goal: Goal; onEdit(): void; onDelete(): void; onContribute(): void; onCollect(): void; onPause(): void
+}) {
   const status = goalStatus(g)
   return (
     <li className="goal" data-status={status}>
@@ -193,10 +232,23 @@ function GoalCard({ goal: g, onEdit, onDelete, onContribute }: { goal: Goal; onE
         </p>
       )}
 
+      {g.collecting && (
+        <p className="goal__collecting" role="status">
+          <IonIcon name="repeat-outline" /> Arrecadando <strong>{brl2.format(g.collectingAmount)}/mês</strong>
+          {g.nextDueDate && <> · próxima em <strong>{dayMonth(g.nextDueDate)}</strong></>} · {g.pendingCount} {g.pendingCount === 1 ? 'saída pendente' : 'saídas pendentes'}
+        </p>
+      )}
+
       {status !== 'done' && (
-        <button type="button" className="btn btn--outline btn--small goal__save" onClick={onContribute}>
-          <IonIcon name="add-outline" /> Guardar dinheiro
-        </button>
+        <div className="goal__buttons">
+          {g.collecting
+            ? <button type="button" className="btn btn--outline btn--small goal__pause" onClick={onPause}><IonIcon name="pause-outline" /> Pausar</button>
+            : status !== 'overdue' && <button type="button" className="btn btn--success btn--small" onClick={onCollect}><IonIcon name="play-outline" /> Iniciar arrecadação</button>}
+          {g.collecting && <button type="button" className="btn btn--outline btn--small" onClick={onCollect}>Recalcular</button>}
+          <button type="button" className="btn btn--outline btn--small goal__save" onClick={onContribute}>
+            <IonIcon name="add-outline" /> Guardar dinheiro
+          </button>
+        </div>
       )}
     </li>
   )

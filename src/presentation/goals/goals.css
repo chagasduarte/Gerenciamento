@@ -46,3 +46,9 @@
 .goal-form__row { display: flex; gap: 1rem; }
 .goal-form__row .form-group { flex: 1; min-width: 0; }
 @media (max-width: 576px) { .goal-form__row { flex-direction: column; gap: 0; } }
+
+.goal__buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.goal__buttons .btn { margin-top: 0; }
+.goal__collecting { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 0 0 6px; padding: 8px 10px; border-radius: 10px; background: rgba(45, 211, 111, 0.1); color: #73c99f; font-size: 0.82rem; }
+.goal__collecting strong { color: #f5f6f8; }
+.goal__pause { border-color: #f0c477; color: #f0c477; }

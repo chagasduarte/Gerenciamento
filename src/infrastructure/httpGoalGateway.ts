@@ -21,5 +21,7 @@ export const httpGoalGateway: GoalGateway = {
   create: (input) => send<Goal>('/api/goals', json('POST', input)),
   update: (id, input) => send<Goal>(`/api/goals/${id}`, json('PUT', input)),
   contribute: (id, amount) => send<Goal>(`/api/goals/${id}/contributions`, json('POST', { amount })),
+  startCollecting: (id, input) => send<Goal>(`/api/goals/${id}/collecting/start`, json('POST', input)),
+  pauseCollecting: (id) => send<Goal>(`/api/goals/${id}/collecting/pause`, { method: 'POST' }),
   remove: (id) => send<void>(`/api/goals/${id}`, { method: 'DELETE' }),
 }
