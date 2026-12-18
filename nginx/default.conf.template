@@ -10,6 +10,11 @@ server {
     proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
   }
 
+  # O service worker e o manifest nunca podem ficar em cache, senão o app não recebe atualizações.
+  location ~ ^/(sw\.js|registerSW\.js|manifest\.webmanifest|workbox-.*\.js)$ {
+    add_header Cache-Control "no-cache";
+  }
+
   location /assets/ {
     expires 1y;
     add_header Cache-Control "public, immutable";
