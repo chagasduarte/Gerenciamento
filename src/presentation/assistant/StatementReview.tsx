@@ -26,7 +26,9 @@ export function StatementReview({ preview, categories, gateway }: Props) {
     preview.items.map((i) => ({
       include: !i.duplicate && !isExcludedKind(i.kind), categoryId: i.categoryId ?? '', type: i.type, byAi: false, touched: false,
     })))
-  const [state, setState] = useState<{ kind: 'idle' | 'saving' | 'done' | 'error'; text?: string }>({ kind: 'idle' })
+  // saving = entregando à fila; waiting = na fila/gravando (acompanhando o recibo); done/error = fim.
+  const [state, setState] = useState<{ kind: 'idle' | 'saving' | 'waiting' | 'done' | 'error'; text?: string }>({ kind: 'idle' })
+  const [jobId, setJobId] = useState<string | null>(null)
 
   // Descrições sem categoria (uma por grupo parecido) que a IA local vai tentar categorizar.
   const aiGroups = useMemo(() => {
@@ -67,11 +69,41 @@ export function StatementReview({ preview, categories, gateway }: Props) {
     return () => { cancelled = true }
   }, [aiGroups, gateway, preview])
 
+  // Acompanha a importação até a API terminar de gravar. Falhas passageiras de rede não interrompem o acompanhamento.
+  useEffect(() => {
+    if (!jobId) return
+    let cancelled = false
+    let timer: ReturnType<typeof setTimeout>
+    const startedAt = Date.now()
+    const poll = async () => {
+      try {
+        const job = await gateway.job(jobId)
+        if (cancelled) return
+        if (job.status === 'Completed') {
+          setState({ kind: 'done', text: `${job.processed} ${job.processed === 1 ? 'lançamento importado' : 'lançamentos importados'}.` })
+          return
+        }
+        if (job.status === 'Failed') {
+          setState({ kind: 'error', text: job.error ?? 'A importação falhou. Nenhum lançamento foi gravado.' })
+          return
+        }
+      } catch { /* tenta de novo no próximo ciclo */ }
+      if (cancelled) return
+      if (Date.now() - startedAt > 180_000) {
+        setState({ kind: 'done', text: 'A importação continua em segundo plano e será concluída em instantes.' })
+        return
+      }
+      timer = setTimeout(() => void poll(), 1200)
+    }
+    timer = setTimeout(() => void poll(), 600)
+    return () => { cancelled = true; clearTimeout(timer) }
+  }, [jobId, gateway])
+
   const picked = preview.items.filter((_, i) => rows[i].include)
   const typeOf = (item: StatementItem) => rows[preview.items.indexOf(item)].type
   const income = picked.filter((i) => typeOf(i) === 'Income').reduce((s, i) => s + i.amount, 0)
   const expense = picked.filter((i) => typeOf(i) === 'Expense').reduce((s, i) => s + i.amount, 0)
-  const locked = state.kind === 'saving' || state.kind === 'done'
+  const locked = state.kind === 'saving' || state.kind === 'waiting' || state.kind === 'done'
   const excluded = preview.items.filter((i) => isExcludedKind(i.kind)).length
 
   function update(index: number, partial: Partial<Row>) {
@@ -82,11 +114,12 @@ export function StatementReview({ preview, categories, gateway }: Props) {
   async function confirm() {
     setState({ kind: 'saving' })
     try {
-      const created = await gateway.import(picked.map((item) => ({
+      const job = await gateway.import(picked.map((item) => ({
         type: typeOf(item), description: item.description, amount: item.amount, date: item.date,
         categoryId: rows[preview.items.indexOf(item)].categoryId || null,
       })))
-      setState({ kind: 'done', text: `${created} ${created === 1 ? 'lançamento importado' : 'lançamentos importados'}.` })
+      setState({ kind: 'waiting' })
+      setJobId(job.id)
     } catch (e) {
       setState({ kind: 'error', text: e instanceof Error ? e.message : 'Não foi possível importar.' })
     }
@@ -161,8 +194,11 @@ export function StatementReview({ preview, categories, gateway }: Props) {
           <p className="suggestion__ok"><IonIcon name="checkmark-circle-outline" /> {state.text} Veja em <a href="/lancamentos">Lançamentos</a>.</p>
         ) : (
           <button type="button" className="sg-btn" disabled={locked || picked.length === 0} onClick={() => void confirm()}>
-            {state.kind === 'saving' ? 'Importando...' : `Importar ${picked.length} lançamento(s)`}
+            {state.kind === 'saving' ? 'Enviando...' : `Importar ${picked.length} lançamento(s)`}
           </button>
+        )}
+        {state.kind === 'waiting' && (
+          <p className="statement__ai" role="status"><span className="dots" aria-hidden="true" /> Importação na fila de processamento. Seus lançamentos estão sendo gravados com segurança; pode acompanhar aqui.</p>
         )}
         {state.kind === 'error' && <p className="sg-error" role="alert">{state.text}</p>}
       </div>

@@ -49,6 +49,15 @@ export interface StatementImportItem {
   categoryId: string | null
 }
 
+/** Recibo da importação: ela vai para uma fila e é gravada em segundo plano pela API. */
+export interface ImportJob {
+  id: string
+  status: 'Queued' | 'Processing' | 'Completed' | 'Failed'
+  total: number
+  processed: number
+  error?: string | null
+}
+
 export const MAX_CSV_BYTES = 1_000_000
 export const MAX_PDF_BYTES = 10_000_000
 
