@@ -23,6 +23,8 @@ export interface Transaction {
   isRecurring: boolean
   recurrenceId: string | null
   recurrenceEnd: string | null
+  /** Valor reservado antes da baixa, guardado quando o valor pago foi diferente. */
+  plannedAmount: number | null
 }
 
 export interface TransactionTotals {

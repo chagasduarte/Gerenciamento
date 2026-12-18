@@ -17,6 +17,7 @@ import { IonIcon } from '../components/IonIcon'
 import { Toast, type ToastMessage } from '../components/Toast'
 import { brl2 } from '../dashboard/format'
 import { MonthSelector } from '../dashboard/MonthSelector'
+import { SettleModal } from './SettleModal'
 import { TransactionFormModal } from './TransactionFormModal'
 import { TransactionRow } from './TransactionRow'
 import './transactions.css'
@@ -126,13 +127,32 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
     }
   }
 
-  async function settle(tx: Transaction) {
+  const [settling, setSettling] = useState<Transaction | null>(null)
+  const [settleBusy, setSettleBusy] = useState(false)
+  const [settleError, setSettleError] = useState<string | null>(null)
+
+  function settle(tx: Transaction) {
+    setSettleError(null)
+    setSettling(tx)
+  }
+
+  async function confirmSettle(amount: number) {
+    if (!settling) return
+    setSettleBusy(true)
+    setSettleError(null)
     try {
-      await gateway.settle(tx.id)
-      setToast({ text: 'Lançamento marcado como pago!', tone: 'success' })
+      await gateway.settle(settling.id, amount)
+      const diff = settling.amount - amount
+      const text = diff === 0 ? 'Lançamento marcado como pago!'
+        : settling.type === 'Expense' && diff > 0 ? `Pago! Você economizou ${brl2.format(diff)}.`
+        : 'Lançamento marcado como pago com o valor informado.'
+      setSettling(null)
+      setToast({ text, tone: 'success' })
       refresh()
     } catch (e) {
-      setToast({ text: message(e, 'Erro ao efetivar lançamento.'), tone: 'danger' })
+      setSettleError(message(e, 'Erro ao efetivar lançamento.'))
+    } finally {
+      setSettleBusy(false)
     }
   }
 
@@ -293,6 +313,8 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
           : `Deseja realmente excluir "${pendingDelete.description}"?`) : ''}
         confirmLabel={pendingDelete?.isRecurring ? 'Cancelar conta' : 'Excluir'} cancelLabel={pendingDelete?.isRecurring ? 'Voltar' : 'Cancelar'}
         onConfirm={() => void confirmDelete()} onCancel={() => setPendingDelete(null)} />
+      <SettleModal tx={settling} saving={settleBusy} error={settleError} onConfirm={(a) => void confirmSettle(a)} onClose={() => setSettling(null)} />
+
       <ConfirmDialog open={pendingSkip !== null} title="Pular este mês?"
         message={pendingSkip ? `"${pendingSkip.description}" não será considerada neste mês. As próximas ocorrências continuam.` : ''}
         confirmLabel="Pular" cancelLabel="Voltar"

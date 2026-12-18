@@ -144,3 +144,7 @@
   .tx-row { grid-template-columns: 1fr; gap: 0.75rem; }
 }
 .tx-input input:focus-visible, .tx-input select:focus-visible { outline: none; }
+
+.transaction__planned { display: inline-flex; align-items: center; gap: 4px; font-size: 0.74rem; font-weight: 600; }
+.transaction__planned--good { color: #73c99f; }
+.transaction__planned--bad { color: #f0c477; }

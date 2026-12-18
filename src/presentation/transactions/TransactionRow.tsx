@@ -47,6 +47,7 @@ export function TransactionRow({ tx, onOpen, onSettle, onEdit, onDelete, onSkip,
           {!tx.cardId && tx.isRecurring && (
             <span className="transaction__origin-badge"><IonIcon name="repeat-outline" /> Recorrente</span>
           )}
+          {!pending && tx.plannedAmount !== null && <PlannedNote tx={tx} />}
           {tx.cardId && (
             <span className="transaction__card-badge">
               <IonIcon name="card-outline" /> {tx.cardName ?? 'Cartão'}
@@ -88,5 +89,18 @@ export function TransactionRow({ tx, onOpen, onSettle, onEdit, onDelete, onSkip,
         )}
       </div>
     </article>
+  )
+}
+
+/** Compara o programado com o realmente pago: para despesa, pagar menos é economia; para entrada, receber menos é falta. */
+function PlannedNote({ tx }: { tx: Transaction }) {
+  const diff = (tx.plannedAmount ?? tx.amount) - tx.amount // programado − real
+  const good = tx.type === 'Expense' ? diff > 0 : diff < 0
+  const word = tx.type === 'Expense' ? (diff > 0 ? 'Economizou' : 'Pagou a mais') : (diff < 0 ? 'Recebeu a mais' : 'Recebeu a menos')
+  return (
+    <span className={`transaction__planned transaction__planned--${good ? 'good' : 'bad'}`}
+      title={`Programado ${brl2.format(tx.plannedAmount ?? 0)}`}>
+      <IonIcon name={good ? 'trending-down-outline' : 'trending-up-outline'} /> {word} {brl2.format(Math.abs(diff))} (programado {brl2.format(tx.plannedAmount ?? 0)})
+    </span>
   )
 }
