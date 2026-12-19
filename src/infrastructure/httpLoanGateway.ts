@@ -20,6 +20,7 @@ export const httpLoanGateway: LoanGateway = {
   list: () => send<Loan[]>('/api/loans'),
   get: (id) => send<LoanDetail>(`/api/loans/${id}`),
   create: (input) => send<LoanDetail>('/api/loans', post(input)),
+  remove: (id) => send<void>(`/api/loans/${id}`, { method: 'DELETE' }),
   pay: (loanId, installmentId, input) =>
     send<LoanDetail>(`/api/loans/${loanId}/installments/${installmentId}/pay`, post(input)),
 }

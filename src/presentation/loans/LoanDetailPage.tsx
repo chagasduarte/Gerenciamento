@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import type { LoanGateway } from '../../application/loanGateway'
 import { formatDate, progress, type LoanDetail, type LoanInstallment } from '../../domain/loan'
+import { ConfirmDialog } from '../components/ConfirmDialog'
 import { IonIcon } from '../components/IonIcon'
 import { Toast, type ToastMessage } from '../components/Toast'
 import { brl2, pct } from '../dashboard/format'
@@ -10,6 +11,8 @@ import './loans.css'
 
 export function LoanDetailPage({ gateway }: { gateway: LoanGateway }) {
   const { id = '' } = useParams()
+  const navigate = useNavigate()
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
   const [reload, setReload] = useState(0)
   const key = `${id}-${reload}`
   const [result, setResult] = useState<{ key: string; data: LoanDetail | null; error: string | null } | null>(null)
@@ -52,6 +55,16 @@ export function LoanDetailPage({ gateway }: { gateway: LoanGateway }) {
     }
   }
 
+  async function confirmDelete() {
+    setConfirmingDelete(false)
+    try {
+      await gateway.remove(id)
+      navigate('/emprestimos', { replace: true })
+    } catch (e) {
+      setToast({ text: e instanceof Error ? e.message : 'Não foi possível excluir o empréstimo.', tone: 'danger' })
+    }
+  }
+
   const prog = data ? progress(data.installments) : null
 
   return (
@@ -62,9 +75,17 @@ export function LoanDetailPage({ gateway }: { gateway: LoanGateway }) {
             <Link to="/emprestimos" className="loans__back" aria-label="Voltar para empréstimos"><IonIcon name="arrow-back-outline" /></Link>
             <h1>Gestão do Empréstimo</h1>
           </div>
-          <button type="button" className="icon-btn loans__refresh" onClick={refresh} aria-label="Recarregar" title="Recarregar">
-            <IonIcon name="refresh-outline" />
-          </button>
+          <div className="loans__header-actions">
+            {data && (
+              <button type="button" className="icon-btn icon-btn--danger" onClick={() => setConfirmingDelete(true)}
+                aria-label={`Excluir empréstimo ${data.loan.institution}`} title="Excluir empréstimo">
+                <IonIcon name="trash-outline" />
+              </button>
+            )}
+            <button type="button" className="icon-btn loans__refresh" onClick={refresh} aria-label="Recarregar" title="Recarregar">
+              <IonIcon name="refresh-outline" />
+            </button>
+          </div>
         </header>
       </div>
 
@@ -174,6 +195,9 @@ export function LoanDetailPage({ gateway }: { gateway: LoanGateway }) {
 
       <PayInstallmentModal installment={paying} saving={saving} error={payError}
         onConfirm={(d, m) => void confirmPay(d, m)} onClose={() => setPaying(null)} />
+      <ConfirmDialog open={confirmingDelete} title="Excluir empréstimo?" cancelLabel="Voltar"
+        message={data ? `O contrato com ${data.loan.institution}, as parcelas e o histórico de pagamentos serão removidos. As despesas de parcelas já pagas continuam em Lançamentos.` : ''}
+        onConfirm={() => void confirmDelete()} onCancel={() => setConfirmingDelete(false)} />
       <Toast toast={toast} onDone={() => setToast(null)} />
     </div>
   )
