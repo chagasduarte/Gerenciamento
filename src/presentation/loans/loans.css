@@ -116,3 +116,6 @@
 .installment__done .ion-icon { font-size: 20px; }
 
 .loans__header-actions { display: flex; align-items: center; gap: 4px; }
+
+.installment__due--paid { color: #73c99f; }
+.installment__due--paid strong { color: #f5f6f8; }

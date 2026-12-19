@@ -34,12 +34,12 @@ export function LoanDetailPage({ gateway }: { gateway: LoanGateway }) {
   const error = result?.key === key ? result.error : null
   const loading = result?.key !== key && !data
 
-  async function confirmPay(discount: number, method: string) {
+  async function confirmPay(discount: number, method: string, paymentDate: string) {
     if (!paying) return
     setSaving(true)
     setPayError(null)
     try {
-      await gateway.pay(id, paying.id, { discount, method })
+      await gateway.pay(id, paying.id, { discount, method, paymentDate })
       setToast({
         text: discount > 0
           ? `Parcela #${paying.number} antecipada com sucesso! Economia de ${brl2.format(discount)} em juros.`
@@ -170,6 +170,9 @@ export function LoanDetailPage({ gateway }: { gateway: LoanGateway }) {
                           : <span className="badge badge--warning"><IonIcon name="time-outline" /> Pendente</span>}
                       </div>
                       <div className="installment__due"><IonIcon name="calendar-outline" /><span>Vencimento: <strong>{formatDate(p.dueDate)}</strong></span></div>
+                      {p.status === 'Paid' && p.paidAt && (
+                        <div className="installment__due installment__due--paid"><IonIcon name="checkmark-done-outline" /><span>Paga em: <strong>{formatDate(p.paidAt)}</strong>{p.amountPaid !== null && <> · {brl2.format(p.amountPaid)}</>}</span></div>
+                      )}
                       <div className="installment__breakdown">
                         <span>Amortização: <strong>{brl2.format(p.principal)}</strong></span>
                         <span>Juros Previstos: <strong className="installment__interest">{brl2.format(p.interest)}</strong></span>
@@ -194,7 +197,7 @@ export function LoanDetailPage({ gateway }: { gateway: LoanGateway }) {
       </section>
 
       <PayInstallmentModal installment={paying} saving={saving} error={payError}
-        onConfirm={(d, m) => void confirmPay(d, m)} onClose={() => setPaying(null)} />
+        onConfirm={(d, m, dt) => void confirmPay(d, m, dt)} onClose={() => setPaying(null)} />
       <ConfirmDialog open={confirmingDelete} title="Excluir empréstimo?" cancelLabel="Voltar"
         message={data ? `O contrato com ${data.loan.institution}, as parcelas e o histórico de pagamentos serão removidos. As despesas de parcelas já pagas continuam em Lançamentos.` : ''}
         onConfirm={() => void confirmDelete()} onCancel={() => setConfirmingDelete(false)} />

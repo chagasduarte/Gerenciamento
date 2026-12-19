@@ -22,6 +22,10 @@ export interface LoanInstallment {
   principal: number
   interest: number
   status: InstallmentStatus
+  /** Data em que a parcela foi paga (AAAA-MM-DD); nula se pendente. */
+  paidAt: string | null
+  /** Valor efetivamente pago (com desconto/multa); nulo se pendente. */
+  amountPaid: number | null
 }
 
 export interface LoanDetail {
@@ -44,6 +48,13 @@ export interface CreateLoanInput {
 export interface PayInstallmentInput {
   discount: number
   method: string
+  /** Data do pagamento (AAAA-MM-DD); omitida, vale hoje. */
+  paymentDate?: string
+}
+
+/** Hoje no fuso do usuário, como AAAA-MM-DD (para o campo de data e o limite máximo). */
+export function todayIso(now = new Date()): string {
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 }
 
 export function progress(installments: LoanInstallment[]) {
