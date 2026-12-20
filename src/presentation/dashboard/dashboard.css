@@ -107,16 +107,15 @@
 }
 
 @media (max-width: 640px) {
-  /* Um cartão por linha: os números ficam grandes e legíveis no celular. */
-  .metric-row { grid-template-columns: 1fr; }
-  .metric-card { margin: 5px 4px; padding: 4px 8px; height: auto; }
-  .metric-card__header { align-items: center; gap: 8px; padding: 14px 10px 6px; }
-  .metric-card__title { font-size: 0.85rem; line-height: 1.25; letter-spacing: 0.03em; }
-  .metric-card__content { gap: 10px; padding: 0 10px 14px; }
-  .metric-card__values { gap: 8px; }
-  .metric-card__amount { font-size: clamp(2.3rem, 11vw, 3rem); overflow-wrap: anywhere; }
-  .metric-card__target { font-size: 0.95rem; line-height: 1.35; overflow-wrap: anywhere; }
-  .metric-card__progress { height: 10px; }
+  /* Dois cartões por linha, compactos e com os elementos próximos; os números continuam grandes. */
+  .metric-card { margin: 4px; padding: 2px 4px; height: calc(100% - 8px); }
+  .metric-card__header { align-items: flex-start; gap: 6px; padding: 10px 8px 2px; }
+  .metric-card__title { font-size: 0.74rem; line-height: 1.2; letter-spacing: 0.02em; }
+  .metric-card__content { gap: 4px; padding: 0 8px 10px; }
+  .metric-card__values { gap: 2px; }
+  .metric-card__amount { font-size: clamp(1.5rem, 6.4vw, 1.95rem); line-height: 1.1; overflow-wrap: anywhere; }
+  .metric-card__target { font-size: 0.8rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .metric-card__progress { height: 8px; margin-top: 4px; }
 }
 
 @media (max-width: 600px) {
