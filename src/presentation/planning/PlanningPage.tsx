@@ -9,6 +9,7 @@ import { Toast, type ToastMessage } from '../components/Toast'
 import { brl2 } from '../dashboard/format'
 import { MonthSelector } from '../dashboard/MonthSelector'
 import { BudgetFormModal, type BudgetFormValue } from './BudgetFormModal'
+import { TemplatePanel } from './TemplatePanel'
 import './planning.css'
 
 const num0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 })
@@ -23,6 +24,7 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
     const now = new Date()
     return { month: now.getMonth() + 1, year: now.getFullYear() }
   })
+  const [mode, setMode] = useState<'month' | 'template'>('month')
   const [type, setType] = useState<BudgetType>('Expense')
   const [reload, setReload] = useState(0)
   const key = `${period.year}-${period.month}-${type}-${reload}`
@@ -34,7 +36,7 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
   const [form, setForm] = useState<FormState | null>(null)
   const [saving, setSaving] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
-  const [copying, setCopying] = useState(false)
+  const [applying, setApplying] = useState(false)
   const [pendingDelete, setPendingDelete] = useState<{ line: BudgetLine; label: string } | null>(null)
 
   useEffect(() => {
@@ -105,23 +107,26 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
     }
   }
 
-  async function copyPrevious() {
-    setCopying(true)
+  async function applyTemplate() {
+    setApplying(true)
     try {
-      const { copied, skipped } = await gateway.copyPreviousMonth(period.year, period.month)
-      const prev = new Date(period.year, period.month - 2, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })
-      if (copied === 0 && skipped === 0) setToast({ text: `Não há planejamento em ${prev} para copiar.`, tone: 'danger' })
-      else if (copied === 0) setToast({ text: 'O planejamento de ' + prev + ' já estava neste mês.', tone: 'success' })
-      else setToast({
-        text: `${copied} ${copied === 1 ? 'orçamento copiado' : 'orçamentos copiados'} de ${prev}`
-          + (skipped > 0 ? ` (${skipped} já existiam e foram mantidos).` : '.'),
-        tone: 'success',
-      })
+      const { copied, skipped } = await gateway.applyTemplate(period.year, period.month)
+      if (copied === 0 && skipped === 0) {
+        setToast({ text: 'O planejamento padrão está vazio. Cadastre-o na aba "Padrão".', tone: 'danger' })
+      } else if (copied === 0) {
+        setToast({ text: 'Este mês já tinha todo o planejamento padrão.', tone: 'success' })
+      } else {
+        setToast({
+          text: `${copied} ${copied === 1 ? 'orçamento aplicado' : 'orçamentos aplicados'} do padrão`
+            + (skipped > 0 ? ` (${skipped} já existiam e foram mantidos).` : '.'),
+          tone: 'success',
+        })
+      }
       refresh()
     } catch (e) {
       setToast({ text: message(e), tone: 'danger' })
     } finally {
-      setCopying(false)
+      setApplying(false)
     }
   }
 
@@ -144,22 +149,36 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
         <header className="plan-page__header">
           <div>
             <h1 id="plan-title">Planejamento</h1>
-            <p className="plan-page__intro">Orçamento do mês por categoria: planejado x realizado.</p>
+            <p className="plan-page__intro">
+              {mode === 'month' ? 'Orçamento do mês por categoria: planejado x realizado.' : 'Modelo de orçamento aplicado a cada mês.'}
+            </p>
           </div>
           <div className="plan-page__controls">
-            <button type="button" className="plan-page__copy-btn" disabled={copying} onClick={() => void copyPrevious()}>
-              <IonIcon name="copy-outline" /><span>{copying ? 'Copiando...' : 'Copiar mês anterior'}</span>
-            </button>
-            <button type="button" className="plan-page__add-btn" onClick={() => openNew()}>
-              <IonIcon name="add-outline" /><span>Novo orçamento</span>
-            </button>
-            <MonthSelector month={period.month} year={period.year}
-              onMonth={(month) => setPeriod((p) => ({ ...p, month }))} onPrev={() => shift(-1)} onNext={() => shift(1)} />
+            {mode === 'month' && (
+              <>
+                <button type="button" className="plan-page__copy-btn" disabled={applying} onClick={() => void applyTemplate()}>
+                  <IonIcon name="copy-outline" /><span>{applying ? 'Aplicando...' : 'Aplicar padrão'}</span>
+                </button>
+                <button type="button" className="plan-page__add-btn" onClick={() => openNew()}>
+                  <IonIcon name="add-outline" /><span>Novo orçamento</span>
+                </button>
+                <MonthSelector month={period.month} year={period.year}
+                  onMonth={(month) => setPeriod((p) => ({ ...p, month }))} onPrev={() => shift(-1)} onNext={() => shift(1)} />
+              </>
+            )}
           </div>
         </header>
       </div>
 
       <section className="plan-page" aria-labelledby="plan-title">
+        <div className="plan-segment plan-segment--mode" role="tablist" aria-label="Visão do planejamento">
+          {([['month', 'Mês'], ['template', 'Padrão']] as const).map(([value, label]) => (
+            <button key={value} type="button" role="tab" aria-selected={mode === value}
+              className={`plan-segment__button${mode === value ? ' plan-segment__button--active' : ''}`}
+              onClick={() => setMode(value)}>{label}</button>
+          ))}
+        </div>
+
         <div className="plan-segment" role="tablist" aria-label="Tipo de orçamento">
           {([['Expense', 'Despesas'], ['Income', 'Receitas']] as const).map(([value, label]) => (
             <button key={value} type="button" role="tab" aria-selected={type === value}
@@ -168,6 +187,9 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
           ))}
         </div>
 
+        {mode === 'template' && <TemplatePanel gateway={gateway} categories={categories} type={type} onToast={setToast} />}
+
+        {mode === 'month' && (<>
         <article className="plan-total" aria-label="Resumo do orçamento do mês">
           <div className="plan-total__row">
             <div><span>{isExpense ? 'Gasto' : 'Recebido'}</span><strong>{brl2.format(realized)}</strong></div>
@@ -209,7 +231,8 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
               <IonIcon name="pie-chart-outline" />
               <span>Nenhum orçamento de {isExpense ? 'despesas' : 'receitas'} para este mês.</span>
               <button type="button" className="link" onClick={() => openNew()}>Definir orçamento</button>
-              <button type="button" className="link" disabled={copying} onClick={() => void copyPrevious()}>Copiar do mês anterior</button>
+              <button type="button" className="link" disabled={applying} onClick={() => void applyTemplate()}>Aplicar padrão</button>
+              <button type="button" className="link" onClick={() => setMode('template')}>Cadastrar ou ajustar o padrão</button>
             </div>
           )}
 
@@ -224,11 +247,12 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
             </ul>
           )}
         </section>
+        </>)}
       </section>
 
-      <button type="button" className="plan-page__fab" aria-label="Novo orçamento" onClick={() => openNew()}>
+      {mode === 'month' && <button type="button" className="plan-page__fab" aria-label="Novo orçamento" onClick={() => openNew()}>
         <IonIcon name="add-outline" />
-      </button>
+      </button>}
 
       <BudgetFormModal open={form !== null} type={type} month={period.month} year={period.year} categories={categories}
         editing={form?.editing ?? null} presetCategoryId={form?.presetCategoryId ?? null}

@@ -65,3 +65,7 @@
 .cat__pendente { color: #8fa0b1; font-weight: 400; }
 
 .link { padding: 4px 0; border: none; background: none; color: #8fb6ff; font: inherit; font-size: inherit; text-decoration: underline; cursor: pointer; }
+
+.plan-segment--mode { margin-bottom: 10px; }
+.plan-page__add-btn--always { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: none; border-radius: 999px; background: #00ff88; color: #0c1218; font: inherit; font-weight: 700; cursor: pointer; }
+.cat__head--static { cursor: default; }

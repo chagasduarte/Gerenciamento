@@ -65,3 +65,23 @@ export function toRows(summary: BudgetSummary): BudgetRow[] {
 
 /** Largura da barra, limitada a 100%. */
 export const barWidth = (percent: number | null) => Math.max(0, Math.min(100, percent ?? 0))
+
+/** Planejamento padrão: o modelo aplicado a cada mês (sem realizado). */
+export interface BudgetTemplateCategory {
+  categoryId: string
+  name: string
+  planned: number
+  lines: BudgetLine[]
+}
+
+export interface BudgetTemplate {
+  type: BudgetType
+  total: number
+  categories: BudgetTemplateCategory[]
+}
+
+export interface TemplateItemInput {
+  categoryId: string
+  subcategoryId: string | null
+  amount: number
+}

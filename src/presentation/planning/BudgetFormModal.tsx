@@ -8,8 +8,9 @@ export interface BudgetFormValue { categoryId: string; subcategoryId: string | n
 interface Props {
   open: boolean
   type: BudgetType
-  month: number
-  year: number
+  /** Sem mês/ano o orçamento é do planejamento padrão. */
+  month?: number
+  year?: number
   categories: Category[]
   /** Linha em edição: só o valor muda; categoria e subcategoria definem a linha. */
   editing: { line: BudgetLine; categoryId: string; categoryName: string } | null
@@ -50,7 +51,7 @@ function Form({ type, month, year, categories, editing, presetCategoryId, saving
   return (
     <form onSubmit={submit} noValidate>
       <p className="hint">
-        {type === 'Expense' ? 'Teto de gastos' : 'Meta de receita'} para {month}/{year}.
+        {type === 'Expense' ? 'Teto de gastos' : 'Meta de receita'} {month && year ? `para ${month}/${year}` : 'do planejamento padrão, aplicado a cada mês'}.
       </p>
 
       <div className="form-group">
