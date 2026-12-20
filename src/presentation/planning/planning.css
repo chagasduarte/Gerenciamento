@@ -69,3 +69,13 @@
 .plan-segment--mode { margin-bottom: 10px; }
 .plan-page__add-btn--always { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: none; border-radius: 999px; background: #00ff88; color: #0c1218; font: inherit; font-weight: 700; cursor: pointer; }
 .cat__head--static { cursor: default; }
+
+.ai-plan__lines { list-style: none; margin: 0 0 12px; padding: 0; max-height: 46vh; overflow-y: auto; }
+.ai-plan__lines li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.ai-plan__lines li:first-child { border-top: none; }
+.ai-plan__lines label { display: flex; flex-direction: column; flex: 1; min-width: 0; font-weight: 600; }
+.ai-plan__lines label small { color: #8fa0b1; font-weight: 400; font-size: 0.75rem; }
+.ai-plan__lines input { width: 7.5rem; text-align: right; }
+.ai-plan__total { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 8px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.ai-plan__total small { color: #8fa0b1; font-weight: 400; }
+.ai-plan__total--over strong { color: #f08072; }

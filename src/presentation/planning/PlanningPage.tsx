@@ -9,6 +9,7 @@ import { Toast, type ToastMessage } from '../components/Toast'
 import { brl2 } from '../dashboard/format'
 import { MonthSelector } from '../dashboard/MonthSelector'
 import { BudgetFormModal, type BudgetFormValue } from './BudgetFormModal'
+import { AiPlanModal } from './AiPlanModal'
 import { TemplatePanel } from './TemplatePanel'
 import './planning.css'
 
@@ -38,6 +39,8 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
   const [formError, setFormError] = useState<string | null>(null)
   const [applying, setApplying] = useState(false)
   const [confirmSave, setConfirmSave] = useState(false)
+  const [aiOpen, setAiOpen] = useState(false)
+  const [templateVersion, setTemplateVersion] = useState(0)
   const [pendingDelete, setPendingDelete] = useState<{ line: BudgetLine; label: string } | null>(null)
 
   useEffect(() => {
@@ -131,6 +134,14 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
     }
   }
 
+  function aiSaved(count: number) {
+    setAiOpen(false)
+    setMode('template')
+    setType('Expense')
+    setTemplateVersion((n) => n + 1)
+    setToast({ text: `Planejamento padrão atualizado com ${count} ${count === 1 ? 'categoria' : 'categorias'}. Use "Aplicar padrão" nos meses.`, tone: 'success' })
+  }
+
   async function saveAsTemplate() {
     setConfirmSave(false)
     try {
@@ -167,6 +178,9 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
             </p>
           </div>
           <div className="plan-page__controls">
+            <button type="button" className="plan-page__copy-btn" onClick={() => setAiOpen(true)}>
+              <IonIcon name="sparkles-outline" /><span>Sugerir com IA</span>
+            </button>
             {mode === 'month' && (
               <>
                 <button type="button" className="plan-page__copy-btn" disabled={applying} onClick={() => void applyTemplate()}>
@@ -203,7 +217,7 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
           ))}
         </div>
 
-        {mode === 'template' && <TemplatePanel gateway={gateway} categories={categories} type={type} onToast={setToast} />}
+        {mode === 'template' && <TemplatePanel key={templateVersion} onSuggest={() => setAiOpen(true)} gateway={gateway} categories={categories} type={type} onToast={setToast} />}
 
         {mode === 'month' && (<>
         <article className="plan-total" aria-label="Resumo do orçamento do mês">
@@ -273,6 +287,7 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
       <BudgetFormModal open={form !== null} type={type} month={period.month} year={period.year} categories={categories}
         editing={form?.editing ?? null} presetCategoryId={form?.presetCategoryId ?? null}
         saving={saving} error={formError} onSave={(v) => void save(v)} onClose={() => setForm(null)} />
+      <AiPlanModal open={aiOpen} gateway={gateway} onClose={() => setAiOpen(false)} onSaved={aiSaved} />
       <ConfirmDialog open={confirmSave} title="Salvar como padrão?" confirmLabel="Salvar" cancelLabel="Voltar"
         message={`O planejamento padrão atual será substituído pelos orçamentos de ${new Date(period.year, period.month - 1, 1)
           .toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })} (despesas e receitas). Meses já preenchidos não mudam.`}

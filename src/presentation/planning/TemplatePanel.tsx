@@ -14,8 +14,8 @@ interface FormState {
 }
 
 /** Planejamento padrão: o modelo que "Aplicar padrão" copia para cada mês. */
-export function TemplatePanel({ gateway, categories, type, onToast }: {
-  gateway: BudgetGateway; categories: Category[]; type: BudgetType; onToast(t: ToastMessage): void
+export function TemplatePanel({ gateway, categories, type, onToast, onSuggest }: {
+  gateway: BudgetGateway; categories: Category[]; type: BudgetType; onToast(t: ToastMessage): void; onSuggest(): void
 }) {
   const [reload, setReload] = useState(0)
   const key = `${type}-${reload}`
@@ -109,6 +109,7 @@ export function TemplatePanel({ gateway, categories, type, onToast }: {
             <IonIcon name="albums-outline" />
             <span>Nenhum item no padrão de {isExpense ? 'despesas' : 'receitas'}.</span>
             <button type="button" className="link" onClick={() => openNew()}>Cadastrar primeiro item</button>
+            {isExpense && <button type="button" className="link" onClick={onSuggest}>Sugerir com IA</button>}
           </div>
         )}
 

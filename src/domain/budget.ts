@@ -85,3 +85,19 @@ export interface TemplateItemInput {
   subcategoryId: string | null
   amount: number
 }
+
+/** Sugestão da IA: percentuais já convertidos em valores pelo servidor; nada é gravado até o usuário aceitar. */
+export interface SuggestedBudgetLine {
+  categoryId: string
+  name: string
+  percent: number
+  amount: number
+}
+
+export interface BudgetPlanSuggestion {
+  income: number
+  total: number
+  unallocated: number
+  summary: string
+  lines: SuggestedBudgetLine[]
+}

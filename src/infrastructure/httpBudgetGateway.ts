@@ -1,6 +1,6 @@
 import { ApiError } from '../application/authGateway'
 import type { BudgetGateway } from '../application/budgetGateway'
-import type { BudgetLine, BudgetSummary, BudgetTemplate } from '../domain/budget'
+import type { BudgetLine, BudgetPlanSuggestion, BudgetSummary, BudgetTemplate } from '../domain/budget'
 
 async function send<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, {
@@ -23,6 +23,8 @@ export const httpBudgetGateway: BudgetGateway = {
     send<{ copied: number; skipped: number }>('/api/budgets/apply-template', json('POST', { year, month })),
   saveMonthAsTemplate: (year, month) =>
     send<{ saved: number }>('/api/budgets/template/from-month', json('POST', { year, month })),
+  suggestPlan: (income) => send<BudgetPlanSuggestion>('/api/budgets/ai-plan', json('POST', { income })),
+  replaceExpenseTemplate: (lines) => send<{ saved: number }>('/api/budgets/template/expenses', json('PUT', { lines })),
   template: (type) => send<BudgetTemplate>(`/api/budgets/template?type=${type}`),
   createTemplateItem: (input) => send<BudgetLine>('/api/budgets/template', json('POST', input)),
   updateTemplateItem: (id, amount) => send<void>(`/api/budgets/template/${id}`, json('PUT', { amount })),
