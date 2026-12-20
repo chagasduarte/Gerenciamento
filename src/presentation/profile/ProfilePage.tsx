@@ -60,7 +60,7 @@ function ProfileForm({ user }: { user: User }) {
             <span aria-hidden="true">{(user.name.trim()[0] ?? '?').toUpperCase()}</span>
           )}
         </div>
-        <p className="profile__hint">A foto vem da sua conta do GitHub.</p>
+        <p className="profile__hint">A foto vem da sua conta de login (GitHub ou Google).</p>
       </div>
 
       <form className="profile__form" onSubmit={onSubmit} noValidate>

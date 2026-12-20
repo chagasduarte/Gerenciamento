@@ -6,4 +6,4 @@ export interface User {
   registered: boolean
 }
 
-export type OAuthProvider = 'github'
+export type OAuthProvider = 'github' | 'google'
