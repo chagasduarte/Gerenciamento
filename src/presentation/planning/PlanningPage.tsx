@@ -34,6 +34,7 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
   const [form, setForm] = useState<FormState | null>(null)
   const [saving, setSaving] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
+  const [copying, setCopying] = useState(false)
   const [pendingDelete, setPendingDelete] = useState<{ line: BudgetLine; label: string } | null>(null)
 
   useEffect(() => {
@@ -104,6 +105,26 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
     }
   }
 
+  async function copyPrevious() {
+    setCopying(true)
+    try {
+      const { copied, skipped } = await gateway.copyPreviousMonth(period.year, period.month)
+      const prev = new Date(period.year, period.month - 2, 1).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })
+      if (copied === 0 && skipped === 0) setToast({ text: `Não há planejamento em ${prev} para copiar.`, tone: 'danger' })
+      else if (copied === 0) setToast({ text: 'O planejamento de ' + prev + ' já estava neste mês.', tone: 'success' })
+      else setToast({
+        text: `${copied} ${copied === 1 ? 'orçamento copiado' : 'orçamentos copiados'} de ${prev}`
+          + (skipped > 0 ? ` (${skipped} já existiam e foram mantidos).` : '.'),
+        tone: 'success',
+      })
+      refresh()
+    } catch (e) {
+      setToast({ text: message(e), tone: 'danger' })
+    } finally {
+      setCopying(false)
+    }
+  }
+
   async function confirmDelete() {
     const pending = pendingDelete
     setPendingDelete(null)
@@ -126,6 +147,9 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
             <p className="plan-page__intro">Orçamento do mês por categoria: planejado x realizado.</p>
           </div>
           <div className="plan-page__controls">
+            <button type="button" className="plan-page__copy-btn" disabled={copying} onClick={() => void copyPrevious()}>
+              <IonIcon name="copy-outline" /><span>{copying ? 'Copiando...' : 'Copiar mês anterior'}</span>
+            </button>
             <button type="button" className="plan-page__add-btn" onClick={() => openNew()}>
               <IonIcon name="add-outline" /><span>Novo orçamento</span>
             </button>
@@ -185,6 +209,7 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
               <IonIcon name="pie-chart-outline" />
               <span>Nenhum orçamento de {isExpense ? 'despesas' : 'receitas'} para este mês.</span>
               <button type="button" className="link" onClick={() => openNew()}>Definir orçamento</button>
+              <button type="button" className="link" disabled={copying} onClick={() => void copyPrevious()}>Copiar do mês anterior</button>
             </div>
           )}
 

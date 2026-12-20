@@ -19,6 +19,8 @@ const json = (method: string, body: unknown): RequestInit => ({ method, body: JS
 export const httpBudgetGateway: BudgetGateway = {
   summary: (year, month, type) => send<BudgetSummary>(`/api/budgets/summary?year=${year}&month=${month}&type=${type}`),
   create: (input) => send<BudgetLine>('/api/budgets', json('POST', input)),
+  copyPreviousMonth: (year, month) =>
+    send<{ copied: number; skipped: number }>('/api/budgets/copy-previous', json('POST', { year, month })),
   update: (id, amount) => send<void>(`/api/budgets/${id}`, json('PUT', { amount })),
   remove: (id) => send<void>(`/api/budgets/${id}`, { method: 'DELETE' }),
 }
