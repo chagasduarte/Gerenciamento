@@ -103,7 +103,7 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
       </div>
 
       <div className="chart-row">
-        <ReceitasDespesasChart revenues={revenueTotal} expenses={expenseTotal} accumulatedBalance={projected} />
+        <ReceitasDespesasChart revenues={revenueTotal} expenses={expenseTotal} previousSurplus={summary?.previousSurplus ?? 0} />
         <FluxoCaixaChart projection={projection} />
       </div>
 

@@ -7,17 +7,18 @@ Chart.register(PieController, ArcElement, Tooltip)
 interface Props {
   revenues: number
   expenses: number
-  accumulatedBalance: number
+  /** Soma das sobras de todos os meses anteriores. */
+  previousSurplus: number
 }
 
 /** Pizza "Relação Receitas vs Despesas do Mês" (Chart.js, mesmas cores do original). */
-export function ReceitasDespesasChart({ revenues, expenses, accumulatedBalance }: Props) {
+export function ReceitasDespesasChart({ revenues, expenses, previousSurplus }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const chart = useRef<Chart<'pie', number[], string>>(null)
   const revenuesRef = useRef(revenues)
 
   const monthlySurplus = revenues - expenses
-  const previousSurplus = accumulatedBalance - monthlySurplus
+  const accumulatedBalance = previousSurplus + monthlySurplus
   const commitment = revenues <= 0 ? (expenses > 0 ? 100 : 0) : (expenses / revenues) * 100
 
   useEffect(() => {
@@ -64,7 +65,7 @@ export function ReceitasDespesasChart({ revenues, expenses, accumulatedBalance }
       <div className="monthly-balance__overview">
         <div className="monthly-balance__summary monthly-balance__summary--surplus">
           <strong>{brl2.format(monthlySurplus)}</strong>
-          <span>Sobra até este mês</span>
+          <span>Sobra deste mês</span>
         </div>
         <div className="monthly-balance__chart">
           <canvas ref={canvas} role="img" aria-label="Gráfico de pizza comparando despesas e sobra deste mês" />

@@ -26,6 +26,8 @@ export interface MonthSummary {
   monthExpenses: number
   pendingExpenses: number
   projectedBalance: number
+  /** Soma das sobras (entradas − saídas) de todos os meses anteriores ao escolhido, de qualquer ano. */
+  previousSurplus: number
   expenses: ExpenseItem[]
 }
 
