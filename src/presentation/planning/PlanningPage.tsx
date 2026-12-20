@@ -37,6 +37,7 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
   const [saving, setSaving] = useState(false)
   const [formError, setFormError] = useState<string | null>(null)
   const [applying, setApplying] = useState(false)
+  const [confirmSave, setConfirmSave] = useState(false)
   const [pendingDelete, setPendingDelete] = useState<{ line: BudgetLine; label: string } | null>(null)
 
   useEffect(() => {
@@ -130,6 +131,18 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
     }
   }
 
+  async function saveAsTemplate() {
+    setConfirmSave(false)
+    try {
+      const { saved } = await gateway.saveMonthAsTemplate(period.year, period.month)
+      setToast(saved === 0
+        ? { text: 'Este mês não tem orçamento para salvar. O padrão foi mantido.', tone: 'danger' }
+        : { text: `Padrão atualizado com ${saved} ${saved === 1 ? 'orçamento' : 'orçamentos'} deste mês.`, tone: 'success' })
+    } catch (e) {
+      setToast({ text: message(e), tone: 'danger' })
+    }
+  }
+
   async function confirmDelete() {
     const pending = pendingDelete
     setPendingDelete(null)
@@ -158,6 +171,9 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
               <>
                 <button type="button" className="plan-page__copy-btn" disabled={applying} onClick={() => void applyTemplate()}>
                   <IonIcon name="copy-outline" /><span>{applying ? 'Aplicando...' : 'Aplicar padrão'}</span>
+                </button>
+                <button type="button" className="plan-page__copy-btn" onClick={() => setConfirmSave(true)}>
+                  <IonIcon name="bookmark-outline" /><span>Salvar este mês como padrão</span>
                 </button>
                 <button type="button" className="plan-page__add-btn" onClick={() => openNew()}>
                   <IonIcon name="add-outline" /><span>Novo orçamento</span>
@@ -257,6 +273,10 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
       <BudgetFormModal open={form !== null} type={type} month={period.month} year={period.year} categories={categories}
         editing={form?.editing ?? null} presetCategoryId={form?.presetCategoryId ?? null}
         saving={saving} error={formError} onSave={(v) => void save(v)} onClose={() => setForm(null)} />
+      <ConfirmDialog open={confirmSave} title="Salvar como padrão?" confirmLabel="Salvar" cancelLabel="Voltar"
+        message={`O planejamento padrão atual será substituído pelos orçamentos de ${new Date(period.year, period.month - 1, 1)
+          .toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })} (despesas e receitas). Meses já preenchidos não mudam.`}
+        onConfirm={() => void saveAsTemplate()} onCancel={() => setConfirmSave(false)} />
       <ConfirmDialog open={pendingDelete !== null} title="Excluir planejamento?" cancelLabel="Voltar"
         message={pendingDelete ? `O orçamento de "${pendingDelete.label}" neste mês será removido.` : ''}
         onConfirm={() => void confirmDelete()} onCancel={() => setPendingDelete(null)} />

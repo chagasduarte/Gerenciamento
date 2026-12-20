@@ -21,6 +21,8 @@ export const httpBudgetGateway: BudgetGateway = {
   create: (input) => send<BudgetLine>('/api/budgets', json('POST', input)),
   applyTemplate: (year, month) =>
     send<{ copied: number; skipped: number }>('/api/budgets/apply-template', json('POST', { year, month })),
+  saveMonthAsTemplate: (year, month) =>
+    send<{ saved: number }>('/api/budgets/template/from-month', json('POST', { year, month })),
   template: (type) => send<BudgetTemplate>(`/api/budgets/template?type=${type}`),
   createTemplateItem: (input) => send<BudgetLine>('/api/budgets/template', json('POST', input)),
   updateTemplateItem: (id, amount) => send<void>(`/api/budgets/template/${id}`, json('PUT', { amount })),
