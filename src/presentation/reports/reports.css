@@ -88,6 +88,15 @@
 .rep-doughnut__center span { font-size: 0.8rem; color: var(--rep-muted); }
 .rep-doughnut__center strong { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
 .rep-timeline { position: relative; height: 240px; }
+.rep-flow__legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px 12px; color: #c0c4ce; font-size: 0.78rem; }
+.rep-flow__legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.rep-flow__marker { display: inline-block; width: 9px; height: 9px; border-radius: 2px; }
+.rep-flow__marker--income { background: #56b68b; }
+.rep-flow__marker--expense { background: #f06a5b; }
+.rep-flow__marker--progress { width: 16px; height: 2px; border-radius: 0; background: #9fd2ff; }
+.rep-flow__chart { position: relative; height: 300px; transition: opacity 0.2s ease; }
+.rep-flow__chart--loading { opacity: 0.55; }
+@media (max-width: 600px) { .rep-card__header:has(.rep-flow__legend) { flex-direction: column; } .rep-flow__legend { justify-content: flex-start; } .rep-flow__chart { height: 260px; } }
 .rep-empty-chart { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; height: 180px; color: var(--rep-muted); }
 .rep-empty-chart .ion-icon { font-size: 2rem; color: #5b6b7c; }
 .rep-empty-chart p { margin: 0; font-size: 0.9rem; }

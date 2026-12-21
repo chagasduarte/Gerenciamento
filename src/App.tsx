@@ -50,7 +50,7 @@ export default function App() {
               <Route path="/emprestimos" element={<LoansPage gateway={httpLoanGateway} />} />
               <Route path="/emprestimos/:id" element={<LoanDetailPage gateway={httpLoanGateway} />} />
               <Route path="/objetivos" element={<GoalsPage gateway={httpGoalGateway} />} />
-              <Route path="/relatorios" element={<ReportsPage gateway={httpReportGateway} categoryGateway={httpCategoryGateway} />} />
+              <Route path="/relatorios" element={<ReportsPage gateway={httpReportGateway} categoryGateway={httpCategoryGateway} dashboardGateway={httpDashboardGateway} />} />
               <Route path="/assistente" element={<AssistantPage gateway={httpAiGateway} transactionGateway={httpTransactionGateway} categoryGateway={httpCategoryGateway} cardGateway={httpCardGateway} statementGateway={httpStatementGateway} />} />
               <Route path="/dicas" element={<SavingsPage gateway={httpInsightsGateway} />} />
               <Route path="/contas" element={<WealthPage gateway={httpWealthGateway} />} />

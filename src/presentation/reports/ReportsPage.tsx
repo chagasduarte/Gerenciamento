@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { CategoryGateway } from '../../application/categoryGateway'
+import type { DashboardGateway } from '../../application/dashboardGateway'
 import type { ReportGateway } from '../../application/reportGateway'
 import type { Category } from '../../domain/category'
 import {
@@ -9,6 +10,7 @@ import {
 import { IonIcon } from '../components/IonIcon'
 import { brl2 } from '../dashboard/format'
 import { MonthSelector } from '../dashboard/MonthSelector'
+import { CashFlowCard } from './CashFlowCard'
 import { DoughnutChart } from './DoughnutChart'
 import { TimelineChart } from './TimelineChart'
 import './reports.css'
@@ -23,7 +25,9 @@ const PERIODS: readonly { value: PeriodKind; label: string }[] = [
 
 const daysAgo = (n: number) => isoLocal(new Date(Date.now() - n * 86_400_000))
 
-export function ReportsPage({ gateway, categoryGateway }: { gateway: ReportGateway; categoryGateway: CategoryGateway }) {
+interface Props { gateway: ReportGateway; categoryGateway: CategoryGateway; dashboardGateway: DashboardGateway }
+
+export function ReportsPage({ gateway, categoryGateway, dashboardGateway }: Props) {
   const [today] = useState(() => isoLocal(new Date()))
   const [kind, setKind] = useState<ReportKind>('Expense')
   const [period, setPeriod] = useState<PeriodKind>('month')
@@ -83,6 +87,8 @@ export function ReportsPage({ gateway, categoryGateway }: { gateway: ReportGatew
     ? { total: 'Total gasto', category: 'Maior gasto', biggest: 'Maior despesa', series: 'Gastos', noun: 'despesa' }
     : { total: 'Total recebido', category: 'Maior fonte', biggest: 'Maior receita', series: 'Receitas', noun: 'receita' }
   const label = periodLabel(period, month, year, interval)
+  // O fluxo de caixa é anual: usa o ano do período em exibição (no intervalo livre, o ano em que ele termina).
+  const flowYear = period === 'custom' ? Number(interval.to.slice(0, 4)) : year
 
   const clearSelection = useCallback(() => { setSelected(null); setLimit(PAGE) }, [])
   const toggleCategory = useCallback((k: string) => { setSelected((cur) => (cur === k ? null : k)); setLimit(PAGE) }, [])
@@ -331,6 +337,8 @@ export function ReportsPage({ gateway, categoryGateway }: { gateway: ReportGatew
                 </div>
               </>
             )}
+
+            <CashFlowCard gateway={dashboardGateway} year={flowYear} />
           </div>
         )}
       </section>
