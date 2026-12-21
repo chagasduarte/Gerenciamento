@@ -95,11 +95,13 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
       <div className="metric-row">
         <MetricCard title="RECEBIMENTOS" icon={ArrowUp} currentAmount={revenueReceived} targetAmount={revenueTotal}
           descriptionLabel="recebidos de" backgroundColor="#709366" progressFillColor="#d1e2cb" />
+
         <MetricCard title="PROGRESSO DE DESPESAS" icon={Wallet} currentAmount={summary?.pendingExpenses ?? 0}
           targetAmount={expenseTotal} descriptionLabel="pendente de"
           backgroundColor="#506477" progressFillColor="#f5b5ab" />
-        <MetricCard title="SALDO PROJETADO" icon={Wallet} currentAmount={projected} targetAmount={revenueTotal}
-          descriptionLabel="projetado de" backgroundColor="#C69B5C" progressFillColor="#1A1A1A" />
+
+        <MetricCard title="SALDO RESTANTE" icon={Wallet} currentAmount={projected} targetAmount={revenueTotal}
+          descriptionLabel="sobrou de" backgroundColor="#C69B5C" progressFillColor="#1A1A1A" />
       </div>
 
       <div className="chart-row">
