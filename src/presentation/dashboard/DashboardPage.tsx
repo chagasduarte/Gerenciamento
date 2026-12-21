@@ -106,7 +106,6 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
 
       <div className="chart-row">
         <ReceitasDespesasChart revenues={revenueTotal} expenses={expenseTotal} previousSurplus={summary?.previousSurplus ?? 0} />
-        <FluxoCaixaChart projection={projection} />
       </div>
 
       <ExpensesCard items={summary?.expenses ?? []} period={`${MONTH_NAMES[period.month - 1]} ${period.year}`} loading={loading} />
