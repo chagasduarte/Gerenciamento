@@ -46,7 +46,6 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
 
   const loading = result?.key !== key
   const summary = result?.summary ?? null
-  const projection = result?.projection ?? []
   const error = loading ? null : result?.error ?? null
 
   const step = useCallback((delta: number) => {
