@@ -41,10 +41,10 @@
 .chart-row { display: grid; grid-template-columns: 1fr; align-items: stretch; }
 
 /* Pizza: Receitas vs Despesas */
-.monthly-balance, .cash-flow, .expenses-card { margin: 8px 0; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 20px; background: linear-gradient(145deg, #292e3a, #222731); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); color: #f5f6f8; }
+.monthly-balance, .category-chart, .expenses-card { margin: 8px 0; padding: 16px; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 20px; background: linear-gradient(145deg, #292e3a, #222731); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16); color: #f5f6f8; }
 .monthly-balance { display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
 .monthly-balance header { margin-bottom: 8px; }
-.monthly-balance h2, .cash-flow h2 { margin: 0; font-size: 1.1rem; font-weight: 650; line-height: 1.35; }
+.monthly-balance h2, .category-chart h2 { margin: 0; font-size: 1.1rem; font-weight: 650; line-height: 1.35; }
 .monthly-balance__overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 200px) minmax(0, 1fr); align-items: center; gap: 8px; flex: 1; min-height: 220px; }
 .monthly-balance__summary { display: flex; flex-direction: column; gap: 2px; }
 .monthly-balance__summary strong { font-size: 1.25rem; font-weight: 400; white-space: nowrap; }
@@ -63,15 +63,16 @@
 .monthly-balance__footer strong:first-of-type { color: #83bd78; font-weight: 400; }
 
 /* Fluxo de caixa */
-.cash-flow { display: flex; flex-direction: column; overflow: hidden; }
-.cash-flow__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
-.cash-flow__legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; color: #c0c4ce; font-size: 0.78rem; }
-.cash-flow__legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.cash-flow__marker { display: inline-block; width: 9px; height: 9px; border-radius: 2px; }
-.cash-flow__marker--income { background: #56b68b; }
-.cash-flow__marker--expense { background: #f06a5b; }
-.cash-flow__marker--progress { width: 16px; height: 2px; border-radius: 0; background: #9fd2ff; }
-.cash-flow__chart { position: relative; width: 100%; flex: 1; min-height: 280px; }
+.category-chart { display: flex; flex-direction: column; overflow: hidden; }
+.category-chart__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.category-chart__header p { margin: 2px 0 0; color: #aeb4c0; font-size: 0.85rem; }
+.category-chart__legend { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; color: #c0c4ce; font-size: 0.78rem; }
+.category-chart__legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.category-chart__marker { display: inline-block; width: 9px; height: 9px; border-radius: 2px; }
+.category-chart__marker--paid { background: #56b68b; }
+.category-chart__marker--pending { background: #f06a5b; }
+.category-chart__chart { position: relative; width: 100%; flex: 1; min-height: 280px; }
+.category-chart__empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: #aeb4c0; font-size: 0.9rem; }
 
 /* Despesas e obrigações */
 .expenses-card { margin-top: 0.5rem; padding: 20px 24px; }
@@ -119,7 +120,7 @@
 }
 
 @media (max-width: 600px) {
-  .monthly-balance, .cash-flow { padding: 14px 12px; }
+  .monthly-balance, .category-chart { padding: 14px 12px; }
   .monthly-balance__overview { grid-template-columns: 1fr 1fr; gap: 4px 12px; min-height: 0; padding: 12px 0 4px; }
   .monthly-balance__summary { grid-row: 1; }
   .monthly-balance__summary strong { font-size: 1.3rem; }
@@ -127,8 +128,8 @@
   .monthly-balance__summary--expenses { grid-column: 2; }
   .monthly-balance__chart { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: min(100%, 250px); }
   .monthly-balance__previous { flex-wrap: wrap; margin: 0 0 14px; }
-  .cash-flow__header { flex-direction: column; gap: 8px; }
-  .cash-flow__legend { justify-content: flex-start; gap: 10px; }
-  .cash-flow__chart { height: 260px; flex: none; }
+  .category-chart__header { flex-direction: column; gap: 8px; }
+  .category-chart__legend { justify-content: flex-start; gap: 10px; }
+  .category-chart__chart { height: 260px; flex: none; }
   .expenses-card { padding: 16px 14px; }
 }

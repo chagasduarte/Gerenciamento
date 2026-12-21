@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { DashboardGateway } from '../../application/dashboardGateway'
-import { MONTH_NAMES, type MonthProjection, type MonthSummary } from '../../domain/dashboard'
+import { MONTH_NAMES, type MonthSummary } from '../../domain/dashboard'
+import { CategorySpendChart } from './CategorySpendChart'
 import { ExpensesCard } from './ExpensesCard'
 import { MetricCard } from './MetricCard'
 import { MonthSelector } from './MonthSelector'
@@ -29,16 +30,15 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
   const [result, setResult] = useState<{
     key: string
     summary: MonthSummary | null
-    projection: MonthProjection[]
     error: string | null
   } | null>(null)
 
   useEffect(() => {
     let cancelled = false
-    Promise.all([gateway.summary(period.year, period.month), gateway.projection(period.year)])
-      .then(([summary, projection]) => !cancelled && setResult({ key, summary, projection, error: null }))
+    gateway.summary(period.year, period.month)
+      .then((summary) => !cancelled && setResult({ key, summary, error: null }))
       .catch((e) => !cancelled && setResult((r) => ({
-        key, summary: r?.summary ?? null, projection: r?.projection ?? [],
+        key, summary: r?.summary ?? null,
         error: e instanceof Error ? e.message : 'Erro ao carregar dados do dashboard.',
       })))
     return () => { cancelled = true }
@@ -104,6 +104,7 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
 
       <div className="chart-row">
         <ReceitasDespesasChart revenues={revenueTotal} expenses={expenseTotal} previousSurplus={summary?.previousSurplus ?? 0} />
+        <CategorySpendChart items={summary?.expenses ?? []} />
       </div>
 
       <ExpensesCard items={summary?.expenses ?? []} period={`${MONTH_NAMES[period.month - 1]} ${period.year}`} loading={loading} />
