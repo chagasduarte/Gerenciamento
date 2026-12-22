@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { DashboardGateway } from '../../application/dashboardGateway'
+import { usePeriod } from '../../application/period'
 import { MONTH_NAMES, type MonthSummary } from '../../domain/dashboard'
 import { CategorySpendChart } from './CategorySpendChart'
 import { ExpensesCard } from './ExpensesCard'
@@ -23,10 +24,7 @@ const Wallet = (
 const round2 = (n: number) => Math.round(n * 100) / 100
 
 export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
-  const [period, setPeriod] = useState(() => {
-    const now = new Date()
-    return { month: now.getMonth() + 1, year: now.getFullYear() }
-  })
+  const [period, setPeriod] = usePeriod()
   const [reload, setReload] = useState(0)
   const key = `${period.year}-${period.month}-${reload}`
   // O resultado guarda a chave que o originou: "carregando" é derivado (chave pedida ≠ chave carregada).
@@ -56,7 +54,7 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
       const index = year * 12 + (month - 1) + delta
       return { year: Math.floor(index / 12), month: (index % 12) + 1 }
     })
-  }, [])
+  }, [setPeriod])
 
   const revenueTotal = summary?.monthIncome ?? 0
   // Recebido de verdade no mês: o que já foi dado como pago. Sem pendência, é o total; sem nada pago, é zero.

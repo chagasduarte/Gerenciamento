@@ -1,5 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { AuthProvider } from './application/AuthContext'
+import { PeriodProvider } from './application/PeriodProvider'
 import { httpAuthGateway } from './infrastructure/httpAuthGateway'
 import { AppLayout } from './presentation/layout/AppLayout'
 import { RequireAuth } from './presentation/components/RequireAuth'
@@ -35,6 +36,7 @@ import { LoginPage } from './presentation/pages/LoginPage'
 export default function App() {
   return (
     <AuthProvider gateway={httpAuthGateway}>
+      <PeriodProvider>
       <BrowserRouter>
         <Routes>
           <Route path="/login" element={<LoginPage />} />
@@ -60,6 +62,7 @@ export default function App() {
           </Route>
         </Routes>
       </BrowserRouter>
+      </PeriodProvider>
     </AuthProvider>
   )
 }

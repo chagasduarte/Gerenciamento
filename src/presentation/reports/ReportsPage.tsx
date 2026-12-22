@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { CategoryGateway } from '../../application/categoryGateway'
+import { usePeriod } from '../../application/period'
 import type { DashboardGateway } from '../../application/dashboardGateway'
 import type { ReportGateway } from '../../application/reportGateway'
 import type { Category } from '../../domain/category'
@@ -31,8 +32,7 @@ export function ReportsPage({ gateway, categoryGateway, dashboardGateway }: Prop
   const [today] = useState(() => isoLocal(new Date()))
   const [kind, setKind] = useState<ReportKind>('Expense')
   const [period, setPeriod] = useState<PeriodKind>('month')
-  const [month, setMonth] = useState(() => new Date().getMonth() + 1)
-  const [year, setYear] = useState(() => new Date().getFullYear())
+  const [{ month, year }, setPeriodYm] = usePeriod()
   const [draft, setDraft] = useState<Interval>(() => ({ from: daysAgo(29), to: isoLocal(new Date()) }))
   const [custom, setCustom] = useState<Interval>(draft)
   const [selected, setSelected] = useState<string | null>(null)
@@ -98,7 +98,7 @@ export function ReportsPage({ gateway, categoryGateway, dashboardGateway }: Prop
   function changeKind(next: ReportKind) { if (next !== kind) { setKind(next); clearSelection() } }
   function shiftMonth(delta: number) {
     const d = new Date(year, month - 1 + delta, 1)
-    setYear(d.getFullYear()); setMonth(d.getMonth() + 1); clearSelection()
+    setPeriodYm({ year: d.getFullYear(), month: d.getMonth() + 1 }); clearSelection()
   }
   function applyInterval(next: Interval) { setDraft(next); setCustom(next); clearSelection() }
   function preset(days: number) { applyInterval({ from: daysAgo(days - 1), to: isoLocal(new Date()) }) }
@@ -122,14 +122,14 @@ export function ReportsPage({ gateway, categoryGateway, dashboardGateway }: Prop
               ))}
             </div>
             {period === 'month' && (
-              <MonthSelector month={month} year={year} onMonth={(m) => { setMonth(m); clearSelection() }}
+              <MonthSelector month={month} year={year} onMonth={(m) => { setPeriodYm((p) => ({ ...p, month: m })); clearSelection() }}
                 onPrev={() => shiftMonth(-1)} onNext={() => shiftMonth(1)} />
             )}
             {period === 'year' && (
               <div className="rep-stepper" role="group" aria-label="Navegação por ano">
-                <button type="button" onClick={() => { setYear((y) => y - 1); clearSelection() }} aria-label="Ano anterior"><IonIcon name="chevron-back-outline" /></button>
+                <button type="button" onClick={() => { setPeriodYm((p) => ({ ...p, year: p.year - 1 })); clearSelection() }} aria-label="Ano anterior"><IonIcon name="chevron-back-outline" /></button>
                 <span aria-live="polite">{year}</span>
-                <button type="button" onClick={() => { setYear((y) => y + 1); clearSelection() }} aria-label="Próximo ano"><IonIcon name="chevron-forward-outline" /></button>
+                <button type="button" onClick={() => { setPeriodYm((p) => ({ ...p, year: p.year + 1 })); clearSelection() }} aria-label="Próximo ano"><IonIcon name="chevron-forward-outline" /></button>
               </div>
             )}
           </div>

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import type { CardGateway } from '../../application/cardGateway'
+import { usePeriod } from '../../application/period'
 import type { CategoryGateway } from '../../application/categoryGateway'
 import { INVOICE_STATUS, invoiceMonthOf, usageRatio, type CardInput, type CardInvoice, type InvoiceItem, type PurchaseInput } from '../../domain/card'
 import type { Category } from '../../domain/category'
@@ -21,8 +22,7 @@ type Confirm = { kind: 'pay' } | { kind: 'delete'; item: InvoiceItem } | null
 export function CardDetailPage({ gateway, categoryGateway }: { gateway: CardGateway; categoryGateway: CategoryGateway }) {
   const { id = '' } = useParams()
   const navigate = useNavigate()
-  const [year, setYear] = useState(() => new Date().getFullYear())
-  const [month, setMonth] = useState(() => new Date().getMonth() + 1)
+  const [{ month, year }, setPeriod] = usePeriod()
   const [reload, setReload] = useState(0)
   const key = `${id}|${year}|${month}|${reload}`
   // "Carregando" é derivado: o resultado guarda a chave de origem e os dados antigos ficam na tela até os novos chegarem.
@@ -58,7 +58,7 @@ export function CardDetailPage({ gateway, categoryGateway }: { gateway: CardGate
 
   const goMonth = (delta: number) => {
     const d = new Date(year, month - 1 + delta, 1)
-    setYear(d.getFullYear()); setMonth(d.getMonth() + 1)
+    setPeriod({ year: d.getFullYear(), month: d.getMonth() + 1 })
   }
   const failure = (e: unknown, fallback: string) => setToast({ text: e instanceof Error ? e.message : fallback, tone: 'danger' })
 
@@ -69,7 +69,7 @@ export function CardDetailPage({ gateway, categoryGateway }: { gateway: CardGate
     else {
       await gateway.createPurchase(card.id, input)
       const target = invoiceMonthOf(input.date!, card.invoiceDay)
-      setYear(target.year); setMonth(target.month)
+      setPeriod({ year: target.year, month: target.month })
     }
     setPurchase({ open: false, item: null })
     setToast({ text: item ? 'Despesa atualizada.' : 'Compra registrada com sucesso!', tone: 'success' })
@@ -124,7 +124,7 @@ export function CardDetailPage({ gateway, categoryGateway }: { gateway: CardGate
 
       <div className="cd-content">
         <div className="cd-toolbar">
-          <MonthSelector month={month} year={year} onMonth={setMonth} onPrev={() => goMonth(-1)} onNext={() => goMonth(1)} />
+          <MonthSelector month={month} year={year} onMonth={(m) => setPeriod((p) => ({ ...p, month: m }))} onPrev={() => goMonth(-1)} onNext={() => goMonth(1)} />
         </div>
 
         {!card && loading && <div className="cd-state" role="status"><span className="cd-spinner" /><p>Carregando dados do cartão e faturas...</p></div>}

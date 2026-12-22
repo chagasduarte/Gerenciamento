@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { BudgetGateway } from '../../application/budgetGateway'
+import { usePeriod } from '../../application/period'
 import type { CategoryGateway } from '../../application/categoryGateway'
 import { barWidth, toRows, type BudgetLine, type BudgetRow, type BudgetSummary, type BudgetType } from '../../domain/budget'
 import type { Category } from '../../domain/category'
@@ -21,10 +22,7 @@ interface FormState {
 }
 
 export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGateway; categoryGateway: CategoryGateway }) {
-  const [period, setPeriod] = useState(() => {
-    const now = new Date()
-    return { month: now.getMonth() + 1, year: now.getFullYear() }
-  })
+  const [period, setPeriod] = usePeriod()
   const [mode, setMode] = useState<'month' | 'template'>('month')
   const [type, setType] = useState<BudgetType>('Expense')
   const [reload, setReload] = useState(0)

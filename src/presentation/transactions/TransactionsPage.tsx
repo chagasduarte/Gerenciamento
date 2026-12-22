@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { BudgetGateway } from '../../application/budgetGateway'
+import { usePeriod } from '../../application/period'
 import type { CardGateway } from '../../application/cardGateway'
 import type { CategoryGateway } from '../../application/categoryGateway'
 import type { TransactionGateway } from '../../application/transactionGateway'
@@ -40,10 +41,7 @@ interface Props {
 }
 
 export function TransactionsPage({ gateway, categoryGateway, cardGateway, budgetGateway }: Props) {
-  const [period, setPeriod] = useState(() => {
-    const now = new Date()
-    return { month: now.getMonth() + 1, year: now.getFullYear() }
-  })
+  const [period, setPeriod] = usePeriod()
   const [reload, setReload] = useState(0)
   const key = `${period.year}-${period.month}-${reload}`
   // O resultado guarda a chave de origem: "carregando" é derivado (chave pedida ≠ chave carregada).
