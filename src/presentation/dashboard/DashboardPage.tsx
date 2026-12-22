@@ -100,6 +100,9 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
 
         <MetricCard title="SALDO RESTANTE" icon={Wallet} currentAmount={projected} targetAmount={revenueTotal}
           descriptionLabel="sobrou de" backgroundColor="#C69B5C" progressFillColor="#1A1A1A" />
+        
+        <MetricCard title="SALDO ACUMULADO" icon={Wallet} currentAmount={summary?.previousSurplus ?? 0} targetAmount={revenueTotal}
+          descriptionLabel="resultado de" backgroundColor="#C69B5C" progressFillColor="#1A1A1A" />
       </div>
 
       <div className="chart-row">
