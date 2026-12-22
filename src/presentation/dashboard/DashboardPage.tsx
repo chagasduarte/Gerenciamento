@@ -66,9 +66,9 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
   const expensePaid = round2(Math.max(0, expenseTotal - (summary?.pendingExpenses ?? 0)))
   const surplusNow = round2(revenueReceived - expensePaid)
   const surplusTotal = round2(revenueTotal - expenseTotal)
-  // Saldo acumulado = sobras dos meses anteriores + sobra deste mês (o "em Caixa" da pizza) + saldo de todas as contas.
+  // Saldo acumulado = o que sobrou neste mês até agora + a soma das sobras dos meses anteriores + o saldo de todas as contas.
   const accountsBalance = summary?.accountsBalance ?? 0
-  const accumulated = (summary?.previousSurplus ?? 0) + (revenueTotal - expenseTotal) + accountsBalance
+  const accumulated = round2(surplusNow + (summary?.previousSurplus ?? 0) + accountsBalance)
 
   return (
     <main className="dashboard-grid">
