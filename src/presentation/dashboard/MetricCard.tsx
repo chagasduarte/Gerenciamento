@@ -9,10 +9,12 @@ interface Props {
   descriptionLabel: string
   backgroundColor: string
   progressFillColor: string
+  /** Mostra o valor de baixo mesmo quando é zero (por padrão só aparece se for diferente de zero). */
+  showZeroTarget?: boolean
 }
 
 /** Cartão de métrica do Dashboard (Recebimentos, Progresso de despesas, Saldo projetado). */
-export function MetricCard({ title, icon, currentAmount, targetAmount, descriptionLabel, backgroundColor, progressFillColor }: Props) {
+export function MetricCard({ title, icon, currentAmount, targetAmount, descriptionLabel, backgroundColor, progressFillColor, showZeroTarget }: Props) {
   const progress = targetAmount > 0 ? Math.min(Math.max(currentAmount / targetAmount, 0), 1) : null
   return (
     <div className="metric-card" style={{ background: backgroundColor }}>
@@ -24,7 +26,7 @@ export function MetricCard({ title, icon, currentAmount, targetAmount, descripti
         <div className="metric-card__values">
           <h2 className="metric-card__amount">{brl0.format(currentAmount)}</h2>
           <p className="metric-card__target">
-            {descriptionLabel} {targetAmount > 0 && brl0.format(targetAmount)}
+            {descriptionLabel} {(targetAmount !== 0 || showZeroTarget) && brl0.format(targetAmount)}
           </p>
         </div>
         {progress !== null && (

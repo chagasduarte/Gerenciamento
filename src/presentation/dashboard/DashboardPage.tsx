@@ -20,6 +20,8 @@ const Wallet = (
   </svg>
 )
 
+const round2 = (n: number) => Math.round(n * 100) / 100
+
 export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
   const [period, setPeriod] = useState(() => {
     const now = new Date()
@@ -58,9 +60,12 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
 
   const revenueTotal = summary?.monthIncome ?? 0
   // Recebido de verdade no mês: o que já foi dado como pago. Sem pendência, é o total; sem nada pago, é zero.
-  const revenueReceived = Math.round(Math.max(0, revenueTotal - (summary?.pendingIncome ?? 0)) * 100) / 100
+  const revenueReceived = round2(Math.max(0, revenueTotal - (summary?.pendingIncome ?? 0)))
   const expenseTotal = summary?.monthExpenses ?? 0
-  const projected = summary?.projectedBalance ?? 0
+  // Pago de verdade no mês: o que não está pendente. Sobra agora = recebido − pago; sobra prevista = tudo que entra − tudo que sai.
+  const expensePaid = round2(Math.max(0, expenseTotal - (summary?.pendingExpenses ?? 0)))
+  const surplusNow = round2(revenueReceived - expensePaid)
+  const surplusTotal = round2(revenueTotal - expenseTotal)
   // Saldo acumulado = sobras dos meses anteriores + sobra deste mês (o "em Caixa" da pizza) + saldo de todas as contas.
   const accountsBalance = summary?.accountsBalance ?? 0
   const accumulated = (summary?.previousSurplus ?? 0) + (revenueTotal - expenseTotal) + accountsBalance
@@ -94,15 +99,14 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
 
       <div className="metric-row">
         <MetricCard title="RECEBIMENTOS" icon={ArrowUp} currentAmount={revenueReceived} targetAmount={revenueTotal}
-          descriptionLabel="recebidos de" backgroundColor="#709366" progressFillColor="#d1e2cb" />
+          descriptionLabel="recebidos de" backgroundColor="#709366" progressFillColor="#d1e2cb" showZeroTarget />
 
-        <MetricCard title="PROGRESSO DE DESPESAS" icon={Wallet} currentAmount={summary?.pendingExpenses ?? 0}
-          targetAmount={expenseTotal} descriptionLabel="pendente de"
-          backgroundColor="#506477" progressFillColor="#f5b5ab" />
+        <MetricCard title="PROGRESSO DE DESPESAS" icon={Wallet} currentAmount={expensePaid} targetAmount={expenseTotal}
+          descriptionLabel="pagos de" backgroundColor="#506477" progressFillColor="#f5b5ab" showZeroTarget />
 
-        <MetricCard title="SALDO RESTANTE" icon={Wallet} currentAmount={projected} targetAmount={revenueTotal}
-          descriptionLabel="sobrou de" backgroundColor="#C69B5C" progressFillColor="#1A1A1A" />
-        
+        <MetricCard title="SALDO RESTANTE" icon={Wallet} currentAmount={surplusNow} targetAmount={surplusTotal}
+          descriptionLabel="sobra prevista do mês:" backgroundColor="#C69B5C" progressFillColor="#1A1A1A" showZeroTarget />
+
         <MetricCard title="SALDO ACUMULADO" icon={Wallet} currentAmount={accumulated} targetAmount={0}
           descriptionLabel={`incluindo ${brl0.format(accountsBalance)} em contas`} backgroundColor="#494034" progressFillColor="#1A1A1A" />
       </div>
