@@ -57,10 +57,8 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
   }, [])
 
   const revenueTotal = summary?.monthIncome ?? 0
-  const revenueReceived = (() => {
-    const received = Math.max(0, revenueTotal - (summary?.pendingIncome ?? 0))
-    return received > 0 ? received : revenueTotal
-  })()
+  // Recebido de verdade no mês: o que já foi dado como pago. Sem pendência, é o total; sem nada pago, é zero.
+  const revenueReceived = Math.round(Math.max(0, revenueTotal - (summary?.pendingIncome ?? 0)) * 100) / 100
   const expenseTotal = summary?.monthExpenses ?? 0
   const projected = summary?.projectedBalance ?? 0
   // Saldo acumulado = sobras dos meses anteriores + sobra deste mês (o "em Caixa" da pizza) + saldo de todas as contas.
