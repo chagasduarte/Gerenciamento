@@ -27,6 +27,8 @@ export interface Transaction {
   plannedAmount: number | null
   /** Saída gerada pela arrecadação de um objetivo. */
   goalId: string | null
+  /** Dia em que o pagamento/recebimento foi efetivado (yyyy-MM-dd); `date` continua sendo a data programada. */
+  settledOn: string | null
 }
 
 export interface TransactionTotals {

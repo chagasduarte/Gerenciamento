@@ -134,14 +134,15 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
     setSettling(tx)
   }
 
-  async function confirmSettle(amount: number) {
+  async function confirmSettle(amount: number, leaveRemainderPending: boolean, paymentDate: string) {
     if (!settling) return
     setSettleBusy(true)
     setSettleError(null)
     try {
-      await gateway.settle(settling.id, amount)
+      await gateway.settle(settling.id, amount, leaveRemainderPending, paymentDate)
       const diff = settling.amount - amount
-      const text = diff === 0 ? 'Lançamento marcado como pago!'
+      const text = leaveRemainderPending ? `${settling.type === 'Income' ? 'Recebido' : 'Pago'} ${brl2.format(amount)}. Restam ${brl2.format(diff)} pendentes.`
+        : diff === 0 ? 'Lançamento marcado como pago!'
         : settling.type === 'Expense' && diff > 0 ? `Pago! Você economizou ${brl2.format(diff)}.`
         : 'Lançamento marcado como pago com o valor informado.'
       setSettling(null)
@@ -311,7 +312,7 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
           : `Deseja realmente excluir "${pendingDelete.description}"?`) : ''}
         confirmLabel={pendingDelete?.isRecurring ? 'Cancelar conta' : 'Excluir'} cancelLabel={pendingDelete?.isRecurring ? 'Voltar' : 'Cancelar'}
         onConfirm={() => void confirmDelete()} onCancel={() => setPendingDelete(null)} />
-      <SettleModal tx={settling} saving={settleBusy} error={settleError} onConfirm={(a) => void confirmSettle(a)} onClose={() => setSettling(null)} />
+      <SettleModal tx={settling} saving={settleBusy} error={settleError} onConfirm={(a, leave, date) => void confirmSettle(a, leave, date)} onClose={() => setSettling(null)} />
 
       <ConfirmDialog open={pendingSkip !== null} title="Pular este mês?"
         message={pendingSkip ? `"${pendingSkip.description}" não será considerada neste mês. As próximas ocorrências continuam.` : ''}

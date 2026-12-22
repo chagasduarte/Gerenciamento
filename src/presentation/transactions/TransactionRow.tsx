@@ -17,7 +17,8 @@ const MONTHS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', '
 export function TransactionRow({ tx, onOpen, onSettle, onEdit, onDelete, onSkip, onMore }: Props) {
   const income = tx.type === 'Income'
   const pending = tx.status === 'Pending'
-  const [, m, d] = tx.date.split('-')
+  // Pago: mostra o dia em que foi efetivado; pendente (ou sem baixa registrada): a data programada.
+  const [, m, d] = (tx.status === 'Paid' ? tx.settledOn ?? tx.date : tx.date).split('-')
   const statusLabel = pending ? 'Pendente' : income ? 'Recebido' : 'Pago'
   const clickable = !tx.isReadOnly
   const stop = (fn: () => void) => (e: React.MouseEvent) => { e.stopPropagation(); fn() }

@@ -21,7 +21,10 @@ export const httpTransactionGateway: TransactionGateway = {
   listMonth: (year, month) => send<MonthTransactions>(`/api/transactions?year=${year}&month=${month}`),
   create: (input) => send<Transaction[]>('/api/transactions', json('POST', input)),
   update: (id, input) => send<void>(`/api/transactions/${id}`, json('PUT', input)),
-  settle: (id, amount) => send<void>(`/api/transactions/${id}/settle`, json('POST', { amount: amount ?? null })),
+  settle: (id, amount, leaveRemainderPending, paymentDate) =>
+    send<void>(`/api/transactions/${id}/settle`, json('POST', {
+      amount: amount ?? null, leaveRemainderPending: leaveRemainderPending ?? false, paymentDate: paymentDate ?? null,
+    })),
   advice: (id) => send<ExpenseAdvice>(`/api/transactions/${id}/advice`),
   skip: (id) => send<void>(`/api/transactions/${id}/skip`, { method: 'POST' }),
   remove: (id) => send<void>(`/api/transactions/${id}`, { method: 'DELETE' }),

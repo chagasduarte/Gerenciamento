@@ -72,6 +72,8 @@
 .barra span { display: block; height: 100%; border-radius: inherit; background: #73c99f; transition: width 0.3s ease; }
 .barra--over span { background: #f08072; }
 .hint { margin: 0 0 14px; color: #8fa0b1; font-size: 0.85rem; }
+.check-row { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 12px; color: #dfe3ea; font-size: 0.9rem; line-height: 1.4; cursor: pointer; }
+.check-row input { margin-top: 3px; width: 18px; height: 18px; accent-color: #00d084; flex: none; }
 .field-error { display: block; margin-top: 4px; color: #f08072; font-size: 0.78rem; }
 .form-group select[aria-invalid='true'], .form-group input[aria-invalid='true'] { border-color: #f08072; }
 .form-group select:disabled { opacity: 0.6; }
