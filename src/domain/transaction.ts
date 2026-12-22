@@ -63,13 +63,15 @@ export interface CreateTransactionInput {
   /** Só na criação: repete todo mês, até a data limite (opcional). */
   recurrence?: 'monthly' | null
   recurrenceEnd?: string | null
+  /** Só na edição de um lançamento pago: o dia em que o pagamento foi efetivado. Omitido, o dia atual é mantido. */
+  settledOn?: string | null
   /** Só na edição de recorrente: 'allfuture' vale também para as próximas ocorrências pendentes. */
   updateMode?: 'single' | 'allfuture'
 }
 
 export type UpdateTransactionInput = Pick<
   CreateTransactionInput,
-  'type' | 'description' | 'amount' | 'date' | 'status' | 'categoryId' | 'subcategoryId' | 'updateMode'
+  'type' | 'description' | 'amount' | 'date' | 'status' | 'categoryId' | 'subcategoryId' | 'updateMode' | 'settledOn'
 >
 
 /** Valor de cada parcela: o total dividido, com 2 casas (a API confere com tolerância de R$ 0,05). */

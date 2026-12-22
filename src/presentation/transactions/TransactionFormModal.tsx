@@ -55,6 +55,10 @@ function Form({ editing, categories, cards, saving, error, onSave, onClose }: Pr
   const [repeat, setRepeat] = useState<'NONE' | 'MENSAL'>('NONE')
   const [repeatEnd, setRepeatEnd] = useState('')
   const [updateMode, setUpdateMode] = useState<'single' | 'allfuture'>('single')
+  // Dia do pagamento (só na edição de lançamento pago): começa no dia já registrado; pendente que vira pago, em hoje.
+  const [today] = useState(() => todayIso())
+  const initialPaidOn = editing?.status === 'Paid' ? (editing.settledOn ?? editing.date) : today
+  const [paidOn, setPaidOn] = useState(initialPaidOn)
 
   const isIncome = type === 'Income'
   const available = useMemo(() => {
@@ -74,7 +78,9 @@ function Form({ editing, categories, cards, saving, error, onSave, onClose }: Pr
   const each = eachOverride ?? (calculated > 0 ? String(calculated) : '')
   const monthly = !editing && repeat === 'MENSAL'
   const effectiveCardId = isCard && !monthly ? (cardId ?? cards[0]?.id ?? null) : null
-  const canSubmit = description.trim().length >= 2 && total > 0 && !!date && !saving
+  const showPaidOn = !!editing && !editing.isReadOnly && status === 'Paid' && !isCard && !isInstallment
+  const paidOnInvalid = showPaidOn && (!paidOn || paidOn > today)
+  const canSubmit = description.trim().length >= 2 && total > 0 && !!date && !paidOnInvalid && !saving
 
   function changeType(next: TransactionType) {
     setType(next)
@@ -94,6 +100,8 @@ function Form({ editing, categories, cards, saving, error, onSave, onClose }: Pr
       recurrence: monthly ? 'monthly' : null,
       recurrenceEnd: monthly && repeatEnd ? repeatEnd : null,
       updateMode: editing?.isRecurring ? updateMode : undefined,
+      // Só envia o dia do pagamento quando mudou ou quando o lançamento acabou de virar pago; senão a API o mantém.
+      settledOn: showPaidOn && (editing?.status !== 'Paid' || paidOn !== initialPaidOn) ? paidOn : undefined,
     })
   }
 
@@ -149,7 +157,7 @@ function Form({ editing, categories, cards, saving, error, onSave, onClose }: Pr
               </div>
             </div>
             <div className="tx-field">
-              <label htmlFor="modal-tx-data">Data</label>
+              <label htmlFor="modal-tx-data">{editing && status === 'Paid' ? 'Data programada' : 'Data'}</label>
               <div className="tx-input">
                 <IonIcon name="calendar-outline" />
                 <input id="modal-tx-data" type="date" required value={date} onChange={(e) => setDate(e.target.value)} />
@@ -214,6 +222,18 @@ function Form({ editing, categories, cards, saving, error, onSave, onClose }: Pr
                 <IonIcon name="calendar-outline" />
                 <input id="modal-tx-limite-recorrencia" type="date" min={date} value={repeatEnd} onChange={(e) => setRepeatEnd(e.target.value)} />
               </div>
+            </div>
+          )}
+
+          {showPaidOn && (
+            <div className="tx-field">
+              <label htmlFor="modal-tx-paid-on">{isIncome ? 'Data do recebimento' : 'Data do pagamento'}</label>
+              <div className="tx-input">
+                <IonIcon name="checkmark-circle-outline" />
+                <input id="modal-tx-paid-on" type="date" required max={today} value={paidOn} aria-invalid={paidOnInvalid}
+                  onChange={(e) => setPaidOn(e.target.value)} />
+              </div>
+              {paidOnInvalid && <small className="field-error">Informe o dia em que {isIncome ? 'recebeu' : 'pagou'} (não pode ser futuro).</small>}
             </div>
           )}
 
