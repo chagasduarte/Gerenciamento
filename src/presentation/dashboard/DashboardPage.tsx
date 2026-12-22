@@ -3,6 +3,7 @@ import type { DashboardGateway } from '../../application/dashboardGateway'
 import { MONTH_NAMES, type MonthSummary } from '../../domain/dashboard'
 import { CategorySpendChart } from './CategorySpendChart'
 import { ExpensesCard } from './ExpensesCard'
+import { brl0 } from './format'
 import { MetricCard } from './MetricCard'
 import { MonthSelector } from './MonthSelector'
 import { ReceitasDespesasChart } from './ReceitasDespesasChart'
@@ -62,6 +63,9 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
   })()
   const expenseTotal = summary?.monthExpenses ?? 0
   const projected = summary?.projectedBalance ?? 0
+  // Saldo acumulado = sobras dos meses anteriores + sobra deste mês (o "em Caixa" da pizza) + saldo de todas as contas.
+  const accountsBalance = summary?.accountsBalance ?? 0
+  const accumulated = (summary?.previousSurplus ?? 0) + (revenueTotal - expenseTotal) + accountsBalance
 
   return (
     <main className="dashboard-grid">
@@ -101,8 +105,8 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
         <MetricCard title="SALDO RESTANTE" icon={Wallet} currentAmount={projected} targetAmount={revenueTotal}
           descriptionLabel="sobrou de" backgroundColor="#C69B5C" progressFillColor="#1A1A1A" />
         
-        <MetricCard title="SALDO ACUMULADO" icon={Wallet} currentAmount={summary?.previousSurplus ?? 0} targetAmount={revenueTotal}
-          descriptionLabel="resultado de" backgroundColor="#C69B5C" progressFillColor="#1A1A1A" />
+        <MetricCard title="SALDO ACUMULADO" icon={Wallet} currentAmount={accumulated} targetAmount={0}
+          descriptionLabel={`incluindo ${brl0.format(accountsBalance)} em contas`} backgroundColor="#494034" progressFillColor="#1A1A1A" />
       </div>
 
       <div className="chart-row">

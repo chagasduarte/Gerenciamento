@@ -28,6 +28,8 @@ export interface MonthSummary {
   projectedBalance: number
   /** Soma das sobras (entradas − saídas) de todos os meses anteriores ao escolhido, de qualquer ano. */
   previousSurplus: number
+  /** Soma dos saldos das contas (corrente, poupança, carteira) informados pelo usuário; podem ser negativos. */
+  accountsBalance: number
   expenses: ExpenseItem[]
 }
 
