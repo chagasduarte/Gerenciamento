@@ -87,6 +87,11 @@
   .statement__main .statement__controls select { width: 100%; }
   .statement__controls select:first-child { flex: 0 0 auto; }
 }
+.statement__invoice { margin: 0 0 12px; padding-bottom: 4px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.statement__invoice .form-group { margin: 0 0 10px; }
+.statement__invoice label:not(.check-row) { display: block; margin: 0 0 4px; color: #b6c0cb; font-size: 0.8rem; }
+.statement__invoice select { width: 100%; min-height: 38px; padding: 0 8px; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; background: #12161c; color: #fff; font: inherit; font-size: 0.9rem; color-scheme: dark; }
+.statement__installments { color: #8fb6ff; font-size: 0.75rem; }
 .statement__ai { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; color: #8fb6ff; font-size: 0.82rem; }
 .statement__ai .dots { width: 14px; height: 14px; }
 .statement__bulk { display: flex; gap: 8px; margin: 0 0 10px; }

@@ -26,6 +26,8 @@ interface Message {
   suggestion?: SuggestedTransaction
   advice?: ExpenseAdvice
   statement?: StatementPreview
+  /** PDF da fatura de cartão (base64), guardado para reler quando o usuário troca o cartão. */
+  statementPdf?: string
 }
 
 interface Props {
@@ -97,15 +99,25 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
     try {
       if (isPdf ? file.size > MAX_PDF_BYTES : file.size > MAX_CSV_BYTES)
         throw new Error(`O arquivo é grande demais (máximo ${isPdf ? '10' : '1'} MB). Divida o extrato por período.`)
-      const statement = await statementGateway.preview(isPdf ? { pdfBase64: await toBase64(file) } : { csv: await file.text() })
-      patch(replyId, { loading: false, statement,
-        text: 'Li o extrato. Confira as categorias e desmarque o que não quiser importar; nada é salvo até você confirmar:' })
+      const pdfBase64 = isPdf ? await toBase64(file) : undefined
+      const statement = await statementGateway.preview(pdfBase64 ? { pdfBase64 } : { csv: await file.text() })
+      patch(replyId, statement.invoice
+        ? { loading: false, statement, statementPdf: pdfBase64,
+            text: 'Isto é uma fatura de cartão. Peguei só as despesas (créditos e o pagamento da fatura anterior ficam de fora). Parceladas viram todas as parcelas, a partir da primeira. Já lançadas vêm desmarcadas. Nada é salvo até você confirmar:' }
+        : { loading: false, statement,
+            text: 'Li o extrato. Confira as categorias e desmarque o que não quiser importar; nada é salvo até você confirmar:' })
     } catch (e) {
       patch(replyId, { loading: false, error: e instanceof Error ? e.message : 'Não consegui ler o extrato.' })
     } finally {
       setSending(false)
       if (fileInput.current) fileInput.current.value = ''
     }
+  }
+
+  /** Fatura: trocou o cartão, então as duplicatas e as datas precisam ser recalculadas para ele. */
+  async function reloadInvoice(messageId: number, pdfBase64: string, cardId: string) {
+    const statement = await statementGateway.preview({ pdfBase64, cardId })
+    patch(messageId, { statement })
   }
 
   async function attach(file: File | undefined) {
@@ -176,7 +188,11 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
                   }} />
               )}
               {m.advice && <AdviceCard advice={m.advice} />}
-              {m.statement && <StatementReview preview={m.statement} categories={categories} gateway={statementGateway} />}
+              {m.statement && (
+                <StatementReview key={m.statement.invoice?.cardId ?? 'extrato'} preview={m.statement} categories={categories}
+                  gateway={statementGateway} cards={cards}
+                  onCardChange={m.statementPdf ? (cardId) => reloadInvoice(m.id, m.statementPdf as string, cardId) : undefined} />
+              )}
             </li>
           ))}
         </ol>

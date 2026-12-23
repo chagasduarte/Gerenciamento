@@ -14,7 +14,41 @@ export interface StatementItem {
   kind?: StatementKind | null
   /** Sem categoria pelo histórico/palavras-chave: candidata à categorização por IA. */
   needsAi?: boolean
+  /** Fatura de cartão: parcela desta fatura (ex.: 3 de 6). Nulos = compra à vista. */
+  installmentNumber?: number | null
+  installmentTotal?: number | null
+  /** Fatura de cartão: final do cartão (físico/virtual) em que a compra foi feita. */
+  cardEnding?: string | null
 }
+
+/** Dados da fatura de cartão lida do PDF. */
+export interface InvoiceInfo {
+  /** Cartão do sistema em que as despesas serão lançadas (sugerido pelo servidor ou escolhido); nulo = escolher. */
+  cardId: string | null
+  cardName: string | null
+  dueDate: string
+  /** Mês da fatura (yyyy-MM-01), o do fechamento. */
+  invoiceMonth: string
+  invoiceTotal: number | null
+  expensesTotal: number
+  ignoredCredits: number
+  ignoredCreditsTotal: number
+  /** O vencimento já passou: provavelmente a fatura já foi paga. */
+  suggestPaid: boolean
+}
+
+const MONTH_ABBR = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez']
+const MONTH_FULL = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+
+/** "set/2026": o mês de `isoMonth` (yyyy-MM-dd) deslocado em `offset` meses. */
+export function monthLabel(isoMonth: string, offset = 0, full = false): string {
+  const [y, m] = isoMonth.split('-').map(Number)
+  const d = new Date(y, m - 1 + offset, 1)
+  return `${(full ? MONTH_FULL : MONTH_ABBR)[d.getMonth()]}/${d.getFullYear()}`
+}
+
+/** Quantos lançamentos a compra vira no cartão: uma por parcela (a fatura traz a parcela N, mas todas são criadas). */
+export const purchaseCount = (item: Pick<StatementItem, 'installmentTotal'>) => item.installmentTotal ?? 1
 
 export type StatementKind = 'OwnTransfer' | 'CardInvoice' | 'Investment' | 'PersonPix'
 
@@ -39,6 +73,17 @@ export interface StatementPreview {
   duplicates: number
   /** Aviso do servidor (ex.: tipo entrada/saída deduzido pela descrição em PDF sem sinal). */
   warning?: string | null
+  /** Preenchido quando o arquivo é uma fatura de cartão (e não um extrato de conta). */
+  invoice?: InvoiceInfo | null
+}
+
+/** Despesa de fatura: onde ela entra (cartão e fatura) e qual parcela é. */
+export interface StatementCardPurchase {
+  cardId: string
+  invoiceMonth: string
+  installmentNumber: number | null
+  installmentTotal: number | null
+  invoicePaid: boolean
 }
 
 export interface StatementImportItem {
@@ -47,6 +92,7 @@ export interface StatementImportItem {
   amount: number
   date: string
   categoryId: string | null
+  card?: StatementCardPurchase
 }
 
 /** Recibo da importação: ela vai para uma fila e é gravada em segundo plano pela API. */
@@ -62,4 +108,5 @@ export const MAX_CSV_BYTES = 1_000_000
 export const MAX_PDF_BYTES = 10_000_000
 
 /** O arquivo enviado: CSV como texto ou PDF em base64. */
-export type StatementFile = { csv: string } | { pdfBase64: string }
+/** `cardId` só vale para fatura de cartão: o cartão em que lançar as despesas. */
+export type StatementFile = { csv: string } | { pdfBase64: string; cardId?: string }
