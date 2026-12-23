@@ -3,6 +3,10 @@ server {
   root /usr/share/nginx/html;
   index index.html;
 
+  # O PDF do extrato/fatura segue em base64 no corpo do JSON (até 10 MB de PDF, ~13,4 MB codificado).
+  # O padrão do nginx é 1 MB e devolvia 413 para qualquer fatura maior que ~750 KB.
+  client_max_body_size 15m;
+
   location /api/ {
     proxy_pass ${API_URL};
     proxy_set_header Host $host;
