@@ -64,9 +64,10 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
   const expensePaid = round2(Math.max(0, expenseTotal - (summary?.pendingExpenses ?? 0)))
   const surplusNow = round2(revenueReceived - expensePaid)
   const surplusTotal = round2(revenueTotal - expenseTotal)
-  // Saldo acumulado = o que sobrou neste mês até agora + a soma das sobras dos meses anteriores + o saldo de todas as contas.
+  // Saldo acumulado = o que sai deste mês para o próximo: a soma das sobras dos meses anteriores + a sobra prevista do mês
+  // (tudo que entra − tudo que sai, inclusive o pendente) + o saldo de todas as contas.
   const accountsBalance = summary?.accountsBalance ?? 0
-  const accumulated = round2(surplusNow + (summary?.previousSurplus ?? 0) + accountsBalance)
+  const accumulated = round2((summary?.previousSurplus ?? 0) + surplusTotal + accountsBalance)
 
   return (
     <main className="dashboard-grid">
@@ -106,7 +107,7 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
           descriptionLabel="sobra prevista do mês:" backgroundColor="#C69B5C" progressFillColor="#1A1A1A" showZeroTarget />
 
         <MetricCard title="SALDO ACUMULADO" icon={Wallet} currentAmount={accumulated} targetAmount={0}
-          descriptionLabel={`incluindo ${brl0.format(accountsBalance)} em contas`} backgroundColor="#494034" progressFillColor="#1A1A1A" />
+          descriptionLabel={`previsto para o próximo mês, com ${brl0.format(accountsBalance)} em contas`} backgroundColor="#494034" progressFillColor="#1A1A1A" />
       </div>
 
       <div className="chart-row">
