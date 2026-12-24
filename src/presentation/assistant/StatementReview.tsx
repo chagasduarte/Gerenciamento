@@ -151,7 +151,7 @@ export function StatementReview({ preview, categories, gateway, cards = [], onCa
       {invoice && (
         <div className="statement__invoice">
           <p className="statement__summary">
-            <strong>Fatura de cartão</strong> · fecha em {monthLabel(invoice.invoiceMonth, 0, true)} · vence em {dateBr(invoice.dueDate)}
+            <strong>Fatura de {monthLabel(invoice.invoiceMonth, 0, true)}</strong> · vence em {dateBr(invoice.dueDate)}
             {invoice.invoiceTotal !== null && <> · a pagar {brl2.format(invoice.invoiceTotal)}</>}
           </p>
           <div className="form-group">
