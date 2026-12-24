@@ -186,11 +186,14 @@ export function ReportsPage({ gateway, categoryGateway, dashboardGateway }: Prop
             {loading && <div className="rep-updating" role="status"><span className="spinner" /><span>Atualizando…</span></div>}
 
             {items.length === 0 ? (
-              <div className="rep-empty">
-                <IonIcon name="receipt-outline" />
-                <h2>Nenhuma {texts.noun} em {label}</h2>
-                <p>Escolha outro período ou alterne entre despesas e receitas.</p>
-              </div>
+              <>
+                <div className="rep-empty">
+                  <IonIcon name="receipt-outline" />
+                  <h2>Nenhuma {texts.noun} em {label}</h2>
+                  <p>Escolha outro período ou alterne entre despesas e receitas.</p>
+                </div>
+                <CashFlowCard gateway={dashboardGateway} year={flowYear} />
+              </>
             ) : (
               <>
                 <section className="rep-summary" aria-label="Resumo do período">
@@ -229,6 +232,8 @@ export function ReportsPage({ gateway, categoryGateway, dashboardGateway }: Prop
                     )}
                   </div>
                 </section>
+
+                <CashFlowCard gateway={dashboardGateway} year={flowYear} />
 
                 {selectedCat && (
                   <div className="rep-filter" role="status">
@@ -338,7 +343,6 @@ export function ReportsPage({ gateway, categoryGateway, dashboardGateway }: Prop
               </>
             )}
 
-            <CashFlowCard gateway={dashboardGateway} year={flowYear} />
           </div>
         )}
       </section>
