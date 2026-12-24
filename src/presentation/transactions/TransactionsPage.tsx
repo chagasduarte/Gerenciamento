@@ -8,7 +8,7 @@ import type { TransactionGateway } from '../../application/transactionGateway'
 import type { Card } from '../../domain/card'
 import type { Category } from '../../domain/category'
 import { MONTH_NAMES } from '../../domain/dashboard'
-import type { CreateTransactionInput, MonthTransactions, Transaction } from '../../domain/transaction'
+import { groupInvoices, type CreateTransactionInput, type MonthTransactions, type Transaction } from '../../domain/transaction'
 import type { ExpenseAdvice } from '../../domain/advice'
 import { ActionSheet } from '../components/ActionSheet'
 import { AdviceCard } from '../components/AdviceCard'
@@ -18,6 +18,7 @@ import { IonIcon } from '../components/IonIcon'
 import { Toast, type ToastMessage } from '../components/Toast'
 import { brl2 } from '../dashboard/format'
 import { MonthSelector } from '../dashboard/MonthSelector'
+import { InvoiceGroupRow } from './InvoiceGroupRow'
 import { SettleModal } from './SettleModal'
 import { TransactionFormModal } from './TransactionFormModal'
 import { TransactionRow } from './TransactionRow'
@@ -92,6 +93,9 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
   const items = useMemo(() => (data?.items ?? []).filter((t) =>
     (typeFilter === 'all' || t.type === typeFilter) && (statusFilter === 'all' || t.status === statusFilter),
   ), [data, typeFilter, statusFilter])
+
+  // As compras de cada cartão viram uma linha só ("Fatura {cartão}"), que leva à fatura detalhada.
+  const rows = useMemo(() => groupInvoices(items), [items])
 
   const shift = (delta: number) => setPeriod((p) => {
     const d = new Date(p.year, p.month - 1 + delta, 1)
@@ -291,11 +295,13 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
 
         {data && items.length > 0 && (
           <div className="transactions-list__items">
-            {items.map((tx) => (
-              <TransactionRow key={tx.id} tx={tx}
-                onOpen={() => openForm(tx)} onEdit={() => openForm(tx)} onSettle={() => void settle(tx)}
-                onDelete={() => setPendingDelete(tx)} onSkip={() => setPendingSkip(tx)} onMore={() => setSheetFor(tx)} />
-            ))}
+            {rows.map((row) => row.kind === 'invoice'
+              ? <InvoiceGroupRow key={`fatura-${row.group.cardId}`} group={row.group} />
+              : (
+                <TransactionRow key={row.tx.id} tx={row.tx}
+                  onOpen={() => openForm(row.tx)} onEdit={() => openForm(row.tx)} onSettle={() => void settle(row.tx)}
+                  onDelete={() => setPendingDelete(row.tx)} onSkip={() => setPendingSkip(row.tx)} onMore={() => setSheetFor(row.tx)} />
+              ))}
           </div>
         )}
       </section>

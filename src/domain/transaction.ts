@@ -84,3 +84,34 @@ export function todayIso(now = new Date()): string {
   const d = String(now.getDate()).padStart(2, '0')
   return `${now.getFullYear()}-${m}-${d}`
 }
+
+/** Fatura de um cartão no mês: as compras do cartão aparecem juntas, numa linha só. */
+export interface InvoiceGroup {
+  cardId: string
+  cardName: string
+  /** Soma das compras (já respeitando os filtros da lista). */
+  total: number
+  count: number
+  pending: number
+}
+
+export type ListRow = { kind: 'tx'; tx: Transaction } | { kind: 'invoice'; group: InvoiceGroup }
+
+/** Agrupa as compras de cada cartão numa linha "Fatura {cartão}", na posição da primeira compra; o resto segue como está. */
+export function groupInvoices(items: Transaction[]): ListRow[] {
+  const rows: ListRow[] = []
+  const groups = new Map<string, InvoiceGroup>()
+  for (const tx of items) {
+    if (!tx.cardId) { rows.push({ kind: 'tx', tx }); continue }
+    let group = groups.get(tx.cardId)
+    if (!group) {
+      group = { cardId: tx.cardId, cardName: tx.cardName ?? 'Cartão', total: 0, count: 0, pending: 0 }
+      groups.set(tx.cardId, group)
+      rows.push({ kind: 'invoice', group })
+    }
+    group.total = Math.round((group.total + tx.amount) * 100) / 100
+    group.count += 1
+    if (tx.status === 'Pending') group.pending += 1
+  }
+  return rows
+}

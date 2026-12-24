@@ -47,6 +47,8 @@
 .transaction { display: grid; grid-template-columns: 48px minmax(130px, 1fr) 82px minmax(110px, auto) 86px auto; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
 .transaction:last-child { border-bottom: 0; }
 .transaction--card { cursor: pointer; }
+/* Linha de fatura: mesma largura da coluna de ações das outras linhas (editar + excluir), para as colunas alinharem. */
+.transaction__actions--static { min-width: 66px; justify-content: flex-end; }
 .transaction--card:hover, .transaction--card:focus-visible { background: rgba(255, 255, 255, 0.03); outline: none; }
 .transaction[tabindex='0']:focus-visible { outline: 2px solid #6ee7b7; outline-offset: -3px; }
 .transaction__date, .transaction__details { display: flex; flex-direction: column; }
