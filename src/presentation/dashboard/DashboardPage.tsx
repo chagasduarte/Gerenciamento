@@ -10,17 +10,6 @@ import { MonthSelector } from './MonthSelector'
 import { ReceitasDespesasChart } from './ReceitasDespesasChart'
 import './dashboard.css'
 
-const ArrowUp = (
-  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 19V5M5 12l7-7 7 7" />
-  </svg>
-)
-const Wallet = (
-  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7zm0 0V6a2 2 0 0 1 2-2h12M16 13.5h2" />
-  </svg>
-)
-
 const round2 = (n: number) => Math.round(n * 100) / 100
 
 export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
@@ -48,6 +37,7 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
   const loading = result?.key !== key
   const summary = result?.summary ?? null
   const error = loading ? null : result?.error ?? null
+  const unavailable = summary === null
 
   const step = useCallback((delta: number) => {
     setPeriod(({ month, year }) => {
@@ -82,7 +72,7 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
           onNext={() => step(1)}
         />
         {loading ? (
-          <div className="dashboard-status" role="status"><span className="spinner" />Sincronizando dados...</div>
+          <div className="dashboard-status" role="status"><span className="spinner" aria-hidden="true" />Sincronizando dados...</div>
         ) : (
           <button type="button" className="dashboard-refresh" onClick={() => setReload((n) => n + 1)}
             aria-label="Atualizar dados do dashboard">↻ Atualizar</button>
@@ -96,26 +86,24 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
         </div>
       )}
 
-      <div className="metric-row">
-        <MetricCard title="RECEBIMENTOS" icon={ArrowUp} currentAmount={revenueReceived} targetAmount={revenueTotal}
-          descriptionLabel="recebidos de" backgroundColor="#709366" progressFillColor="#d1e2cb" showZeroTarget />
+      <div className="metric-row" aria-busy={loading}>
+        <MetricCard primary title="SALDO ACUMULADO" currentAmount={accumulated} targetAmount={0} unavailable={unavailable}
+          descriptionLabel={unavailable ? 'previsto para o próximo mês' : `previsto para o próximo mês, com ${brl0.format(accountsBalance)} em contas`} />
 
-        <MetricCard title="PROGRESSO DE DESPESAS" icon={Wallet} currentAmount={expensePaid} targetAmount={expenseTotal}
-          descriptionLabel="pagos de" backgroundColor="#506477" progressFillColor="#f5b5ab" showZeroTarget />
+        <MetricCard title="RECEBIMENTOS" currentAmount={revenueReceived} targetAmount={revenueTotal} unavailable={unavailable}
+          descriptionLabel="recebidos de" showZeroTarget />
 
-        <MetricCard title="SALDO RESTANTE" icon={Wallet} currentAmount={surplusNow} targetAmount={surplusTotal}
-          descriptionLabel="sobra prevista do mês:" backgroundColor="#C69B5C" progressFillColor="#1A1A1A" showZeroTarget />
+        <MetricCard title="PROGRESSO DE DESPESAS" currentAmount={expensePaid} targetAmount={expenseTotal} unavailable={unavailable}
+          descriptionLabel="pagos de" tone="out" showZeroTarget />
 
-        <MetricCard title="SALDO ACUMULADO" icon={Wallet} currentAmount={accumulated} targetAmount={0}
-          descriptionLabel={`previsto para o próximo mês, com ${brl0.format(accountsBalance)} em contas`} backgroundColor="#494034" progressFillColor="#1A1A1A" />
+        <MetricCard title="SALDO RESTANTE" currentAmount={surplusNow} targetAmount={surplusTotal} unavailable={unavailable}
+          descriptionLabel="sobra prevista do mês:" showZeroTarget />
       </div>
 
-      <div className="chart-row">
-        <ReceitasDespesasChart revenues={revenueTotal} expenses={expenseTotal} previousSurplus={summary?.previousSurplus ?? 0} />
-        <CategorySpendChart items={summary?.expenses ?? []} />
-      </div>
+      <ReceitasDespesasChart revenues={revenueTotal} expenses={expenseTotal} previousSurplus={summary?.previousSurplus ?? 0} unavailable={unavailable} />
+      <CategorySpendChart items={summary?.expenses ?? []} unavailable={unavailable} loading={loading} />
 
-      <ExpensesCard items={summary?.expenses ?? []} period={`${MONTH_NAMES[period.month - 1]} ${period.year}`} loading={loading} />
+      <ExpensesCard items={summary?.expenses ?? []} period={`${MONTH_NAMES[period.month - 1]} ${period.year}`} loading={loading} unavailable={unavailable} />
     </main>
   )
 }

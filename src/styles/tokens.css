@@ -1,0 +1,61 @@
+/* Tokens da direção "Painel de bordo" (ver DESIGN.md). Só existe tema escuro. */
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+:root {
+  /* Cores: 14, cada uma com uma função */
+  --color-bg: #07090c;          /* fundo da tela */
+  --color-surface: #0d1218;     /* blocos e campos */
+  --color-raised: #131b24;      /* hover e item ativo */
+  --color-line: #1c2630;        /* divisórias (decorativas) */
+  --color-line-strong: #56697c; /* borda de controles (>= 3:1) */
+  --color-track: #1c2630;       /* segmentos vazios das barras */
+  --color-text: #d7e0e8;        /* texto */
+  --color-text-strong: #e9f1f7; /* números e títulos */
+  --color-muted: #7d91a4;       /* rótulos e apoio */
+  --color-accent: #3de0c2;      /* ação, entrada, pago */
+  --color-accent-soft: #0c2622; /* fundo de realce do principal */
+  --color-on-accent: #07090c;   /* texto sobre o turquesa */
+  --color-out: #ff8a70;         /* saída, pendente, erro, negativo */
+  --color-out-soft: #2a1512;    /* fundo de erro */
+
+  /* Tipografia: 1 família, 7 tamanhos */
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --text-1: 0.6875rem; /* 11: rótulo em caixa-alta */
+  --text-2: 0.75rem;   /* 12: apoio */
+  --text-3: 0.8125rem; /* 13: corpo */
+  --text-4: 0.9375rem; /* 15: destaque em linha */
+  --text-5: 1.125rem;  /* 18: número de bloco */
+  --text-6: 1.625rem;  /* 26: número secundário */
+  --text-7: 2.75rem;   /* 44: número principal */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 650;
+  --leading-tight: 1.15;
+  --leading-body: 1.45;
+  --tracking-label: 0.08em;
+  --tracking-number: -0.03em;
+
+  /* Espaçamento */
+  --space-1: 0.125rem;
+  --space-2: 0.25rem;
+  --space-3: 0.5rem;
+  --space-4: 0.75rem;
+  --space-5: 1rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+
+  /* Cantos, bordas, alvos */
+  --radius-0: 0;
+  --radius-1: 2px;
+  --border-width: 1px;
+  --target: 2.75rem; /* 44px */
+
+  /* Sombras: 3. Blocos usam borda, nunca sombra. */
+  --shadow-none: none;
+  --shadow-focus: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
+  --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.6);
+
+  /* Barra segmentada: largura do segmento e passo */
+  --segment: 3px;
+  --segment-step: 5px;
+}

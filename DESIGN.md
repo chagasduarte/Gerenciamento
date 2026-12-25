@@ -1,0 +1,66 @@
+# Direção C · Painel de bordo
+
+Cockpit de dados: escuro quase preto, denso, técnico e preciso. Mais informação por tela, sem enfeite.
+Aplicada **só no painel inicial (`/dashboard`)**. Tokens em `src/styles/tokens.css`.
+
+## Cores (só tema escuro; não há versão clara)
+
+| Token | Valor | Função | Contraste medido |
+|---|---|---|---|
+| `--color-bg` | `#07090c` | fundo | |
+| `--color-surface` | `#0d1218` | cartões e campos | |
+| `--color-raised` | `#131b24` | item ativo | |
+| `--color-line` | `#1c2630` | divisórias decorativas | não transmite informação |
+| `--color-line-strong` | `#56697c` | borda de controles | 3,52 no fundo; 3,32 na superfície |
+| `--color-track` | `#1c2630` | segmentos vazios | turquesa 9,23; coral 6,66 sobre ele |
+| `--color-text` | `#d7e0e8` | texto | 14,92 no fundo; 14,07 na superfície; 11,94 no realce |
+| `--color-text-strong` | `#e9f1f7` | números e títulos | 17,46; 16,47; 13,97 |
+| `--color-muted` | `#7d91a4` | rótulos e apoio | 6,13; 5,78 |
+| `--color-accent` | `#3de0c2` | ação, entrada, pago | 12,00; 11,32; 9,60 no realce; 10,45 no ativo |
+| `--color-accent-soft` | `#0c2622` | fundo do cartão principal | |
+| `--color-on-accent` | `#07090c` | texto sobre turquesa (botão em hover) | 12,00 |
+| `--color-out` | `#ff8a70` | saída, pendente, erro, negativo | 8,66; 8,17; 7,51 no fundo de erro |
+| `--color-out-soft` | `#2a1512` | fundo de erro | |
+
+O secundário da amostra (`#5f7284`) ficava em cerca de 4:1 sobre o fundo; foi clareado para `#7d91a4`.
+
+## Tipografia
+
+Uma família: **JetBrains Mono Variable**, hospedada localmente (`@fontsource-variable/jetbrains-mono`), com
+`tabular-nums` e sem ligaduras.
+
+| Token | px | Peso | Altura de linha | Uso |
+|---|---|---|---|---|
+| `--text-1` | 11 | 500–650, caixa-alta, espaçamento 0,08em | 1,45 | rótulos, status, abas no celular |
+| `--text-2` | 12 | 400 | 1,45 | apoio |
+| `--text-3` | 13 | 400 | 1,45 | corpo |
+| `--text-4` | 15 | 650 | 1,45 | total em linha |
+| `--text-5` | 18 | 500–650 | 1,45 | número de bloco |
+| `--text-6` | 26 | 650, -0,03em | 1,15 | número secundário |
+| `--text-7` | 44 | 650, -0,03em | 1,15 | número principal |
+
+## Espaço, cantos, bordas, sombras
+
+- Espaçamento: 2, 4, 8, 12, 16, 24, 32 px (`--space-1` a `--space-7`).
+- Cantos: 0 e 2 px. Borda: 1 px. Alvo de toque: 44 px.
+- Sombras: `none`; `focus` (anel turquesa de 2 px); `overlay` (reservada a diálogos). Blocos usam borda.
+
+## Componentes e estados
+
+- **Botão:** contorno `line-strong`, texto turquesa. Hover: preenchido turquesa com texto escuro. Foco: anel. Perigo: coral.
+- **Campo / seletor de mês:** fundo `surface`, borda `line-strong`. Hover: `raised`. Foco: anel.
+- **Cartão de métrica:** um principal (borda turquesa, fundo `accent-soft`, 44 px) e três secundários iguais (26 px).
+- **Barra segmentada:** segmentos de 3 px, passo de 5 px. O valor sempre aparece também em texto.
+- **Listas e tabela:** linhas de 1 px, hover `surface`. Pago = quadrado cheio; pendente = quadrado vazado, sempre com a palavra.
+  Nas categorias, pago = segmento alto; pendente = segmento baixo.
+- **Navegação:** fundo `bg`, item ativo `raised` + turquesa. No celular, barra inferior com as mesmas cores.
+- **Diálogos:** ainda não redesenhados (fora do painel). Quando forem: `surface`, borda `line-strong`, sombra `overlay`.
+- **Carregando:** `——` no lugar dos valores (nunca zero falso), bloco piscando (parado com `prefers-reduced-motion`).
+- **Erro:** faixa coral com a mensagem e “Tentar novamente”; sem dados, os valores ficam em `——`.
+- **Vazio:** caixa tracejada dizendo o que não há no período.
+
+## Este estilo NUNCA
+
+1. Usa sombra, gradiente decorativo ou canto arredondado (além de 2 px) para separar blocos.
+2. Usa cor sem função, ou só a cor para dizer um estado.
+3. Mostra número fora da fonte monoespaçada, ou gráfico circular para um percentual.
