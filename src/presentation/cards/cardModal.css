@@ -1,27 +1,27 @@
-/* Modal Novo Cartão */
-.card-modal { width: 90%; max-width: 440px; padding: 1.5rem; border: none; border-radius: 20px; background: #fff; color: #0f172a; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); }
-.card-modal::backdrop { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); }
-.card-modal__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
-.card-modal__title { display: flex; align-items: center; gap: 0.5rem; }
-.card-modal__title .ion-icon { font-size: 1.4rem; color: #0284c7; }
-.card-modal__title h2 { font-size: 1.15rem; font-weight: 800; margin: 0; }
-.card-modal__close { display: grid; place-items: center; width: 32px; height: 32px; border: none; border-radius: 50%; background: #f1f5f9; color: #64748b; cursor: pointer; }
-.card-modal__form { display: flex; flex-direction: column; gap: 0.85rem; }
-.card-modal__error { padding: 10px 12px; border-radius: 8px; background: #fee2e2; color: #b91c1c; font-size: 0.85rem; }
-.cf-field { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
-.cf-field label { font-size: 0.78rem; font-weight: 700; color: #334155; }
-.cf-field input, .cf-field select { box-sizing: border-box; width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.65rem 0.85rem; font: inherit; font-size: 0.9rem; outline: none; background: #fff; color: #0f172a; color-scheme: light; }
-.cf-field input:not([type='color']), .cf-field select { min-height: 44px; }
-.cf-field input:focus, .cf-field select:focus { border-color: #0284c7; box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15); }
-.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-.cf-color { display: flex; align-items: center; gap: 0.75rem; }
-.cf-color input[type='color'] { width: 44px; height: 44px; padding: 0; border-radius: 8px; cursor: pointer; }
-.cf-color span { font-size: 0.72rem; color: #64748b; }
-.card-modal__footer { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 0.5rem; }
-.cf-btn { border: none; border-radius: 10px; font: inherit; cursor: pointer; }
-.cf-btn--secondary { padding: 0.65rem 1rem; background: #f1f5f9; font-weight: 600; color: #475569; }
-.cf-btn--primary { padding: 0.65rem 1.25rem; background: #0284c7; font-weight: 700; color: #fff; }
+/* Diálogos de cartão e de compra, direção "Painel de bordo". */
+.card-modal { width: 92%; max-width: 440px; max-height: 92vh; padding: var(--space-5); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius-1); background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-overlay); overflow-y: auto; }
+.card-modal::backdrop { background: var(--color-scrim); }
+.card-modal__header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-5); }
+.card-modal__title { display: flex; align-items: center; gap: var(--space-3); }
+.card-modal__title .ion-icon { color: var(--color-accent); font-size: var(--text-5); }
+.card-modal__title h2 { margin: 0; color: var(--color-text-strong); font-size: var(--text-4); }
+.card-modal__close { display: grid; flex: none; place-items: center; width: var(--target); height: var(--target); border: 0; border-radius: var(--radius-1); background: none; color: var(--color-muted); font-size: var(--text-6); cursor: pointer; }
+.card-modal__close:hover { background: var(--color-raised); color: var(--color-text-strong); }
+.card-modal__form { display: flex; flex-direction: column; gap: var(--space-5); }
+.card-modal__error { padding: var(--space-4); border: var(--border-width) solid var(--color-out); border-radius: var(--radius-1); background: var(--color-out-soft); color: var(--color-out); }
+.cf-field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.cf-field label { color: var(--color-muted); font-size: var(--text-1); font-weight: var(--weight-medium); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.cf-field input, .cf-field select { width: 100%; min-height: var(--target); padding: 0 var(--space-4); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius-1); background-color: var(--color-bg); color: var(--color-text); font: inherit; }
+.cf-field input::placeholder { color: var(--color-muted); }
+.card-modal :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); align-items: end; }
+.cf-color { display: flex; align-items: center; gap: var(--space-4); }
+.cf-color input[type='color'] { flex: none; width: var(--target); height: var(--target); padding: var(--space-2); cursor: pointer; }
+.cf-color span, .cf-hint { color: var(--color-muted); font-size: var(--text-2); }
+.cf-hint { margin: 0; }
+.card-modal__footer { display: flex; justify-content: flex-end; gap: var(--space-4); }
+.cf-btn { min-height: var(--target); padding: 0 var(--space-5); border: var(--border-width) solid transparent; border-radius: var(--radius-1); font: inherit; font-weight: var(--weight-bold); cursor: pointer; }
+.cf-btn--secondary { border-color: var(--color-line-strong); background: none; color: var(--color-muted); }
+.cf-btn--primary { background: var(--color-accent); color: var(--color-on-accent); }
 .cf-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.cf-field input:disabled, .cf-field select:disabled { background: #f1f5f9; color: #94a3b8; cursor: not-allowed; }
-.cf-hint { font-size: 0.72rem; color: #64748b; margin: 0.25rem 0 0.5rem; line-height: 1.35; }
-.card-modal__close:focus-visible { outline: 2px solid #3880ff; outline-offset: 2px; }
+.cf-field input:disabled, .cf-field select:disabled { opacity: 0.45; cursor: not-allowed; }

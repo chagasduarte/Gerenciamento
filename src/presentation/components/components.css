@@ -2,12 +2,12 @@
 .ion-icon { display: inline-block; width: 1em; height: 1em; flex-shrink: 0; background-color: currentColor; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; vertical-align: -0.125em; }
 
 /* Tipografia das telas já redesenhadas e de todos os diálogos */
-.screen, .modal, .tx-modal, .confirm, .sheet, .toast { font-family: var(--font-mono); font-size: var(--text-3); line-height: var(--leading-body); font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
+.screen, .modal, .tx-modal, .card-modal, .confirm, .sheet, .toast { font-family: var(--font-mono); font-size: var(--text-3); line-height: var(--leading-body); font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
 .screen :is(button, a, input, select, [tabindex]):focus-visible, :is(.modal, .confirm, .toast) :is(button, a, input, select):focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 
-.spinner { display: inline-block; width: var(--space-4); height: var(--space-4); background: var(--color-accent); animation: spinner-blink 0.9s steps(2, start) infinite; }
+:is(.screen, .dashboard-status) .spinner { display: inline-block; width: var(--space-4); height: var(--space-4); border: 0; border-radius: 0; background: var(--color-accent); animation: spinner-blink 0.9s steps(2, start) infinite; }
 @keyframes spinner-blink { to { visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+@media (prefers-reduced-motion: reduce) { :is(.screen, .dashboard-status) .spinner { animation: none; } }
 
 /* Botões */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3); border: var(--border-width) solid transparent; border-radius: var(--radius-1); background: none; color: inherit; font: inherit; font-weight: var(--weight-bold); cursor: pointer; }
@@ -35,7 +35,7 @@
 /* Formulários */
 .form-group { margin-bottom: var(--space-5); }
 .form-group label { display: block; margin-bottom: var(--space-2); color: var(--color-muted); font-size: var(--text-1); font-weight: var(--weight-medium); letter-spacing: var(--tracking-label); text-transform: uppercase; }
-.form-group input:not([type='color']), .form-group select { width: 100%; height: var(--target); padding: 0 var(--space-4); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius-1); background: var(--color-bg); color: var(--color-text); font: inherit; }
+.form-group input:not([type='color']), .form-group select { width: 100%; height: var(--target); padding: 0 var(--space-4); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius-1); background-color: var(--color-bg); color: var(--color-text); font: inherit; }
 .form-group input::placeholder { color: var(--color-muted); }
 .form-group input:focus-visible, .form-group select:focus-visible, .icon-option:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 1px; }
 .form-group select option { background: var(--color-surface); }
@@ -95,3 +95,32 @@
 .advice--attention { border-left-color: var(--color-text); }
 .advice--avoid { border-left-color: var(--color-out); } .advice--avoid .advice__head { color: var(--color-out); }
 .advice--unknown { border-left-color: var(--color-muted); } .advice--unknown .advice__head { color: var(--color-muted); }
+
+/* Barra segmentada */
+.segbar { height: var(--space-3); background: repeating-linear-gradient(90deg, var(--color-track) 0 var(--segment), transparent var(--segment) var(--segment-step)); }
+.segbar > span { display: block; height: 100%; background: repeating-linear-gradient(90deg, currentColor 0 var(--segment), transparent var(--segment) var(--segment-step)); }
+.segbar--in { color: var(--color-accent); }
+.segbar--out { color: var(--color-out); }
+.segbar--large { height: var(--space-5); }
+.segbar--mid { color: var(--color-text); }
+
+/* Cabeçalho e botão flutuante das telas */
+.screen-header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.screen-header h1 { flex: 1; min-width: 0; margin: 0; color: var(--color-text-strong); font-size: var(--text-6); line-height: var(--leading-tight); letter-spacing: var(--tracking-number); }
+.screen-header__btn { display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--target); height: var(--target); padding: 0; border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius-1); background: none; color: var(--color-accent); font-size: var(--text-5); cursor: pointer; }
+.screen-header__btn:hover:not(:disabled) { background: var(--color-raised); }
+.screen-header__btn:disabled { opacity: 0.45; cursor: default; }
+.screen-fab { position: fixed; right: var(--space-5); bottom: calc(5.25rem + env(safe-area-inset-bottom)); z-index: 99; display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border: 0; border-radius: var(--radius-1); background: var(--color-accent); color: var(--color-on-accent); box-shadow: var(--shadow-overlay); font-size: var(--text-6); cursor: pointer; }
+@media (min-width: 769px) { .screen-fab { bottom: var(--space-6); } }
+
+/* Blocos de estado: carregando, erro e vazio */
+.screen-state { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); padding: var(--space-7) var(--space-5); border: var(--border-width) dashed var(--color-line-strong); border-radius: var(--radius-1); color: var(--color-muted); text-align: center; }
+.screen-state :is(h2, p) { margin: 0; }
+.screen-state h2 { color: var(--color-text-strong); font-size: var(--text-4); }
+.screen-state > .ion-icon { font-size: var(--text-6); }
+.screen-state--error { border-style: solid; border-color: var(--color-out); background: var(--color-out-soft); }
+.screen-state--error, .screen-state--error h2, .screen-state--error > .ion-icon { color: var(--color-out); }
+@media (max-width: 640px) { .screen-header h1 { font-size: var(--text-5); } }
+
+/* Lista de opções com a mesma altura dos campos (o WebKit ignora a altura no estilo nativo) */
+.form-group select, .cf-field select { appearance: none; -webkit-appearance: none; padding-right: var(--space-7); background-image: linear-gradient(45deg, transparent 50%, var(--color-muted) 50%), linear-gradient(135deg, var(--color-muted) 50%, transparent 50%); background-position: right 17px center, right 12px center; background-size: 5px 5px; background-repeat: no-repeat; }

@@ -1,7 +1,7 @@
 # Direção C · Painel de bordo
 
 Cockpit de dados: escuro quase preto, denso, técnico e preciso. Mais informação por tela, sem enfeite.
-Aplicada no painel inicial, no menu (todas as telas), nos diálogos compartilhados e em Lançamentos.
+Aplicada no painel inicial, no menu (todas as telas), nos diálogos compartilhados, em Lançamentos e em Cartões (lista e detalhe).
 As demais telas ainda têm o visual antigo. Tokens em `src/styles/tokens.css`.
 
 ## Cores (só tema escuro; não há versão clara)
@@ -67,6 +67,12 @@ Uma família: **JetBrains Mono Variable**, hospedada localmente (`@fontsource-va
 - **Carregando:** `——` no lugar dos valores (nunca zero falso), bloco piscando (parado com `prefers-reduced-motion`).
 - **Erro:** faixa coral com a mensagem e “Tentar novamente”; sem dados, os valores ficam em `——`.
 - **Vazio:** caixa tracejada dizendo o que não há no período.
+
+- **Cabeçalho de tela:** título de 26 px (18 px no celular) e botões quadrados de 44 px; botão flutuante turquesa.
+- **Cartão de crédito:** bloco `surface` com faixa lateral de 4 px na cor escolhida pelo usuário (sem degradê).
+  Uso do limite: turquesa até 65%, `text` até 85%, coral acima; o percentual e os valores aparecem em texto.
+- **Situação da fatura:** quadrado cheio (paga), vazado (aberta, vencida em coral) ou meio cheio (fechada), sempre com a palavra.
+- **Blocos de estado:** caixa tracejada (carregando e vazio) ou coral (erro, com “Tentar Novamente”).
 
 ## Este estilo NUNCA
 

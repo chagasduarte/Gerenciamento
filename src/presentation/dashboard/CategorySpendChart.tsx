@@ -55,25 +55,25 @@ export function CategorySpendChart({ items, unavailable, loading }: { items: Exp
         </p>
       ) : (
         <>
-        <div className="category-axis" aria-hidden="true">
-          <div className="category-axis__ruler">
+        <div className="spend-axis" aria-hidden="true">
+          <div className="spend-axis__ruler">
             {scale.ticks.map((t) => (
-              <span key={t} className="category-axis__tick" style={{ left: width(t) }}>{tickLabel(t)}</span>
+              <span key={t} className="spend-axis__tick" style={{ left: width(t) }}>{tickLabel(t)}</span>
             ))}
           </div>
         </div>
-        <ul className="category-list">
+        <ul className="spend-list">
           {rows.map((r) => (
             <li key={r.name} title={`${r.name}: pago ${brl2.format(r.paid)} (${share(r.paid)} do total), pendente ${brl2.format(r.pending)} (${share(r.pending)} do total)`}>
-              <span className="category-list__name">{r.name}</span>
-              <span className="category-list__bar" aria-hidden="true">
-                <i className="category-list__paid" style={{ width: width(r.paid) }} />
-                <i className="category-list__pending" style={{ width: width(r.pending) }} />
+              <span className="spend-list__name">{r.name}</span>
+              <span className="spend-list__bar" aria-hidden="true">
+                <i className="spend-list__paid" style={{ width: width(r.paid) }} />
+                <i className="spend-list__pending" style={{ width: width(r.pending) }} />
               </span>
-              <span className="category-list__value category-list__value--paid"><span className="category-list__key">Pago </span>{brl2.format(r.paid)}</span>
-              <span className="category-list__value category-list__value--pending"><span className="category-list__key">Pendente </span>{brl2.format(r.pending)}</span>
-              <strong className="category-list__total">{brl2.format(r.paid + r.pending)}</strong>
-              <span className="category-list__share">{share(r.paid + r.pending)}</span>
+              <span className="spend-list__value spend-list__value--paid"><span className="spend-list__key">Pago </span>{brl2.format(r.paid)}</span>
+              <span className="spend-list__value spend-list__value--pending"><span className="spend-list__key">Pendente </span>{brl2.format(r.pending)}</span>
+              <strong className="spend-list__total">{brl2.format(r.paid + r.pending)}</strong>
+              <span className="spend-list__share">{share(r.paid + r.pending)}</span>
             </li>
           ))}
         </ul>

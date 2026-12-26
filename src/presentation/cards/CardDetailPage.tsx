@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import type { CardGateway } from '../../application/cardGateway'
 import { usePeriod } from '../../application/period'
@@ -13,6 +13,7 @@ import { brl2 } from '../dashboard/format'
 import { MonthSelector } from '../dashboard/MonthSelector'
 import { CardFormModal } from './CardFormModal'
 import { PurchaseFormModal } from './PurchaseFormModal'
+import '../components/components.css'
 import './cardDetail.css'
 
 const dateBr = (iso: string) => iso.split('-').reverse().join('/')
@@ -114,12 +115,12 @@ export function CardDetailPage({ gateway, categoryGateway }: { gateway: CardGate
   }, [confirm, invoice, title])
 
   return (
-    <div className="cd-page">
-      <header className="cd-bar">
-        <Link to="/cartoes" className="cd-bar__icon" aria-label="Voltar"><IonIcon name="arrow-back-outline" /></Link>
+    <div className="cd-page screen">
+      <header className="screen-header">
+        <Link to="/cartoes" className="screen-header__btn" aria-label="Voltar"><IonIcon name="arrow-back-outline" /></Link>
         <h1>Gestão do Cartão</h1>
-        {card && <button type="button" className="cd-bar__icon" onClick={() => setEditCard(true)} aria-label="Editar Cartão"><IonIcon name="create-outline" /></button>}
-        <button type="button" className="cd-bar__icon" onClick={() => setPurchase({ open: true, item: null })} disabled={!card} aria-label="Nova Compra"><IonIcon name="add-outline" /></button>
+        {card && <button type="button" className="screen-header__btn" onClick={() => setEditCard(true)} aria-label="Editar Cartão"><IonIcon name="create-outline" /></button>}
+        <button type="button" className="screen-header__btn" onClick={() => setPurchase({ open: true, item: null })} disabled={!card} aria-label="Nova Compra"><IonIcon name="add-outline" /></button>
       </header>
 
       <div className="cd-content">
@@ -127,21 +128,21 @@ export function CardDetailPage({ gateway, categoryGateway }: { gateway: CardGate
           <MonthSelector month={month} year={year} onMonth={(m) => setPeriod((p) => ({ ...p, month: m }))} onPrev={() => goMonth(-1)} onNext={() => goMonth(1)} />
         </div>
 
-        {!card && loading && <div className="cd-state" role="status"><span className="cd-spinner" /><p>Carregando dados do cartão e faturas...</p></div>}
+        {!card && loading && <div className="screen-state" role="status"><span className="spinner" /><p>Carregando dados do cartão e faturas...</p></div>}
 
         {!card && error && (
-          <div className="cd-state cd-state--error" role="alert">
+          <div className="screen-state screen-state--error" role="alert">
             <IonIcon name="alert-circle-outline" />
             <h2>Não foi possível carregar o cartão</h2>
             <p>{error}</p>
-            <button type="button" className="cd-outline-btn" onClick={refresh}>Tentar Novamente</button>
-            <button type="button" className="cd-outline-btn" onClick={() => navigate('/cartoes')}>Voltar aos cartões</button>
+            <button type="button" className="btn btn--outline" onClick={refresh}>Tentar Novamente</button>
+            <button type="button" className="btn btn--outline" onClick={() => navigate('/cartoes')}>Voltar aos cartões</button>
           </div>
         )}
 
         {card && data && (
-          <div className={loading ? 'cd-body cd-body--loading' : 'cd-body'}>
-            <section className="cd-surface" style={{ background: `linear-gradient(135deg, ${card.color || '#1e293b'} 0%, #0f172a 100%)` }}>
+          <div className={loading ? 'cd-body cd-body--loading' : 'cd-body'} aria-busy={loading}>
+            <section className="cd-surface" style={{ '--card-color': card.color || 'var(--color-line-strong)' } as CSSProperties}>
               <div className="cd-surface__top">
                 <div className="cd-brand"><IonIcon name="card-outline" /><span>{card.brand || 'Crédito'}</span></div>
                 <span className="cd-pill">Ativo</span>
@@ -156,8 +157,8 @@ export function CardDetailPage({ gateway, categoryGateway }: { gateway: CardGate
               </div>
               <div className="cd-limits">
                 <div className="cd-limits__row"><span>Consumo do Limite</span><span>{brl2.format(card.committed)} / {brl2.format(card.limit)}</span></div>
-                <div className="cd-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(ratio * 100)} aria-label="Limite utilizado">
-                  <span style={{ width: `${ratio * 100}%`, background: ratio > 0.85 ? '#eb445a' : ratio > 0.65 ? '#ffc409' : '#2dd36f' }} />
+                <div className={`segbar segbar--large segbar--${ratio > 0.85 ? 'out' : ratio > 0.65 ? 'mid' : 'in'}`} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(ratio * 100)} aria-label="Limite utilizado">
+                  <span style={{ width: `${ratio * 100}%` }} />
                 </div>
                 <div className="cd-limits__row cd-limits__row--foot">
                   <span>Disponível: <strong>{brl2.format(card.available)}</strong></span>
@@ -184,7 +185,7 @@ export function CardDetailPage({ gateway, categoryGateway }: { gateway: CardGate
                     <div><IonIcon name="calendar-outline" /><span>Vence em: <strong>{dateBr(invoice.dueDate)}</strong></span></div>
                   </div>
                   {invoice.status !== 'Paid' ? (
-                    <button type="button" className="cd-pay" onClick={() => setConfirm({ kind: 'pay' })} disabled={busyAny}>
+                    <button type="button" className="btn btn--primary cd-pay" onClick={() => setConfirm({ kind: 'pay' })} disabled={busyAny}>
                       <IonIcon name="checkmark-circle-outline" /> Pagar Fatura
                     </button>
                   ) : (
@@ -209,7 +210,7 @@ export function CardDetailPage({ gateway, categoryGateway }: { gateway: CardGate
                 <ul className="cd-list">
                   {invoice.items.map((item) => (
                     <li key={item.id} className="cd-item">
-                      <div className="cd-item__icon" style={{ color: item.categoryColor || '#3b82f6' }}><IonIcon name={item.categoryIcon || 'pricetag-outline'} /></div>
+                      <div className="cd-item__icon" style={{ color: item.categoryColor || 'var(--color-muted)' }}><IonIcon name={item.categoryIcon || 'pricetag-outline'} /></div>
                       <div className="cd-item__main">
                         <span className="cd-item__title">{item.description}</span>
                         <div className="cd-item__meta">
@@ -238,7 +239,7 @@ export function CardDetailPage({ gateway, categoryGateway }: { gateway: CardGate
         )}
       </div>
 
-      {card && <button type="button" className="cd-fab" onClick={() => setPurchase({ open: true, item: null })} aria-label="Nova Compra"><IonIcon name="add-outline" /></button>}
+      {card && <button type="button" className="screen-fab" onClick={() => setPurchase({ open: true, item: null })} aria-label="Nova Compra"><IonIcon name="add-outline" /></button>}
 
       <PurchaseFormModal open={purchase.open} item={purchase.item} categories={categories} onClose={() => setPurchase((p) => ({ ...p, open: false }))} onSave={savePurchase} />
       <CardFormModal open={editCard} card={card ?? null} onClose={() => setEditCard(false)} onSave={saveCard} />

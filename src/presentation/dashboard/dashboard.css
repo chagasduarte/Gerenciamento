@@ -20,13 +20,6 @@
 .dashboard-error { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-3) var(--space-4); border: var(--border-width) solid var(--color-out); border-radius: var(--radius-1); background: var(--color-out-soft); color: var(--color-out); }
 .dashboard-error button { min-height: var(--target); padding: 0 var(--space-4); border: var(--border-width) solid var(--color-out); border-radius: var(--radius-1); background: transparent; color: var(--color-out); cursor: pointer; }
 
-/* Barra segmentada */
-.segbar { height: var(--space-3); background: repeating-linear-gradient(90deg, var(--color-track) 0 var(--segment), transparent var(--segment) var(--segment-step)); }
-.segbar > span { display: block; height: 100%; background: repeating-linear-gradient(90deg, currentColor 0 var(--segment), transparent var(--segment) var(--segment-step)); }
-.segbar--in { color: var(--color-accent); }
-.segbar--out { color: var(--color-out); }
-.segbar--large { height: var(--space-5); }
-
 /* Métricas: 1 principal + 3 secundárias, mesma linguagem */
 .metric-row { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
 .metric-card { container-type: inline-size; display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; padding: var(--space-4) var(--space-5); border: var(--border-width) solid var(--color-line); border-radius: var(--radius-1); background: var(--color-surface); }
@@ -61,28 +54,28 @@
 .category-chart__legend span { display: inline-flex; align-items: flex-end; gap: var(--space-2); }
 .category-chart__marker { display: inline-block; width: var(--space-3); height: var(--space-4); background: var(--color-accent); }
 .category-chart__marker--pending { height: var(--space-2); margin-bottom: var(--space-2); background: var(--color-out); }
-.category-list { list-style: none; }
-.category-axis { display: grid; grid-template-columns: minmax(0, 8rem) minmax(4rem, 1fr) 7.5rem 7.5rem 7.5rem 3.5rem; gap: var(--space-4); }
-.category-axis__ruler { grid-column: 2; position: relative; height: var(--space-6); border-bottom: var(--border-width) solid var(--color-line-strong); color: var(--color-muted); font-size: var(--text-1); }
-.category-axis__tick { position: absolute; bottom: 0; transform: translateX(-50%); white-space: nowrap; }
-.category-axis__tick::after { content: ''; position: absolute; left: 50%; top: 100%; width: var(--border-width); height: var(--space-2); background: var(--color-line-strong); }
-.category-axis__tick:first-child { transform: none; }
-.category-axis__tick:first-child::after { left: 0; }
-.category-axis__tick:last-child { transform: translateX(-100%); }
-.category-axis__tick:last-child::after { left: auto; right: 0; }
-.category-list li { display: grid; grid-template-columns: minmax(0, 8rem) minmax(4rem, 1fr) 7.5rem 7.5rem 7.5rem 3.5rem; grid-template-areas: 'name bar paid pending total share'; align-items: center; gap: var(--space-4); min-height: var(--space-7); border-top: var(--border-width) solid var(--color-line); }
-.category-list li:hover { background: var(--color-surface); }
-.category-list__name { grid-area: name; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.category-list__bar { grid-area: bar; display: flex; align-items: center; height: var(--space-4); }
-.category-list__bar i { display: block; background: repeating-linear-gradient(90deg, currentColor 0 var(--segment), transparent var(--segment) var(--segment-step)); }
-.category-list__paid { height: 100%; color: var(--color-accent); }
-.category-list__pending { height: var(--space-2); color: var(--color-out); }
-.category-list__value { font-size: var(--text-2); text-align: right; white-space: nowrap; }
-.category-list__value--paid { grid-area: paid; color: var(--color-accent); }
-.category-list__value--pending { grid-area: pending; color: var(--color-out); }
-.category-list__key { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.category-list__total { grid-area: total; color: var(--color-text-strong); font-weight: var(--weight-bold); text-align: right; white-space: nowrap; }
-.category-list__share { grid-area: share; color: var(--color-muted); font-size: var(--text-2); text-align: right; }
+.spend-list { list-style: none; }
+.spend-axis { display: grid; grid-template-columns: minmax(0, 8rem) minmax(4rem, 1fr) 7.5rem 7.5rem 7.5rem 3.5rem; gap: var(--space-4); }
+.spend-axis__ruler { grid-column: 2; position: relative; height: var(--space-6); border-bottom: var(--border-width) solid var(--color-line-strong); color: var(--color-muted); font-size: var(--text-1); }
+.spend-axis__tick { position: absolute; bottom: 0; transform: translateX(-50%); white-space: nowrap; }
+.spend-axis__tick::after { content: ''; position: absolute; left: 50%; top: 100%; width: var(--border-width); height: var(--space-2); background: var(--color-line-strong); }
+.spend-axis__tick:first-child { transform: none; }
+.spend-axis__tick:first-child::after { left: 0; }
+.spend-axis__tick:last-child { transform: translateX(-100%); }
+.spend-axis__tick:last-child::after { left: auto; right: 0; }
+.spend-list li { display: grid; grid-template-columns: minmax(0, 8rem) minmax(4rem, 1fr) 7.5rem 7.5rem 7.5rem 3.5rem; grid-template-areas: 'name bar paid pending total share'; align-items: center; gap: var(--space-4); min-height: var(--space-7); border-top: var(--border-width) solid var(--color-line); }
+.spend-list li:hover { background: var(--color-surface); }
+.spend-list__name { grid-area: name; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spend-list__bar { grid-area: bar; display: flex; align-items: center; height: var(--space-4); }
+.spend-list__bar i { display: block; background: repeating-linear-gradient(90deg, currentColor 0 var(--segment), transparent var(--segment) var(--segment-step)); }
+.spend-list__paid { height: 100%; color: var(--color-accent); }
+.spend-list__pending { height: var(--space-2); color: var(--color-out); }
+.spend-list__value { font-size: var(--text-2); text-align: right; white-space: nowrap; }
+.spend-list__value--paid { grid-area: paid; color: var(--color-accent); }
+.spend-list__value--pending { grid-area: pending; color: var(--color-out); }
+.spend-list__key { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.spend-list__total { grid-area: total; color: var(--color-text-strong); font-weight: var(--weight-bold); text-align: right; white-space: nowrap; }
+.spend-list__share { grid-area: share; color: var(--color-muted); font-size: var(--text-2); text-align: right; }
 
 /* Despesas e obrigações */
 .expenses-card__table-wrap { overflow-x: auto; }
@@ -113,11 +106,11 @@
 
 /* Listas em duas ou três linhas quando as colunas não cabem */
 @media (max-width: 1023px) {
-  .category-list li { grid-template-columns: minmax(0, 1fr) auto 3.5rem; grid-template-areas: 'name total share' 'bar bar bar' 'paid pending pending'; gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; }
-  .category-list__value { text-align: left; }
-  .category-axis { grid-template-columns: minmax(0, 1fr); }
-  .category-axis__ruler { grid-column: 1; }
-  .category-list__key { position: static; width: auto; height: auto; clip: auto; }
+  .spend-list li { grid-template-columns: minmax(0, 1fr) auto 3.5rem; grid-template-areas: 'name total share' 'bar bar bar' 'paid pending pending'; gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; }
+  .spend-list__value { text-align: left; }
+  .spend-axis { grid-template-columns: minmax(0, 1fr); }
+  .spend-axis__ruler { grid-column: 1; }
+  .spend-list__key { position: static; width: auto; height: auto; clip: auto; }
   .expenses-table, .expenses-table tbody { display: block; }
   .expenses-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .expenses-table tbody tr { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: 'desc desc desc amount' 'date origin category status'; align-items: center; gap: var(--space-2) var(--space-3); padding: var(--space-3) 0; border-top: var(--border-width) solid var(--color-line); }
