@@ -17,6 +17,7 @@
   --color-on-accent: #07090c;   /* texto sobre o turquesa */
   --color-out: #ff8a70;         /* saída, pendente, erro, negativo */
   --color-out-soft: #2a1512;    /* fundo de erro */
+  --color-scrim: rgb(0 0 0 / 0.72); /* véu atrás de diálogos */
 
   /* Tipografia: 1 família, 7 tamanhos */
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;

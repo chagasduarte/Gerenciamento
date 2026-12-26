@@ -1,0 +1,12 @@
+/* Seletor de mês (usado em várias telas). */
+.month-selector { display: inline-flex; align-items: center; gap: var(--space-1); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius-1); background: var(--color-surface); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.month-selector__nav { width: var(--target); height: var(--target); border: 0; border-radius: var(--radius-0); background: none; color: var(--color-text); font-family: inherit; font-size: var(--text-6); line-height: 1; cursor: pointer; }
+.month-selector__nav:hover { background: var(--color-raised); color: var(--color-accent); }
+.month-selector__label { display: inline-flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-2); color: var(--color-text-strong); font-size: var(--text-3); font-weight: var(--weight-bold); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.month-selector__cal { color: var(--color-accent); flex-shrink: 0; }
+.month-selector select { appearance: none; -webkit-appearance: none; min-height: var(--target); padding: var(--space-1) var(--space-2); border: 0; border-radius: var(--radius-1); background: transparent; color: var(--color-text-strong); font: inherit; letter-spacing: inherit; text-transform: uppercase; cursor: pointer; }
+.month-selector select:hover { background: var(--color-raised); }
+.month-selector select option { background: var(--color-surface); color: var(--color-text); }
+.month-selector__year { color: var(--color-muted); }
+.month-selector :is(button, select):focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+@media (max-width: 640px) { .month-selector__label { gap: var(--space-2); padding: 0; } }

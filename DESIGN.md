@@ -1,7 +1,8 @@
 # Direção C · Painel de bordo
 
 Cockpit de dados: escuro quase preto, denso, técnico e preciso. Mais informação por tela, sem enfeite.
-Aplicada **só no painel inicial (`/dashboard`)**. Tokens em `src/styles/tokens.css`.
+Aplicada no painel inicial, no menu (todas as telas), nos diálogos compartilhados e em Lançamentos.
+As demais telas ainda têm o visual antigo. Tokens em `src/styles/tokens.css`.
 
 ## Cores (só tema escuro; não há versão clara)
 
@@ -21,6 +22,7 @@ Aplicada **só no painel inicial (`/dashboard`)**. Tokens em `src/styles/tokens.
 | `--color-on-accent` | `#07090c` | texto sobre turquesa (botão em hover) | 12,00 |
 | `--color-out` | `#ff8a70` | saída, pendente, erro, negativo | 8,66; 8,17; 7,51 no fundo de erro |
 | `--color-out-soft` | `#2a1512` | fundo de erro | |
+| `--color-scrim` | preto a 72% | véu atrás de diálogos | |
 
 O secundário da amostra (`#5f7284`) ficava em cerca de 4:1 sobre o fundo; foi clareado para `#7d91a4`.
 
@@ -54,7 +56,14 @@ Uma família: **JetBrains Mono Variable**, hospedada localmente (`@fontsource-va
 - **Listas e tabela:** linhas de 1 px, hover `surface`. Pago = quadrado cheio; pendente = quadrado vazado, sempre com a palavra.
   Nas categorias, pago = segmento alto; pendente = segmento baixo.
 - **Navegação:** fundo `bg`, item ativo `raised` + turquesa. No celular, barra inferior com as mesmas cores.
-- **Diálogos:** ainda não redesenhados (fora do painel). Quando forem: `surface`, borda `line-strong`, sombra `overlay`.
+- **Modal / confirmação / lista de ações / aviso:** fundo `surface`, borda `line-strong`, sombra `overlay`, véu `scrim`.
+  Fechar tem 44 px. Aviso: borda turquesa (sucesso) ou coral (erro).
+- **Formulário:** rótulo em caixa-alta `muted` (11 px); campo de 44 px, fundo `bg`, borda `line-strong`;
+  foco turquesa; inválido com borda e mensagem coral. Alternância de tipo: opção marcada com borda e fundo da cor.
+- **Abas / filtros:** grupo com borda única; marcada = fundo `accent-soft`, texto turquesa e traço de 2 px embaixo
+  (`aria-pressed`).
+- **Linha de lista (lançamento):** data · descrição e etiquetas · tipo · valor · situação · ações. Abaixo de 1100 px
+  vira três andares e editar/excluir passam para o menu “⋮”. A linha “Fatura {cartão}” tem ícone no lugar da data e seta.
 - **Carregando:** `——` no lugar dos valores (nunca zero falso), bloco piscando (parado com `prefers-reduced-motion`).
 - **Erro:** faixa coral com a mensagem e “Tentar novamente”; sem dados, os valores ficam em `——`.
 - **Vazio:** caixa tracejada dizendo o que não há no período.

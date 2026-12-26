@@ -191,10 +191,12 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
   const t = data?.totals
   const planned = budget?.month === `${period.year}-${period.month}` ? budget.planned : 0
   const executed = t?.expensePaid ?? 0
-  const budgetPercent = planned > 0 ? Math.min(100, (executed / planned) * 100) : null
+  const budgetPercent = data && planned > 0 ? Math.min(100, (executed / planned) * 100) : null
+  // Sem dados (carregando ou erro) mostra um traço, nunca um zero falso.
+  const money = (n: number) => (data ? brl2.format(n) : '——')
 
   return (
-    <section className="transactions-page" aria-labelledby="transactions-title">
+    <section className="transactions-page screen" aria-labelledby="transactions-title">
       <header className="transactions-page__header">
         <div>
           <p className="transactions-page__eyebrow">{periodLabel}</p>
@@ -233,23 +235,23 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
       <div className="transactions-summary" aria-label="Resumo do mês">
         <article className="transactions-summary__card transactions-summary__card--income">
           <span>Entradas no mês</span>
-          <strong>{brl2.format(t?.income ?? 0)}</strong>
-          <small className="transactions-summary__sub">Recebido: {brl2.format(t?.incomePaid ?? 0)} · A receber: {brl2.format(t?.incomePending ?? 0)}</small>
+          <strong>{money(t?.income ?? 0)}</strong>
+          <small className="transactions-summary__sub">Recebido: {money(t?.incomePaid ?? 0)} · A receber: {money(t?.incomePending ?? 0)}</small>
         </article>
         <article className="transactions-summary__card transactions-summary__card--expense">
           <span>Saídas no mês (inclui cartão)</span>
-          <strong>{brl2.format(t?.expense ?? 0)}</strong>
-          <small className="transactions-summary__sub">Pago: {brl2.format(t?.expensePaid ?? 0)} · A pagar: {brl2.format(t?.expensePending ?? 0)}</small>
+          <strong>{money(t?.expense ?? 0)}</strong>
+          <small className="transactions-summary__sub">Pago: {money(t?.expensePaid ?? 0)} · A pagar: {money(t?.expensePending ?? 0)}</small>
         </article>
         <article className="transactions-summary__card transactions-summary__card--expense">
           <span>Cartão no mês</span>
-          <strong>{brl2.format(t?.card ?? 0)}</strong>
-          <small className="transactions-summary__sub">Pago: {brl2.format(t?.cardPaid ?? 0)} · A pagar: {brl2.format(t?.cardPending ?? 0)}</small>
+          <strong>{money(t?.card ?? 0)}</strong>
+          <small className="transactions-summary__sub">Pago: {money(t?.cardPaid ?? 0)} · A pagar: {money(t?.cardPending ?? 0)}</small>
           <small className="transactions-summary__sub">Já incluído nas saídas do mês</small>
         </article>
         <article className="transactions-summary__card transactions-summary__card--pending">
           <span>Lançamentos pendentes</span>
-          <strong>{t?.pendingCount ?? 0}</strong>
+          <strong>{data ? t?.pendingCount ?? 0 : '——'}</strong>
           <small className="transactions-summary__sub">Itens aguardando baixa no mês</small>
         </article>
       </div>
@@ -259,9 +261,9 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
           <div className="transactions-budget__info">
             <IonIcon name="pie-chart-outline" />
             <span>
-              Executado (saídas pagas): <strong>{brl2.format(executed)}</strong>
+              Executado (saídas pagas): <strong>{money(executed)}</strong>
               {planned > 0
-                ? <> de <strong>{brl2.format(planned)}</strong> planejados ({Math.round(budgetPercent ?? 0)}%)</>
+                ? <> de <strong>{brl2.format(planned)}</strong> planejados{budgetPercent !== null && ` (${Math.round(budgetPercent)}%)`}</>
                 : <> — sem orçamento definido para o mês</>}
             </span>
           </div>
@@ -277,7 +279,7 @@ export function TransactionsPage({ gateway, categoryGateway, cardGateway, budget
       <section className="transactions-list" aria-labelledby="transactions-list-title">
         <div className="transactions-list__header">
           <h2 id="transactions-list-title">Movimentações recentes</h2>
-          <span>{items.length} lançamentos</span>
+          <span>{data ? items.length : '——'} lançamentos</span>
         </div>
 
         {loading && <div className="transactions-list__state" role="status"><span className="spinner" /><span>Carregando lançamentos...</span></div>}

@@ -1,5 +1,5 @@
 import { MONTH_NAMES } from '../../domain/dashboard'
-import './dashboard.css'
+import './MonthSelector.css'
 
 interface Props {
   month: number

@@ -1,18 +1,6 @@
 /* Painel inicial, direção "Painel de bordo" (ver DESIGN.md). O painel usa só os tokens de src/styles/tokens.css. */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---- Seletor de mês: base original, ainda usada por Lançamentos, Planejamento, Relatórios e Cartão ---- */
-.month-selector { display: inline-flex; align-items: center; gap: 0.25rem; background: #1b2028; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 0.2rem 0.35rem; }
-.month-selector__nav { background: none; border: none; color: #cfd6e4; font-size: 1.5rem; line-height: 1; width: 34px; height: 34px; border-radius: 8px; cursor: pointer; }
-.month-selector__nav:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
-.month-selector__label { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0 4px; font-size: 0.95rem; font-weight: 600; color: #f4f6fa; }
-.month-selector__cal { color: #709366; flex-shrink: 0; }
-.month-selector select { appearance: none; -webkit-appearance: none; background: transparent; border: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; outline: none; padding: 2px 4px; border-radius: 6px; }
-.month-selector select:hover { background: rgba(255, 255, 255, 0.06); }
-.month-selector select option { background: #1a202c; color: #fff; }
-.month-selector__year { color: #8fa0b1; font-size: 0.9rem; font-weight: 500; }
-
-/* ---- A partir daqui, só o painel ---- */
 .dashboard-grid { display: flex; flex-direction: column; gap: var(--space-4); max-width: 1400px; margin: 0 auto; padding: var(--space-4); color: var(--color-text); font-family: var(--font-mono); font-size: var(--text-3); line-height: var(--leading-body); font-variant-numeric: tabular-nums; font-variant-ligatures: none; }
 :where(.dashboard-grid h2, .dashboard-grid p, .dashboard-grid ul, .dashboard-grid dl, .dashboard-grid dd) { margin: 0; padding: 0; }
 .dashboard-grid button, .dashboard-grid select { font-family: inherit; }
@@ -23,15 +11,6 @@
 
 /* Barra de ferramentas */
 .dashboard-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.dashboard-grid .month-selector { gap: var(--space-1); padding: 0; border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius-1); background: var(--color-surface); }
-.dashboard-grid .month-selector__nav { width: var(--target); height: var(--target); border-radius: var(--radius-0); color: var(--color-text); font-size: var(--text-6); }
-.dashboard-grid .month-selector__nav:hover { background: var(--color-raised); color: var(--color-accent); }
-.dashboard-grid .month-selector__label { gap: var(--space-3); padding: 0 var(--space-2); color: var(--color-text-strong); font-size: var(--text-3); font-weight: var(--weight-bold); letter-spacing: var(--tracking-label); text-transform: uppercase; }
-.dashboard-grid .month-selector__cal { color: var(--color-accent); }
-.dashboard-grid .month-selector select { min-height: var(--target); border-radius: var(--radius-1); color: var(--color-text-strong); font-weight: var(--weight-bold); letter-spacing: inherit; text-transform: uppercase; }
-.dashboard-grid .month-selector select:hover { background: var(--color-raised); }
-.dashboard-grid .month-selector select option { background: var(--color-surface); color: var(--color-text); }
-.dashboard-grid .month-selector__year { color: var(--color-muted); font-size: var(--text-3); }
 .dashboard-status, .dashboard-refresh { display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--target); color: var(--color-muted); font-size: var(--text-1); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .dashboard-refresh { padding: 0 var(--space-4); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius-1); background: transparent; color: var(--color-accent); cursor: pointer; }
 .dashboard-refresh:hover { background: var(--color-accent); color: var(--color-on-accent); }
