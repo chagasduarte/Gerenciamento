@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react'
 import { brl0 } from './format'
+import { isSettled } from './metric'
 
 interface Props {
   title: string
@@ -20,6 +21,8 @@ interface Props {
 export function MetricCard({ title, currentAmount, targetAmount, descriptionLabel, primary, tone = 'in', unavailable, showZeroTarget }: Props) {
   const progress = !unavailable && targetAmount > 0 ? Math.min(Math.max(currentAmount / targetAmount, 0), 1) : null
   const negative = !unavailable && currentAmount < 0
+  // Os de apoio, quando o realizado já é igual ao previsto, mostram só o número grande.
+  const settled = !primary && !unavailable && isSettled(currentAmount, targetAmount)
   const amount = unavailable ? '——' : brl0.format(currentAmount)
   return (
     <section className={`metric-card${primary ? ' metric-card--primary' : ''}`}>
@@ -28,10 +31,12 @@ export function MetricCard({ title, currentAmount, targetAmount, descriptionLabe
       <p className={`metric-card__amount${negative ? ' is-negative' : ''}`} style={{ '--chars': amount.length } as CSSProperties}>
         {amount}
       </p>
-      <p className="metric-card__target">
-        {descriptionLabel} {(targetAmount !== 0 || showZeroTarget) && <span className="nowrap">{unavailable ? '——' : brl0.format(targetAmount)}</span>}
-      </p>
-      {progress !== null && (
+      {!settled && (
+        <p className="metric-card__target">
+          {descriptionLabel} {(targetAmount !== 0 || showZeroTarget) && <span className="nowrap">{unavailable ? '——' : brl0.format(targetAmount)}</span>}
+        </p>
+      )}
+      {!settled && progress !== null && (
         <div className={`segbar segbar--${tone}`} role="progressbar" aria-valuemin={0} aria-valuemax={100}
           aria-valuenow={Math.round(progress * 100)} aria-label={title}>
           <span style={{ width: `${progress * 100}%` }} />
