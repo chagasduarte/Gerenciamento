@@ -6,6 +6,7 @@ import { httpStatementGateway } from '../../infrastructure/httpStatementGateway'
 import { httpTransactionGateway } from '../../infrastructure/httpTransactionGateway'
 import { IonIcon } from '../components/IonIcon'
 import { AssistantChat } from './AssistantChat'
+import '../components/components.css'
 import './chatbot.css'
 
 /**
@@ -33,7 +34,7 @@ export function ChatbotLauncher() {
 
   return (
     <>
-      <div ref={panel} id="chatbot-panel" className={`chatbot${wide ? ' chatbot--wide' : ''}`} role="dialog" aria-label="Assistente" hidden={!open}>
+      <div ref={panel} id="chatbot-panel" className={`chatbot screen${wide ? ' chatbot--wide' : ''}`} role="dialog" aria-label="Assistente" hidden={!open}>
         <header className="chatbot__header">
           <span className="chatbot__badge" aria-hidden="true"><IonIcon name="sparkles-outline" /></span>
           <div className="chatbot__title">

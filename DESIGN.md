@@ -1,8 +1,8 @@
 # Direção C · Painel de bordo
 
 Cockpit de dados: escuro quase preto, denso, técnico e preciso. Mais informação por tela, sem enfeite.
-Aplicada em todas as telas do app (painel, Lançamentos, Cartões, Relatórios, Planejamento, Empréstimos, Objetivos, Contas, Categorias, Dicas, Perfil, Login e Cadastro), no menu e nos diálogos compartilhados.
-Exceção: o Assistente (`/assistente`) ainda tem o visual antigo. Tokens em `src/styles/tokens.css`.
+Aplicada em todas as telas do app (painel, Lançamentos, Cartões, Relatórios, Planejamento, Empréstimos, Objetivos, Contas, Categorias, Dicas, Perfil, Login e Cadastro), no menu, nos diálogos compartilhados e no chatbot do Assistente.
+Tokens em `src/styles/tokens.css`.
 
 ## Cores (só tema escuro; não há versão clara)
 
@@ -78,9 +78,17 @@ Uma família: **JetBrains Mono Variable**, hospedada localmente (`@fontsource-va
   progressão em `text-strong`; barras de canto reto, grade em `line`. Cores de categoria são dado do usuário.
 - **Blocos de estado:** caixa tracejada (carregando e vazio) ou coral (erro, com “Tentar Novamente”).
 
+## Chatbot (Assistente)
+
+- **Botão do chat:** quadrado de 3,5rem, fundo `surface`, borda e ícone turquesa (o turquesa cheio fica para o "+" da tela). Nas telas com "+" flutuante, o "+" fica à esquerda dele, a `--space-4`, alinhado pela base.
+- **Painel:** 420px (ampliável a 720px) no computador, tela cheia no celular. Borda `line-strong` e sombra de sobreposição. O foco vai para o campo ao abrir; Esc fecha e devolve o foco ao botão.
+- **Balões:** resposta em `surface` com borda `line`; usuário em `accent-soft` com borda turquesa; erro em `out-soft` com borda e texto coral. Carregando é um quadrado piscando com "Analisando...".
+- **Sugestão, parecer e extrato:** ocupam a largura da conversa. Linha desmarcada do extrato usa `muted`, nunca opacidade no texto.
+
 ## Cores fora dos tokens (de propósito)
 
 - Cores que são dado: cor de categoria e de cartão (escolhidas pelo usuário, com padrões em `src/domain/`) e a paleta dos gráficos por categoria em `src/domain/report.ts`. Aparecem em faixa, ícone ou fatia, nunca como única forma de informar.
+- Conteúdo de imagem: o fundo branco aplicado à foto do recibo antes de virar JPEG (`src/presentation/assistant/image.ts`) é parte da imagem enviada, não da interface.
 - Marca de terceiro: as quatro cores do logotipo do Google no Login.
 - Fora do CSS: `theme-color` no `index.html` e no manifesto (`vite.config.ts`) repetem o valor de `--color-bg`; variável CSS não vale ali.
 
