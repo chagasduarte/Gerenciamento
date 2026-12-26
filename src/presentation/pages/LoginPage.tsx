@@ -1,5 +1,6 @@
 import { Navigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../../application/AuthContext'
+import '../components/components.css'
 import './LoginPage.css'
 
 const ERRORS: Record<string, string> = {
@@ -17,7 +18,7 @@ export function LoginPage() {
   if (user) return <Navigate to={user.registered ? "/" : "/cadastro"} replace />
 
   return (
-    <main className="login">
+    <main className="login screen">
       <section className="login__card">
         <h1>Contabilidade</h1>
         <p>Entre para acessar suas finanças.</p>

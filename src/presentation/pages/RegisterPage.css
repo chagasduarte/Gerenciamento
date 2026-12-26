@@ -1,14 +1,14 @@
-.register { min-height: 100vh; display: grid; place-items: center; background: #f4f6f8; padding: 1rem; }
-.register__card { width: 100%; max-width: 420px; background: #fff; border-radius: 12px; padding: 2.5rem 2rem; box-shadow: 0 4px 24px rgb(0 0 0 / 8%); display: flex; flex-direction: column; gap: 1rem; }
-.register__card h1 { margin: 0; font-size: 1.6rem; color: #1a2b3c; }
-.register__card p { margin: 0 0 .25rem; color: #5b6b7b; }
-.register__card label { display: flex; flex-direction: column; gap: .35rem; font-size: .9rem; font-weight: 500; color: #3c4a57; }
-.register__card input:not([type='checkbox']) { padding: .65rem .75rem; font-size: 1rem; border: 1px solid #cdd5dc; border-radius: 8px; }
-.register__card input:focus-visible { outline: 2px solid #2563eb; outline-offset: 1px; }
-.register__terms { flex-direction: row !important; align-items: flex-start; gap: .6rem !important; font-weight: 400 !important; }
-.register__terms input { margin-top: .2rem; }
-.register__error { background: #fdecea; color: #b3261e; border-radius: 8px; padding: .6rem .8rem; font-size: .9rem; }
-.register__submit { padding: .75rem 1rem; font-size: 1rem; font-weight: 600; color: #fff; background: #2563eb; border: 0; border-radius: 8px; cursor: pointer; }
-.register__submit:hover:not(:disabled) { background: #1d4ed8; }
-.register__submit:disabled { opacity: .6; cursor: default; }
-.register__link { background: none; border: 0; color: #5b6b7b; cursor: pointer; font-size: .9rem; text-decoration: underline; }
+/* Cadastro, direção "Painel de bordo". */
+.register { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; padding: var(--space-5); background: var(--color-bg); color: var(--color-text); color-scheme: dark; }
+.register__card { display: flex; flex-direction: column; gap: var(--space-5); width: 100%; max-width: 420px; padding: var(--space-7) var(--space-6); border: var(--border-width) solid var(--color-line); border-radius: var(--radius-1); background: var(--color-surface); }
+.register__card h1 { margin: 0; color: var(--color-text-strong); font-size: var(--text-6); line-height: var(--leading-tight); letter-spacing: var(--tracking-number); }
+.register__card p { margin: 0; color: var(--color-muted); }
+.register__card label { display: flex; flex-direction: column; gap: var(--space-2); color: var(--color-muted); font-size: var(--text-1); font-weight: var(--weight-medium); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.register__card input:not([type='checkbox']) { width: 100%; min-height: var(--target); padding: 0 var(--space-4); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius-1); background: var(--color-bg); color: var(--color-text); font: inherit; font-size: var(--text-4); }
+.register__card input::placeholder { color: var(--color-muted); }
+.register__card label.register__terms { flex-direction: row; align-items: center; gap: var(--space-4); min-height: var(--target); color: var(--color-text); font-size: var(--text-3); font-weight: var(--weight-regular); letter-spacing: 0; text-transform: none; }
+.register__terms input { flex: none; width: 1.25rem; height: 1.25rem; accent-color: var(--color-accent); }
+.register__error { padding: var(--space-4); border: var(--border-width) solid var(--color-out); border-radius: var(--radius-1); background: var(--color-out-soft); color: var(--color-out); }
+.register__submit { min-height: var(--target); border: 0; border-radius: var(--radius-1); background: var(--color-accent); color: var(--color-on-accent); font: inherit; font-weight: var(--weight-bold); cursor: pointer; }
+.register__submit:disabled { opacity: 0.45; cursor: default; }
+.register__link { min-height: var(--target); border: 0; background: none; color: var(--color-muted); font: inherit; text-decoration: underline; cursor: pointer; }

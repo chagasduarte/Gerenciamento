@@ -1,9 +1,9 @@
-.login { min-height: 100vh; display: grid; place-items: center; background: #f4f6f8; padding: 1rem; }
-.login__card { width: 100%; max-width: 380px; background: #fff; border-radius: 12px; padding: 2.5rem 2rem; text-align: center; box-shadow: 0 4px 24px rgb(0 0 0 / 8%); }
-.login__card h1 { margin: 0 0 .5rem; font-size: 1.75rem; color: #1a2b3c; }
-.login__card p { margin: 0 0 1.5rem; color: #5b6b7b; }
-.login__error { background: #fdecea; color: #b3261e; border-radius: 8px; padding: .6rem .8rem; margin-bottom: 1rem; font-size: .9rem; }
-.login__oauth { width: 100%; display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .7rem 1rem; font-size: 1rem; font-weight: 500; color: #3c4043; background: #fff; border: 1px solid #dadce0; border-radius: 8px; cursor: pointer; transition: background .15s, box-shadow .15s; }
-.login__oauth:hover { background: #f8f9fa; box-shadow: 0 1px 3px rgb(0 0 0 / 15%); }
-.login__oauth:focus-visible { outline: 2px solid #4285f4; outline-offset: 2px; }
-.login__oauth + .login__oauth { margin-top: .75rem; }
+/* Login, direção "Painel de bordo". */
+.login { display: grid; place-items: center; min-height: 100vh; min-height: 100dvh; padding: var(--space-5); background: var(--color-bg); color: var(--color-text); color-scheme: dark; }
+.login__card { width: 100%; max-width: 380px; padding: var(--space-7) var(--space-6); border: var(--border-width) solid var(--color-line); border-radius: var(--radius-1); background: var(--color-surface); }
+.login__card h1 { margin: 0 0 var(--space-2); color: var(--color-text-strong); font-size: var(--text-6); line-height: var(--leading-tight); letter-spacing: var(--tracking-number); }
+.login__card p { margin: 0 0 var(--space-6); color: var(--color-muted); }
+.login__error { margin-bottom: var(--space-5); padding: var(--space-4); border: var(--border-width) solid var(--color-out); border-radius: var(--radius-1); background: var(--color-out-soft); color: var(--color-out); }
+.login__oauth { display: flex; align-items: center; justify-content: center; gap: var(--space-4); width: 100%; min-height: var(--target); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius-1); background: none; color: var(--color-text-strong); font: inherit; font-weight: var(--weight-bold); cursor: pointer; }
+.login__oauth:hover { border-color: var(--color-accent); background: var(--color-raised); }
+.login__oauth + .login__oauth { margin-top: var(--space-4); }

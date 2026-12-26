@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../application/AuthContext'
 import { formatCpf, isValidCpf } from '../../domain/cpf'
+import '../components/components.css'
 import './RegisterPage.css'
 
 export function RegisterPage() {
@@ -43,7 +44,7 @@ function RegisterForm({ initialName, initialEmail }: { initialName: string; init
   }
 
   return (
-    <main className="register">
+    <main className="register screen">
       <form className="register__card" onSubmit={onSubmit} noValidate>
         <h1>Complete seu cadastro</h1>
         <p>Falta pouco para acessar a Contabilidade.</p>
