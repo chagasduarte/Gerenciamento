@@ -53,7 +53,8 @@ function toBase64(file: File): Promise<string> {
   })
 }
 
-export function AssistantPage({ gateway, transactionGateway, categoryGateway, cardGateway, statementGateway }: Props) {
+/** Conversa do assistente (corpo do chatbot): histórico, sugestões editáveis, conferência de extrato e campo de mensagem. */
+export function AssistantChat({ gateway, transactionGateway, categoryGateway, cardGateway, statementGateway }: Props) {
   const [messages, setMessages] = useState<Message[]>([WELCOME])
   const [text, setText] = useState('')
   const [photo, setPhoto] = useState<string | null>(null)
@@ -162,16 +163,8 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
   }
 
   return (
-    <section className="assistant" aria-labelledby="assistant-title">
+    <section className="assistant" aria-label="Assistente">
       <div className="assistant__chat">
-        <header className="assistant__header">
-          <span className="assistant__badge"><IonIcon name="sparkles-outline" /></span>
-          <div>
-            <h1 id="assistant-title">Assistente</h1>
-            <p>Lançamentos por texto, foto de recibo ou extrato (CSV/PDF)</p>
-          </div>
-        </header>
-
         <ol className="assistant__list" aria-live="polite" aria-label="Conversa com o assistente">
           {messages.map((m) => (
             <li key={m.id} className={`msg${m.author === 'user' ? ' msg--user' : ''}`}>
@@ -216,7 +209,7 @@ export function AssistantPage({ gateway, transactionGateway, categoryGateway, ca
             <IonIcon name="document-text-outline" />
           </button>
           <label htmlFor="chat-text" className="sr-only">Mensagem para o assistente</label>
-          <textarea id="chat-text" rows={1} value={text} maxLength={MAX_MESSAGE} placeholder="Ex.: mercado 230,50 ontem no cartão"
+          <textarea id="chat-text" rows={1} value={text} maxLength={MAX_MESSAGE} placeholder="Ex.: mercado 230,50 ontem"
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void send() } }} />
           <button type="submit" className="composer__btn composer__btn--send" aria-label="Enviar" disabled={!canSend}>
