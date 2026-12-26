@@ -1,121 +1,87 @@
-/* Portado de loans.page.scss e loan-details.component.scss do app Ionic (tema escuro). */
-.loans-wrap { min-height: 100%; color: #f5f6f8; }
-.loans__top-bar { position: sticky; top: 0; z-index: 20; background: #171d23; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
-.loans__header { max-width: 900px; margin: 0 auto; padding: 18px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.loans__header h1 { margin: 0; font-size: clamp(1.25rem, 4vw, 1.75rem); font-weight: 700; }
-.loans__title-group { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.loans__back { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; color: #f5f6f8; font-size: 1.3rem; text-decoration: none; }
-.loans__back:hover { background: rgba(255, 255, 255, 0.08); }
-.loans__refresh { color: #f5f6f8; }
-.loans__add-btn { display: none; }
-.loans { max-width: 900px; margin: 0 auto; padding: 16px 14px 28px; }
-.loans--wide { max-width: 1200px; }
-.loans__fab { display: flex; align-items: center; justify-content: center; position: fixed; bottom: calc(5.25rem + env(safe-area-inset-bottom)); right: 1.25rem; width: 3.5rem; height: 3.5rem; border-radius: 50%; border: none; background: #2dd36f; color: #000; font-size: 1.6rem; box-shadow: 0 8px 24px rgba(45, 211, 111, 0.4); z-index: 10; cursor: pointer; }
-@media (min-width: 701px) {
-  .loans { padding: 20px 28px 28px; }
-  .loans__header { padding: 22px 28px; }
-}
-@media (min-width: 769px) {
-  .loans__add-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: none; border-radius: 999px; background: #2dd36f; color: #000; font: inherit; font-weight: 700; cursor: pointer; }
-  .loans__fab { display: none; }
-}
-@media (max-width: 768px) { .loans { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); } }
+/* Empréstimos, direção "Painel de bordo". Nomes genéricos (badge, progress…) ficam presos a .loans-wrap. */
+.loans-wrap { display: flex; flex-direction: column; gap: var(--space-4); max-width: 1200px; margin: 0 auto; padding: var(--space-4) var(--space-4) calc(6rem + env(safe-area-inset-bottom)); }
+.loans-wrap :is(h1, h2, h3, p, ul) { margin: 0; }
+.loans__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.loans__header h1 { min-width: 0; color: var(--color-text-strong); font-size: var(--text-6); line-height: var(--leading-tight); letter-spacing: var(--tracking-number); }
+.loans__title-group { display: flex; flex: 1; align-items: center; gap: var(--space-4); min-width: 0; }
+.loans__back { display: inline-flex; flex: none; align-items: center; justify-content: center; width: var(--target); height: var(--target); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius-1); color: var(--color-accent); font-size: var(--text-5); text-decoration: none; }
+.loans__back:hover { background: var(--color-raised); }
+.loans__header-actions { display: flex; align-items: center; gap: var(--space-2); }
+.loans__add-btn { display: none; align-items: center; gap: var(--space-3); min-height: var(--target); padding: 0 var(--space-5); border: 0; border-radius: var(--radius-1); background: var(--color-accent); color: var(--color-on-accent); font: inherit; font-weight: var(--weight-bold); cursor: pointer; }
+@media (min-width: 769px) { .loans__add-btn { display: inline-flex; } .loans-wrap .loans__fab { display: none; } }
+@media (max-width: 640px) { .loans__header h1 { font-size: var(--text-5); } }
 
-.loans__state { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 60px 20px; color: #92949c; text-align: center; }
-.loans__state .ion-icon { font-size: 3rem; }
-.loans__state h2 { margin: 0; color: #f5f6f8; font-size: 1.2rem; }
-.loans__state p { margin: 0; }
-.loans__state--error .ion-icon { color: #eb445a; }
+.loans__state, .loans__empty { display: flex; flex-direction: column; align-items: center; gap: var(--space-4); padding: var(--space-7) var(--space-5); border: var(--border-width) dashed var(--color-line-strong); border-radius: var(--radius-1); color: var(--color-muted); text-align: center; }
+.loans__state > .ion-icon, .loans__empty-icon { font-size: var(--text-6); }
+.loans__state h2, .loans__empty h2 { color: var(--color-text-strong); font-size: var(--text-4); }
+.loans__empty p { max-width: 28rem; }
+.loans__state--error { border-style: solid; border-color: var(--color-out); background: var(--color-out-soft); }
+.loans__state--error, .loans__state--error h2 { color: var(--color-out); }
+
+.loans-wrap .badge { display: inline-flex; flex: none; align-items: center; gap: var(--space-2); font-size: var(--text-1); font-weight: var(--weight-bold); letter-spacing: var(--tracking-label); text-transform: uppercase; white-space: nowrap; }
+.loans-wrap .badge--primary { color: var(--color-text); }
+.loans-wrap .badge--success { color: var(--color-accent); }
+.loans-wrap .badge--warning { color: var(--color-muted); }
 
 /* Lista */
-.loans__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.loan-item { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 16px; background: #222933; color: inherit; text-decoration: none; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); transition: transform 0.15s ease, box-shadow 0.15s ease; }
-.loan-item:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3); }
-.loan-item:focus-visible { outline: 2px solid #3880ff; outline-offset: 2px; }
-.loan-item__icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 46px; height: 46px; border-radius: 12px; background: rgba(56, 128, 255, 0.1); color: #3880ff; font-size: 22px; }
-.loan-item__details { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.loan-item__title { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.loan-item__title h3 { margin: 0; font-size: 1.1rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.loan-item__sub { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; font-size: 0.85rem; color: #92949c; }
-.loan-item__sub strong { color: #3880ff; font-size: 0.95rem; }
-.loan-item__chevron { color: #92949c; font-size: 20px; flex-shrink: 0; }
+.loans__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: var(--space-3); padding: 0; list-style: none; }
+.loan-item { display: flex; align-items: center; gap: var(--space-4); height: 100%; padding: var(--space-4) var(--space-5); border: var(--border-width) solid var(--color-line); border-radius: var(--radius-1); background: var(--color-surface); color: inherit; text-decoration: none; }
+.loan-item:hover { border-color: var(--color-line-strong); background: var(--color-raised); }
+.loan-item__icon, .loan-card__icon { display: flex; flex: none; align-items: center; justify-content: center; width: var(--target); height: var(--target); border: var(--border-width) solid var(--color-line-strong); border-radius: var(--radius-1); color: var(--color-accent); font-size: var(--text-5); }
+.loan-item__details { display: flex; flex: 1; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.loan-item__title { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.loan-item__title h3 { overflow: hidden; color: var(--color-text-strong); font-size: var(--text-4); white-space: nowrap; text-overflow: ellipsis; }
+.loan-item__sub { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-4); color: var(--color-muted); font-size: var(--text-2); }
+.loan-item__sub strong { color: var(--color-text-strong); font-size: var(--text-4); white-space: nowrap; }
+.loan-item__chevron { flex: none; color: var(--color-muted); }
 
-.badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
-.badge--lg { padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; }
-.badge--primary { background: #3880ff; color: #fff; }
-.badge--success { background: #2dd36f; color: #000; }
-.badge--warning { background: #ffc409; color: #000; }
-
-.loans__empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 60px 24px; }
-.loans__empty-icon { display: flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 50%; margin-bottom: 20px; background: rgba(45, 211, 111, 0.12); color: #2dd36f; font-size: 36px; }
-.loans__empty h2 { margin: 0 0 8px; font-size: 1.25rem; }
-.loans__empty p { margin: 0 0 24px; max-width: 420px; color: #92949c; font-size: 0.9rem; line-height: 1.5; }
-
-/* Formulário */
-.loan-form__row { display: flex; gap: 1rem; }
+.loan-form__row { display: flex; gap: var(--space-4); }
 .loan-form__row .form-group { flex: 1; min-width: 0; }
 @media (max-width: 576px) { .loan-form__row { flex-direction: column; gap: 0; } }
 
 /* Detalhe */
-.loan-card { margin-bottom: 16px; padding: 18px; border-radius: 16px; background: #222933; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); }
-.loan-card__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-.loan-card__institution { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.loan-card__icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 52px; height: 52px; border-radius: 12px; background: rgba(56, 128, 255, 0.1); color: #3880ff; font-size: 32px; }
-.loan-card__institution small { display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: #92949c; }
-.loan-card__institution h2 { margin: 0; font-size: 1.35rem; font-weight: 700; overflow-wrap: anywhere; }
-.loan-card__meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; padding: 16px 0; border-top: 1px solid rgba(146, 148, 156, 0.15); border-bottom: 1px solid rgba(146, 148, 156, 0.15); }
-.loan-card__meta div { display: flex; flex-direction: column; }
-.loan-card__meta span { margin-bottom: 4px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #92949c; }
-.loan-card__meta strong { font-size: 1.05rem; font-weight: 600; }
-.loan-card__meta .loan-card__principal { font-size: 1.25rem; font-weight: 700; color: #3880ff; }
-.loan-card__progress { padding-top: 16px; }
-.loan-card__progress-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; font-size: 0.85rem; color: #92949c; }
-.loan-card__progress-head strong { color: #2dd36f; font-weight: 600; }
-.progress { height: 8px; border-radius: 4px; overflow: hidden; background: rgba(146, 148, 156, 0.2); }
-.progress span { display: block; height: 100%; background: #2dd36f; transition: width 0.3s ease; }
+.loan-card { margin-bottom: var(--space-3); padding: var(--space-4) var(--space-5); border: var(--border-width) solid var(--color-line); border-radius: var(--radius-1); background: var(--color-surface); }
+.loan-card__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-4); }
+.loan-card__institution { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
+.loan-card__institution small, .loan-card__meta span, .metric__label, .installment__total span { display: block; color: var(--color-muted); font-size: var(--text-1); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.loan-card__institution h2 { color: var(--color-text-strong); font-size: var(--text-5); overflow-wrap: anywhere; }
+.loan-card__meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: var(--space-4); padding: var(--space-4) 0; border-top: var(--border-width) solid var(--color-line); border-bottom: var(--border-width) solid var(--color-line); }
+.loan-card__meta strong { color: var(--color-text-strong); font-size: var(--text-4); white-space: nowrap; }
+.loan-card__progress { padding-top: var(--space-4); }
+.loan-card__progress-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); color: var(--color-muted); font-size: var(--text-2); }
+.loan-card__progress-head strong { color: var(--color-accent); }
+.loans-wrap .progress { height: var(--space-4); background: repeating-linear-gradient(90deg, var(--color-track) 0 var(--segment), transparent var(--segment) var(--segment-step)); }
+.loans-wrap .progress span { display: block; height: 100%; background: repeating-linear-gradient(90deg, var(--color-accent) 0 var(--segment), transparent var(--segment) var(--segment-step)); }
 
-.loan-metrics { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 24px; }
-@media (min-width: 768px) { .loan-metrics { grid-template-columns: repeat(3, 1fr); } }
-.metric { display: flex; align-items: center; gap: 16px; padding: 18px; border-radius: 16px; background: #222933; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2); }
-.metric__icon { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 12px; font-size: 24px; }
-.metric > div { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.metric__label { margin-bottom: 2px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; color: #92949c; }
-.metric__amount { font-size: 1.35rem; font-weight: 700; }
-.metric__hint { margin-top: 2px; font-size: 0.75rem; color: #92949c; }
-.metric--paid .metric__icon { background: rgba(56, 128, 255, 0.1); color: #3880ff; }
-.metric--remaining .metric__icon { background: rgba(255, 196, 9, 0.15); color: #e0ac08; }
-.metric--economy { flex-direction: column; align-items: flex-start; gap: 8px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28); color: #fff; }
-.metric--economy .metric__label, .metric--economy .metric__hint { color: rgba(255, 255, 255, 0.9); }
-.metric--economy .metric__amount { font-size: 1.6rem; font-weight: 800; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.12); }
-.metric__tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 20px; background: rgba(255, 255, 255, 0.25); font-size: 0.75rem; font-weight: 700; }
+.loan-metrics { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); margin-bottom: var(--space-5); }
+@media (min-width: 900px) { .loan-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.metric { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) var(--space-5); border: var(--border-width) solid var(--color-line); border-radius: var(--radius-1); }
+.metric__icon { flex: none; color: var(--color-muted); font-size: var(--text-6); }
+.metric > div { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.metric__amount { color: var(--color-text-strong); font-size: var(--text-6); letter-spacing: var(--tracking-number); white-space: nowrap; }
+.metric__hint { color: var(--color-muted); font-size: var(--text-2); }
+.metric--economy { flex-direction: column; align-items: flex-start; gap: var(--space-3); border-color: var(--color-accent); background: var(--color-accent-soft); }
+.metric--economy .metric__amount, .metric--economy .metric__label, .metric--economy .metric__hint { color: var(--color-accent); }
+.metric__tag { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--color-accent); font-size: var(--text-1); font-weight: var(--weight-bold); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 
-.installments__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-.installments__header h2 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 700; }
-.installments__header p { margin: 0; font-size: 0.85rem; color: #92949c; }
-.chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(146, 148, 156, 0.16); color: #cfd6e4; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
-.installments__list { list-style: none; margin: 0; padding: 0; }
-.installment { display: flex; flex-direction: column; gap: 16px; margin-bottom: 12px; padding: 16px; border-radius: 14px; background: #222933; border: 1px solid rgba(146, 148, 156, 0.12); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+.installments__header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: var(--border-width) solid var(--color-line-strong); }
+.installments__header h2 { color: var(--color-text-strong); font-size: var(--text-1); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.installments__header p { color: var(--color-muted); font-size: var(--text-2); }
+.loans-wrap .chip { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--color-muted); font-size: var(--text-2); white-space: nowrap; }
+.installments__list { padding: 0; list-style: none; }
+.installment { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-4) var(--space-2); border-bottom: var(--border-width) solid var(--color-line); }
 @media (min-width: 600px) { .installment { flex-direction: row; align-items: center; justify-content: space-between; } }
-.installment--paid { opacity: 0.85; background: rgba(45, 211, 111, 0.05); border-color: rgba(45, 211, 111, 0.2); }
-.installment--paid .installment__number { color: #2dd36f; }
-.installment__main { flex: 1; }
-.installment__badges { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-.installment__number { font-weight: 700; font-size: 1rem; }
-.installment__due { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 0.85rem; color: #92949c; }
-.installment__due strong { color: #f5f6f8; }
-.installment__breakdown { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: 8px; border-top: 1px dashed rgba(146, 148, 156, 0.2); font-size: 0.8rem; color: #92949c; }
-.installment__breakdown strong { color: #f5f6f8; font-weight: 600; }
-.installment__breakdown .installment__interest { color: #e0ac08; }
-.installment__action { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-@media (min-width: 600px) { .installment__action { flex-direction: column; align-items: flex-end; } }
-.installment__total { display: flex; flex-direction: column; }
-@media (min-width: 600px) { .installment__total { text-align: right; } }
-.installment__total span { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.5px; color: #92949c; }
-.installment__total strong { font-size: 1.2rem; font-weight: 800; }
-.installment__done { display: inline-flex; align-items: center; gap: 6px; color: #2dd36f; font-weight: 600; font-size: 0.9rem; }
-.installment__done .ion-icon { font-size: 20px; }
-
-.loans__header-actions { display: flex; align-items: center; gap: 4px; }
-
-.installment__due--paid { color: #73c99f; }
-.installment__due--paid strong { color: #f5f6f8; }
+.installment--paid .installment__number { color: var(--color-accent); }
+.installment__main { flex: 1; min-width: 0; }
+.installment__badges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.installment__number { color: var(--color-text-strong); font-weight: var(--weight-bold); }
+.installment__due { display: flex; align-items: center; gap: var(--space-3); color: var(--color-muted); font-size: var(--text-2); }
+.installment__due strong { color: var(--color-text); }
+.installment__due--paid, .installment__due--paid strong { color: var(--color-accent); }
+.installment__breakdown { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); color: var(--color-muted); font-size: var(--text-2); }
+.installment__breakdown strong { color: var(--color-text); font-weight: var(--weight-medium); }
+.installment__breakdown .installment__interest { color: var(--color-out); }
+.installment__action { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); }
+@media (min-width: 600px) { .installment__action { flex-direction: column; align-items: flex-end; gap: var(--space-3); } .installment__total { text-align: right; } }
+.installment__total strong { color: var(--color-text-strong); font-size: var(--text-5); white-space: nowrap; }
+.installment__done { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--color-accent); font-weight: var(--weight-bold); }

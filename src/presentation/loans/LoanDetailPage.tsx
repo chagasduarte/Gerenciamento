@@ -7,6 +7,7 @@ import { IonIcon } from '../components/IonIcon'
 import { Toast, type ToastMessage } from '../components/Toast'
 import { brl2, pct } from '../dashboard/format'
 import { PayInstallmentModal } from './PayInstallmentModal'
+import '../components/components.css'
 import './loans.css'
 
 export function LoanDetailPage({ gateway }: { gateway: LoanGateway }) {
@@ -68,7 +69,7 @@ export function LoanDetailPage({ gateway }: { gateway: LoanGateway }) {
   const prog = data ? progress(data.installments) : null
 
   return (
-    <div className="loans-wrap">
+    <div className="loans-wrap screen">
       <div className="loans__top-bar">
         <header className="loans__header">
           <div className="loans__title-group">

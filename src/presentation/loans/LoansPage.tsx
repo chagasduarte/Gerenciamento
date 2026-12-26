@@ -6,6 +6,7 @@ import { IonIcon } from '../components/IonIcon'
 import { Toast, type ToastMessage } from '../components/Toast'
 import { brl2, pct } from '../dashboard/format'
 import { LoanFormModal } from './LoanFormModal'
+import '../components/components.css'
 import './loans.css'
 
 export function LoansPage({ gateway }: { gateway: LoanGateway }) {
@@ -48,7 +49,7 @@ export function LoansPage({ gateway }: { gateway: LoanGateway }) {
   const openForm = () => { setFormError(null); setFormOpen(true) }
 
   return (
-    <div className="loans-wrap">
+    <div className="loans-wrap screen">
       <div className="loans__top-bar">
         <header className="loans__header">
           <h1>Empréstimos &amp; Financiamentos</h1>
@@ -106,7 +107,7 @@ export function LoansPage({ gateway }: { gateway: LoanGateway }) {
         )}
       </section>
 
-      <button type="button" className="loans__fab" aria-label="Novo Empréstimo" onClick={openForm}>
+      <button type="button" className="screen-fab loans__fab" aria-label="Novo Empréstimo" onClick={openForm}>
         <IonIcon name="add-outline" />
       </button>
 
