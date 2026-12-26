@@ -10,6 +10,7 @@ import { Toast, type ToastMessage } from '../components/Toast'
 import { brl2 } from '../dashboard/format'
 import { AccountFormModal } from './AccountFormModal'
 import { InvestmentFormModal } from './InvestmentFormModal'
+import '../components/components.css'
 import './wealth.css'
 
 interface Loaded { n: number; worth: NetWorth | null; accounts: Account[]; investments: Investment[]; error: string | null }
@@ -70,7 +71,7 @@ export function WealthPage({ gateway }: { gateway: WealthGateway }) {
   }
 
   return (
-    <div className="wealth-wrap">
+    <div className="wealth-wrap screen">
       <div className="wealth__top-bar">
         <header className="wealth__header">
           <div>
