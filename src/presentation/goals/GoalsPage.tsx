@@ -8,6 +8,7 @@ import { brl2 } from '../dashboard/format'
 import { CollectionModal } from './CollectionModal'
 import { ContributeModal } from './ContributeModal'
 import { GoalFormModal } from './GoalFormModal'
+import '../components/components.css'
 import './goals.css'
 
 const int = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 })
@@ -125,7 +126,7 @@ export function GoalsPage({ gateway }: { gateway: GoalGateway }) {
   }
 
   return (
-    <div className="goals-wrap">
+    <div className="goals-wrap screen">
       <div className="goals__top-bar">
         <header className="goals__header">
           <div>
@@ -175,7 +176,7 @@ export function GoalsPage({ gateway }: { gateway: GoalGateway }) {
         )}
       </section>
 
-      <button type="button" className="goals__fab" aria-label="Novo objetivo" onClick={openNew}>
+      <button type="button" className="screen-fab goals__fab" aria-label="Novo objetivo" onClick={openNew}>
         <IonIcon name="add-outline" />
       </button>
 
