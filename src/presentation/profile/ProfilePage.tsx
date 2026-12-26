@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { useAuth } from '../../application/AuthContext'
 import type { User } from '../../domain/user'
 import { Toast, type ToastMessage } from '../components/Toast'
+import '../components/components.css'
 import './profile.css'
 
 export function ProfilePage() {
@@ -49,7 +50,7 @@ function ProfileForm({ user }: { user: User }) {
   }
 
   return (
-    <section className="profile" aria-labelledby="profile-title">
+    <section className="profile screen" aria-labelledby="profile-title">
       <h1 id="profile-title">Meu perfil</h1>
 
       <div className="profile__card">
