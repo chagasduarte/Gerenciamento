@@ -1,7 +1,7 @@
 # Direção C · Painel de bordo
 
 Cockpit de dados: escuro quase preto, denso, técnico e preciso. Mais informação por tela, sem enfeite.
-Aplicada no painel inicial, no menu (todas as telas), nos diálogos compartilhados, em Lançamentos e em Cartões (lista e detalhe).
+Aplicada no painel inicial, no menu (todas as telas), nos diálogos compartilhados, em Lançamentos, em Cartões (lista e detalhe) e em Relatórios.
 As demais telas ainda têm o visual antigo. Tokens em `src/styles/tokens.css`.
 
 ## Cores (só tema escuro; não há versão clara)
@@ -72,6 +72,10 @@ Uma família: **JetBrains Mono Variable**, hospedada localmente (`@fontsource-va
 - **Cartão de crédito:** bloco `surface` com faixa lateral de 4 px na cor escolhida pelo usuário (sem degradê).
   Uso do limite: turquesa até 65%, `text` até 85%, coral acima; o percentual e os valores aparecem em texto.
 - **Situação da fatura:** quadrado cheio (paga), vazado (aberta, vencida em coral) ou meio cheio (fechada), sempre com a palavra.
+- **Tabela:** cabeçalho em rótulo (11 px, caixa-alta), linhas separadas por 1 px, valores à direita com algarismos
+  tabulares; abaixo de 1023 px vira lista, mantendo os papéis de tabela para leitores de tela.
+- **Gráficos (chart.js):** o canvas lê os tokens em `reports/chartTheme.ts`. Entradas em turquesa, saídas em coral,
+  progressão em `text-strong`; barras de canto reto, grade em `line`. Cores de categoria são dado do usuário.
 - **Blocos de estado:** caixa tracejada (carregando e vazio) ou coral (erro, com “Tentar Novamente”).
 
 ## Este estilo NUNCA

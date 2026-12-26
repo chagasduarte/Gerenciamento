@@ -6,6 +6,7 @@ import type { DashboardGateway } from '../../application/dashboardGateway'
 import { MONTH_LABELS, type MonthProjection } from '../../domain/dashboard'
 import { IonIcon } from '../components/IonIcon'
 import { brl0, brl2 } from '../dashboard/format'
+import { chartFont, token } from './chartTheme'
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, LineController, LineElement, PointElement, Tooltip)
 
@@ -26,15 +27,16 @@ function FlowChart({ projection }: { projection: MonthProjection[] }) {
 
   useEffect(() => {
     if (!canvas.current) return
-    const bar = { borderRadius: 3, barPercentage: 0.82, categoryPercentage: 0.72 }
+    const ticks = { color: token('--color-muted'), font: chartFont() }
+    const bar = { borderRadius: 0, barPercentage: 0.82, categoryPercentage: 0.72 }
     const c = new Chart<'bar' | 'line', number[], string>(canvas.current, {
       type: 'bar',
       data: {
         labels: [...MONTH_LABELS],
         datasets: [
-          { type: 'bar', label: 'Entradas', data: [], backgroundColor: '#56b68b', ...bar },
-          { type: 'bar', label: 'Saídas', data: [], backgroundColor: '#f06a5b', ...bar },
-          { type: 'line', label: 'Progressão', data: [], borderColor: '#9fd2ff', backgroundColor: '#9fd2ff',
+          { type: 'bar', label: 'Entradas', data: [], backgroundColor: token('--color-accent'), ...bar },
+          { type: 'bar', label: 'Saídas', data: [], backgroundColor: token('--color-out'), ...bar },
+          { type: 'line', label: 'Progressão', data: [], borderColor: token('--color-text-strong'), backgroundColor: token('--color-text-strong'),
             borderWidth: 2, pointRadius: 3, pointHoverRadius: 5, tension: 0.38 },
         ],
       },
@@ -51,10 +53,10 @@ function FlowChart({ projection }: { projection: MonthProjection[] }) {
           },
         },
         scales: {
-          x: { grid: { display: false }, border: { color: 'rgba(255, 255, 255, 0.12)' },
-            ticks: { color: '#aeb4c0', maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } },
-          y: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.09)' }, border: { display: false },
-            ticks: { color: '#aeb4c0', precision: 0, callback: (v) => brl0.format(Number(v)) } },
+          x: { grid: { display: false }, border: { color: token('--color-line-strong') },
+            ticks: { ...ticks, maxRotation: 0, autoSkip: true, maxTicksLimit: 12 } },
+          y: { beginAtZero: true, grid: { color: token('--color-line') }, border: { display: false },
+            ticks: { ...ticks, precision: 0, callback: (v) => brl0.format(Number(v)) } },
         },
       },
     })
@@ -116,6 +118,7 @@ export function CashFlowCard({ gateway, year }: { gateway: DashboardGateway; yea
         </div>
       ) : (
         <div className={`rep-flow__chart${loading ? ' rep-flow__chart--loading' : ''}`}>
+          {loading && <span className="rep-flow__wait" role="status"><span className="spinner" aria-hidden="true" />Carregando…</span>}
           <FlowChart projection={data ?? []} />
         </div>
       )}

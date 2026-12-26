@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { BarController, BarElement, CategoryScale, Chart, LinearScale, Tooltip } from 'chart.js'
 import type { ReportKind } from '../../domain/report'
 import { brl2 } from '../dashboard/format'
+import { chartFont, token } from './chartTheme'
 
 Chart.register(BarController, BarElement, CategoryScale, LinearScale, Tooltip)
 
@@ -15,8 +16,7 @@ interface Props {
   ariaLabel: string
 }
 
-const colors = (kind: ReportKind) =>
-  kind === 'Expense' ? { solid: '#f87171', soft: 'rgba(248, 113, 113, 0.75)' } : { solid: '#4ade80', soft: 'rgba(74, 222, 128, 0.75)' }
+const barColor = (kind: ReportKind) => token(kind === 'Expense' ? '--color-out' : '--color-accent')
 
 /** Evolução no período: barras por dia (ou por mês em períodos longos). */
 export function TimelineChart({ labels, values, kind, seriesName, ariaLabel }: Props) {
@@ -28,21 +28,20 @@ export function TimelineChart({ labels, values, kind, seriesName, ariaLabel }: P
     latest.current = { labels, values, kind, seriesName }
     const c = chart.current
     if (!c) return
-    const col = colors(kind)
     c.data.labels = labels
     c.data.datasets[0].data = values
-    c.data.datasets[0].backgroundColor = col.soft
-    c.data.datasets[0].hoverBackgroundColor = col.solid
+    c.data.datasets[0].backgroundColor = barColor(kind)
+    c.data.datasets[0].hoverBackgroundColor = token('--color-text-strong')
     c.update()
   }, [labels, values, kind, seriesName])
 
   useEffect(() => {
     if (!canvas.current) return
     const { labels: l, values: v, kind: k } = latest.current
-    const col = colors(k)
+    const ticks = { color: token('--color-muted'), font: chartFont() }
     const c = new Chart<'bar', number[], string>(canvas.current, {
       type: 'bar',
-      data: { labels: l, datasets: [{ data: v, backgroundColor: col.soft, hoverBackgroundColor: col.solid, borderRadius: 4, barPercentage: 0.75, categoryPercentage: 0.9 }] },
+      data: { labels: l, datasets: [{ data: v, backgroundColor: barColor(k), hoverBackgroundColor: token('--color-text-strong'), borderRadius: 0, barPercentage: 0.75, categoryPercentage: 0.9 }] },
       options: {
         responsive: true,
         maintainAspectRatio: false,
@@ -52,12 +51,12 @@ export function TimelineChart({ labels, values, kind, seriesName, ariaLabel }: P
           tooltip: { displayColors: false, callbacks: { label: (ctx) => ` ${latest.current.seriesName}: ${brl2.format(ctx.parsed.y ?? 0)}` } },
         },
         scales: {
-          x: { grid: { display: false }, ticks: { color: '#8fa0b1', autoSkip: true, maxRotation: 0, autoSkipPadding: 8 } },
+          x: { grid: { display: false }, ticks: { ...ticks, autoSkip: true, maxRotation: 0, autoSkipPadding: 8 } },
           y: {
             beginAtZero: true,
             border: { display: false },
-            grid: { color: 'rgba(255, 255, 255, 0.06)' },
-            ticks: { color: '#8fa0b1', maxTicksLimit: 5, callback: (val) => compact.format(Number(val)) },
+            grid: { color: token('--color-line') },
+            ticks: { ...ticks, maxTicksLimit: 5, callback: (val) => compact.format(Number(val)) },
           },
         },
       },

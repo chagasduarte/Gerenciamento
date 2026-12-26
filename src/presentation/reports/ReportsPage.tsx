@@ -14,6 +14,7 @@ import { MonthSelector } from '../dashboard/MonthSelector'
 import { CashFlowCard } from './CashFlowCard'
 import { DoughnutChart } from './DoughnutChart'
 import { TimelineChart } from './TimelineChart'
+import '../components/components.css'
 import './reports.css'
 
 const PAGE = 15
@@ -107,7 +108,7 @@ export function ReportsPage({ gateway, categoryGateway, dashboardGateway }: Prop
   const draftChanged = custom.from !== draft.from || custom.to !== draft.to
 
   return (
-    <div className="rep-wrap">
+    <div className="rep-wrap screen">
       <div className="rep__top-bar">
         <header className="rep__header">
           <div>
@@ -268,10 +269,10 @@ export function ReportsPage({ gateway, categoryGateway, dashboardGateway }: Prop
                           <li key={cat.key} className={`rep-cat${isSelected ? ' rep-cat--selected' : ''}${selected !== null && !isSelected ? ' rep-cat--dim' : ''}`}>
                             <button type="button" className="rep-cat__btn" aria-pressed={isSelected}
                               aria-expanded={cat.subcategories.length > 1 ? isSelected : undefined} onClick={() => toggleCategory(cat.key)}>
-                              <span className="rep-cat__icon" style={{ color: cat.color, background: `${cat.color}22` }}><IonIcon name={cat.icon} /></span>
+                              <span className="rep-cat__icon" style={{ color: cat.color }}><IonIcon name={cat.icon} /></span>
                               <span className="rep-cat__info">
                                 <span className="rep-cat__line"><span className="rep-cat__name">{cat.name}</span><span className="rep-cat__value">{brl2.format(cat.total)}</span></span>
-                                <span className="barra barra--thin" aria-hidden="true"><span style={{ width: `${cat.percent}%`, background: cat.color }} /></span>
+                                <span className="barra barra--thin" aria-hidden="true"><span style={{ width: `${cat.percent}%`, color: cat.color }} /></span>
                                 <span className="rep-cat__meta">{cat.percent.toFixed(1)}% · {cat.count} lançamento{cat.count === 1 ? '' : 's'}</span>
                               </span>
                               {cat.subcategories.length > 1 && <IonIcon name="chevron-down-outline" className="rep-cat__chevron" />}

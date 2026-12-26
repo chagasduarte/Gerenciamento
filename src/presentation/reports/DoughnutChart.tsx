@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ArcElement, Chart, DoughnutController, Tooltip } from 'chart.js'
 import { COLOR_OTHERS } from '../../domain/report'
 import { brl2 } from '../dashboard/format'
+import { token } from './chartTheme'
 
 Chart.register(DoughnutController, ArcElement, Tooltip)
 
@@ -38,7 +39,7 @@ export function DoughnutChart({ slices, total, ariaLabel, onSelect }: Props) {
       type: 'doughnut',
       data: {
         labels: s.map((x) => x.name),
-        datasets: [{ data: s.map((x) => x.total), backgroundColor: s.map((x) => x.color), borderWidth: 2, borderColor: '#1b2028', hoverOffset: 6 }],
+        datasets: [{ data: s.map((x) => x.total), backgroundColor: s.map((x) => x.color), borderWidth: 2, borderColor: token('--color-bg'), hoverOffset: 6 }],
       },
       options: {
         responsive: true,
