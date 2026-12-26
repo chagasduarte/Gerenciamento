@@ -1,4 +1,5 @@
-.app { display: flex; min-height: 100vh; background: #171d23; color: #f5f6f8; }
+:root:has(.app) { background: var(--color-bg); }
+.app { display: flex; min-height: 100vh; background: var(--color-bg); color: var(--color-text); color-scheme: dark; }
 .app__content { flex: 1; min-width: 0; }
 
 @media (max-width: 768px) {

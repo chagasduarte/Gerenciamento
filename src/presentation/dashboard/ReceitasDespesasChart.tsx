@@ -1,3 +1,4 @@
+import { commitmentOf } from '../../domain/commitment'
 import { brl2, pct } from './format'
 
 interface Props {
@@ -13,18 +14,19 @@ interface Props {
 export function ReceitasDespesasChart({ revenues, expenses, previousSurplus, unavailable }: Props) {
   const monthlySurplus = revenues - expenses
   const accumulatedBalance = previousSurplus + monthlySurplus
-  const commitment = revenues <= 0 ? (expenses > 0 ? 100 : 0) : (expenses / revenues) * 100
+  const commitment = commitmentOf(revenues, expenses)
+  const over = !unavailable && commitment.over
   const money = (n: number) => (unavailable ? '——' : brl2.format(n))
   const sign = (n: number) => (!unavailable && n < 0 ? 'is-negative' : undefined)
-  const commitmentText = unavailable ? '——' : `${pct.format(commitment)}%`
-  const filled = unavailable ? 0 : Math.min(Math.max(commitment, 0), 100)
+  const commitmentText = unavailable ? '——' : `${pct.format(commitment.percent)}%`
+  const filled = unavailable ? 0 : commitment.filled
 
   return (
-    <section className="monthly-balance panel" aria-labelledby="monthly-balance-title">
+    <section className={`monthly-balance panel${over ? ' monthly-balance--over' : ''}`} aria-labelledby="monthly-balance-title">
       <header className="panel__header">
         <h2 id="monthly-balance-title" className="panel__title">Relação Receitas vs Despesas do Mês</h2>
         <p className="monthly-balance__commitment">
-          <strong className={!unavailable && commitment > 100 ? 'is-negative' : undefined}>{commitmentText}</strong> Comprometido
+          <strong className={over ? 'is-negative' : undefined}>{commitmentText}</strong> Comprometido
         </p>
       </header>
 

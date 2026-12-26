@@ -29,7 +29,8 @@ export default defineConfig({
       workbox: {
         // Só o "casco" do app é guardado (HTML, JS, CSS, imagens). Dados financeiros e login nunca ficam em cache:
         // /api/* sempre vai à rede, inclusive o redirecionamento do OAuth.
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}'],
+        // Da fonte, só o subconjunto latin (cobre o português); os demais são baixados sob demanda.
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}', '**/*-latin-wght-normal-*.woff2'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,

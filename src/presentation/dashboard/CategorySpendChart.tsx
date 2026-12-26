@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import type { ExpenseItem } from '../../domain/dashboard'
-import { brl2 } from './format'
+import { brl0, brl2 } from './format'
+import { axisScale } from './scale'
 
 const MAX_CATEGORIES = 6
 const OTHERS = 'Outras'
@@ -30,9 +31,10 @@ function spendByCategory(items: ExpenseItem[]): Row[] {
 export function CategorySpendChart({ items, unavailable, loading }: { items: ExpenseItem[]; unavailable?: boolean; loading?: boolean }) {
   const rows = useMemo(() => spendByCategory(items), [items])
   const total = useMemo(() => rows.reduce((s, r) => s + r.paid + r.pending, 0), [rows])
-  // A maior categoria ocupa a barra inteira; as outras são proporcionais a ela.
-  const largest = rows.reduce((m, r) => Math.max(m, r.paid + r.pending), 0)
-  const width = (n: number) => `${largest > 0 ? (n / largest) * 100 : 0}%`
+  // Todas as barras usam a mesma escala, a da régua.
+  const scale = axisScale(rows.reduce((m, r) => Math.max(m, r.paid + r.pending), 0))
+  const width = (n: number) => `${scale.max > 0 ? (n / scale.max) * 100 : 0}%`
+  const tickLabel = (n: number) => (Number.isInteger(n) ? brl0 : brl2).format(n)
   const share = (n: number) => `${(total > 0 ? (n / total) * 100 : 0).toFixed(1)}%`
 
   return (
@@ -52,6 +54,14 @@ export function CategorySpendChart({ items, unavailable, loading }: { items: Exp
           {unavailable ? (loading ? 'Carregando despesas...' : 'Despesas indisponíveis.') : 'Nenhuma despesa neste período.'}
         </p>
       ) : (
+        <>
+        <div className="category-axis" aria-hidden="true">
+          <div className="category-axis__ruler">
+            {scale.ticks.map((t) => (
+              <span key={t} className="category-axis__tick" style={{ left: width(t) }}>{tickLabel(t)}</span>
+            ))}
+          </div>
+        </div>
         <ul className="category-list">
           {rows.map((r) => (
             <li key={r.name} title={`${r.name}: pago ${brl2.format(r.paid)} (${share(r.paid)} do total), pendente ${brl2.format(r.pending)} (${share(r.pending)} do total)`}>
@@ -67,6 +77,7 @@ export function CategorySpendChart({ items, unavailable, loading }: { items: Exp
             </li>
           ))}
         </ul>
+        </>
       )}
     </section>
   )
