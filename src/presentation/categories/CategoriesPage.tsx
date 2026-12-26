@@ -7,6 +7,7 @@ import { Toast, type ToastMessage } from '../components/Toast'
 import { CategoryFormModal } from './CategoryFormModal'
 import { CategoryItem } from './CategoryItem'
 import { SubcategoryFormModal } from './SubcategoryFormModal'
+import '../components/components.css'
 import './categories.css'
 
 type Filter = 'all' | 'Expense' | 'Income'
@@ -116,8 +117,8 @@ export function CategoriesPage({ gateway }: { gateway: CategoryGateway }) {
   const loading = categories === null && loadError === null
 
   return (
-    <div className="categorias-page">
-      <header className="page-toolbar"><h1>Categorias &amp; Subcategorias</h1></header>
+    <div className="categorias-page screen">
+      <header className="screen-header"><h1>Categorias &amp; Subcategorias</h1></header>
 
       <main className="categorias-container">
         <div className="segment" role="tablist" aria-label="Filtrar por tipo">
@@ -170,7 +171,7 @@ export function CategoriesPage({ gateway }: { gateway: CategoryGateway }) {
         )}
       </main>
 
-      <button type="button" className="fab" aria-label="Nova categoria" onClick={() => openCategoryForm(null)}>
+      <button type="button" className="screen-fab" aria-label="Nova categoria" onClick={() => openCategoryForm(null)}>
         <IonIcon name="add-outline" />
       </button>
 
