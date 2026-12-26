@@ -12,6 +12,7 @@ import { MonthSelector } from '../dashboard/MonthSelector'
 import { BudgetFormModal, type BudgetFormValue } from './BudgetFormModal'
 import { AiPlanModal } from './AiPlanModal'
 import { TemplatePanel } from './TemplatePanel'
+import '../components/components.css'
 import './planning.css'
 
 const num0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 })
@@ -65,6 +66,8 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
   const remaining = planned - realized
   const percent = planned > 0 ? (realized / planned) * 100 : null
   const isExpense = type === 'Expense'
+  // Sem dados (carregando ou erro) não se mostra zero falso.
+  const money = (n: number) => (data ? brl2.format(n) : '——')
 
   const shift = (delta: number) => setPeriod((p) => {
     const d = new Date(p.year, p.month - 1 + delta, 1)
@@ -166,7 +169,7 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
   }
 
   return (
-    <div className="plan-page-wrap">
+    <div className="plan-page-wrap screen">
       <div className="plan-page__top-bar">
         <header className="plan-page__header">
           <div>
@@ -220,8 +223,8 @@ export function PlanningPage({ gateway, categoryGateway }: { gateway: BudgetGate
         {mode === 'month' && (<>
         <article className="plan-total" aria-label="Resumo do orçamento do mês">
           <div className="plan-total__row">
-            <div><span>{isExpense ? 'Gasto' : 'Recebido'}</span><strong>{brl2.format(realized)}</strong></div>
-            <div className="plan-total__right"><span>Planejado</span><strong>{brl2.format(planned)}</strong></div>
+            <div><span>{isExpense ? 'Gasto' : 'Recebido'}</span><strong>{money(realized)}</strong></div>
+            <div className="plan-total__right"><span>Planejado</span><strong>{money(planned)}</strong></div>
           </div>
           {percent !== null && (
             <>

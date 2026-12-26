@@ -80,7 +80,7 @@ export function TemplatePanel({ gateway, categories, type, onToast, onSuggest }:
     <>
       <article className="plan-total" aria-label="Resumo do planejamento padrão">
         <div className="plan-total__row">
-          <div><span>{isExpense ? 'Teto de gastos do padrão' : 'Meta de receitas do padrão'}</span><strong>{brl2.format(data?.total ?? 0)}</strong></div>
+          <div><span>{isExpense ? 'Teto de gastos do padrão' : 'Meta de receitas do padrão'}</span><strong>{data ? brl2.format(data.total) : '——'}</strong></div>
           <div className="plan-total__right">
             <button type="button" className="plan-page__add-btn plan-page__add-btn--always" onClick={() => openNew()}>
               <IonIcon name="add-outline" /><span>Adicionar</span>
