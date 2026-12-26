@@ -1,8 +1,8 @@
 # Direção C · Painel de bordo
 
 Cockpit de dados: escuro quase preto, denso, técnico e preciso. Mais informação por tela, sem enfeite.
-Aplicada no painel inicial, no menu (todas as telas), nos diálogos compartilhados, em Lançamentos, em Cartões (lista e detalhe) e em Relatórios.
-As demais telas ainda têm o visual antigo. Tokens em `src/styles/tokens.css`.
+Aplicada em todas as telas do app (painel, Lançamentos, Cartões, Relatórios, Planejamento, Empréstimos, Objetivos, Contas, Categorias, Dicas, Perfil, Login e Cadastro), no menu e nos diálogos compartilhados.
+Exceção: o Assistente (`/assistente`) ainda tem o visual antigo. Tokens em `src/styles/tokens.css`.
 
 ## Cores (só tema escuro; não há versão clara)
 
@@ -77,6 +77,12 @@ Uma família: **JetBrains Mono Variable**, hospedada localmente (`@fontsource-va
 - **Gráficos (chart.js):** o canvas lê os tokens em `reports/chartTheme.ts`. Entradas em turquesa, saídas em coral,
   progressão em `text-strong`; barras de canto reto, grade em `line`. Cores de categoria são dado do usuário.
 - **Blocos de estado:** caixa tracejada (carregando e vazio) ou coral (erro, com “Tentar Novamente”).
+
+## Cores fora dos tokens (de propósito)
+
+- Cores que são dado: cor de categoria e de cartão (escolhidas pelo usuário, com padrões em `src/domain/`) e a paleta dos gráficos por categoria em `src/domain/report.ts`. Aparecem em faixa, ícone ou fatia, nunca como única forma de informar.
+- Marca de terceiro: as quatro cores do logotipo do Google no Login.
+- Fora do CSS: `theme-color` no `index.html` e no manifesto (`vite.config.ts`) repetem o valor de `--color-bg`; variável CSS não vale ali.
 
 ## Este estilo NUNCA
 
