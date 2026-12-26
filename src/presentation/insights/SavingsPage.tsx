@@ -3,6 +3,7 @@ import type { InsightsGateway } from '../../application/insightsGateway'
 import { SEVERITY_LABEL, type SavingsTip, type SavingsTips, type TipSeverity } from '../../domain/savings'
 import { IonIcon } from '../components/IonIcon'
 import { brl2 } from '../dashboard/format'
+import '../components/components.css'
 import './savings.css'
 
 const ICON: Record<TipSeverity, string> = {
@@ -27,7 +28,7 @@ export function SavingsPage({ gateway }: { gateway: InsightsGateway }) {
   const loading = result?.n !== reload && !data
 
   return (
-    <div className="savings-wrap">
+    <div className="savings-wrap screen">
       <div className="savings__top-bar">
         <header className="savings__header">
           <h1 id="savings-title">Dicas de economia</h1>
