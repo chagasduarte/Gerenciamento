@@ -19,6 +19,7 @@
 .dashboard-grid :is(button, select):focus-visible { outline: 2px solid transparent; box-shadow: var(--shadow-focus); }
 .dashboard-grid .is-negative { color: var(--color-out); }
 .dashboard-grid .is-positive { color: var(--color-accent); }
+.dashboard-grid .nowrap, .monthly-balance__figures dd, .monthly-balance__footer strong { white-space: nowrap; }
 
 /* Barra de ferramentas */
 .dashboard-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
@@ -49,12 +50,12 @@
 
 /* Métricas: 1 principal + 3 secundárias, mesma linguagem */
 .metric-row { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
-.metric-card { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; padding: var(--space-4) var(--space-5); border: var(--border-width) solid var(--color-line); border-radius: var(--radius-1); background: var(--color-surface); }
+.metric-card { container-type: inline-size; display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; padding: var(--space-4) var(--space-5); border: var(--border-width) solid var(--color-line); border-radius: var(--radius-1); background: var(--color-surface); }
 .metric-card--primary { border-color: var(--color-accent); background: var(--color-accent-soft); }
 .metric-card__title { color: var(--color-muted); font-size: var(--text-1); font-weight: var(--weight-medium); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .metric-card--primary .metric-card__title { color: var(--color-accent); }
-.metric-card__amount { color: var(--color-text-strong); font-size: var(--text-6); font-weight: var(--weight-bold); line-height: var(--leading-tight); letter-spacing: var(--tracking-number); overflow-wrap: anywhere; }
-.metric-card--primary .metric-card__amount { font-size: var(--text-7); }
+.metric-card__amount { color: var(--color-text-strong); font-size: var(--text-6); font-weight: var(--weight-bold); line-height: var(--leading-tight); letter-spacing: var(--tracking-number); white-space: nowrap; font-size: min(var(--text-6), calc(100cqi / (var(--chars) * 0.6))); }
+.metric-card--primary .metric-card__amount { font-size: min(var(--text-7), calc(100cqi / (var(--chars) * 0.6))); }
 .metric-card__target { color: var(--color-muted); font-size: var(--text-2); }
 .metric-card--primary .metric-card__target { color: var(--color-text); }
 .metric-card .segbar { margin-top: auto; }

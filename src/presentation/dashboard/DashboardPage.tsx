@@ -88,7 +88,8 @@ export function DashboardPage({ gateway }: { gateway: DashboardGateway }) {
 
       <div className="metric-row" aria-busy={loading}>
         <MetricCard primary title="SALDO ACUMULADO" currentAmount={accumulated} targetAmount={0} unavailable={unavailable}
-          descriptionLabel={unavailable ? 'previsto para o próximo mês' : `previsto para o próximo mês, com ${brl0.format(accountsBalance)} em contas`} />
+          descriptionLabel={unavailable ? 'previsto para o próximo mês'
+            : <>previsto para o próximo mês, com <span className="nowrap">{brl0.format(accountsBalance)}</span> em contas</>} />
 
         <MetricCard title="RECEBIMENTOS" currentAmount={revenueReceived} targetAmount={revenueTotal} unavailable={unavailable}
           descriptionLabel="recebidos de" showZeroTarget />

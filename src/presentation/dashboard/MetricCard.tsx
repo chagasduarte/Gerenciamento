@@ -1,10 +1,11 @@
+import type { CSSProperties, ReactNode } from 'react'
 import { brl0 } from './format'
 
 interface Props {
   title: string
   currentAmount: number
   targetAmount: number
-  descriptionLabel: string
+  descriptionLabel: ReactNode
   /** O cartão principal é maior e vem primeiro; os demais são secundários. */
   primary?: boolean
   /** Cor da barra: entrada (padrão) ou saída. */
@@ -19,14 +20,16 @@ interface Props {
 export function MetricCard({ title, currentAmount, targetAmount, descriptionLabel, primary, tone = 'in', unavailable, showZeroTarget }: Props) {
   const progress = !unavailable && targetAmount > 0 ? Math.min(Math.max(currentAmount / targetAmount, 0), 1) : null
   const negative = !unavailable && currentAmount < 0
+  const amount = unavailable ? '——' : brl0.format(currentAmount)
   return (
     <section className={`metric-card${primary ? ' metric-card--primary' : ''}`}>
       <h2 className="metric-card__title">{title}</h2>
-      <p className={`metric-card__amount${negative ? ' is-negative' : ''}`}>
-        {unavailable ? '——' : brl0.format(currentAmount)}
+      {/* --chars deixa o CSS reduzir a fonte quando o número não cabe no cartão. */}
+      <p className={`metric-card__amount${negative ? ' is-negative' : ''}`} style={{ '--chars': amount.length } as CSSProperties}>
+        {amount}
       </p>
       <p className="metric-card__target">
-        {descriptionLabel} {(targetAmount !== 0 || showZeroTarget) && (unavailable ? '——' : brl0.format(targetAmount))}
+        {descriptionLabel} {(targetAmount !== 0 || showZeroTarget) && <span className="nowrap">{unavailable ? '——' : brl0.format(targetAmount)}</span>}
       </p>
       {progress !== null && (
         <div className={`segbar segbar--${tone}`} role="progressbar" aria-valuemin={0} aria-valuemax={100}
